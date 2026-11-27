@@ -9,956 +9,1483 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: banco de trabajo — diagrama sobre tapete antiestático a la izquierda, ficha técnica y guías a la derecha. */
+/* Layout: banco de trabajo — visor 3D sobre tapete antiestático a la izquierda, procedimiento del manual y bandeja de tornillos a la derecha. */
 :root {
-  --bg: #dfe6e3;
+  --bg: #dde4e1;
   --grid: rgba(30, 70, 60, 0.07);
   --surface: #f5f8f7;
-  --surface-2: #e9efed;
+  --surface-2: #e8eeec;
   --ink: #17211f;
-  --muted: #586a65;
-  --line: #c3cfcb;
+  --muted: #566863;
+  --line: #c2cecb;
   --accent: #d9531c;
   --accent-soft: rgba(217, 83, 28, 0.12);
-  --screw-b: #2f7fbf;
   --ok: #2b8a57;
+  --ok-soft: rgba(43, 138, 87, 0.12);
   --warn: #a86d12;
-  --danger: #b83a2c;
   --warn-soft: rgba(168, 109, 18, 0.12);
-  --danger-soft: rgba(184, 58, 44, 0.10);
-  /* el equipo es físico: estos colores son iguales en ambos temas */
-  --chassis: #2a3032;
-  --chassis-2: #353c3f;
-  --chassis-edge: #4b5458;
-  --pcb: #1c4a3d;
-  --pcb-2: #245a4a;
-  --copper: #c47b3f;
-  --gold: #d4a64a;
-  --on-chassis: #e6eeeb;
-  --on-chassis-muted: #9fb1ab;
+  --danger: #b83a2c;
+  --danger-soft: rgba(184, 58, 44, 0.1);
+  --stage: #c9d3d0;
   --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101514; --grid: rgba(120, 200, 180, 0.05); --surface: #182120; --surface-2: #1f2a28;
-    --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.14);
-    --screw-b: #5aa9e6; --ok: #4cc283; --warn: #e0a83a; --danger: #ef6b5b;
-    --warn-soft: rgba(224, 168, 58, 0.12); --danger-soft: rgba(239, 107, 91, 0.12);
+    --bg: #0f1413; --grid: rgba(120, 200, 180, 0.05); --surface: #172020; --surface-2: #1f2a28;
+    --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.15);
+    --ok: #4cc283; --ok-soft: rgba(76, 194, 131, 0.13); --warn: #e0a83a; --warn-soft: rgba(224, 168, 58, 0.12);
+    --danger: #ef6b5b; --danger-soft: rgba(239, 107, 91, 0.12); --stage: #1a2321;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #101514; --grid: rgba(120, 200, 180, 0.05); --surface: #182120; --surface-2: #1f2a28;
-  --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.14);
-  --screw-b: #5aa9e6; --ok: #4cc283; --warn: #e0a83a; --danger: #ef6b5b;
-  --warn-soft: rgba(224, 168, 58, 0.12); --danger-soft: rgba(239, 107, 91, 0.12);
+  --bg: #0f1413; --grid: rgba(120, 200, 180, 0.05); --surface: #172020; --surface-2: #1f2a28;
+  --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.15);
+  --ok: #4cc283; --ok-soft: rgba(76, 194, 131, 0.13); --warn: #e0a83a; --warn-soft: rgba(224, 168, 58, 0.12);
+  --danger: #ef6b5b; --danger-soft: rgba(239, 107, 91, 0.12); --stage: #1a2321;
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 40px;
+  padding-block: 18px 36px;
 }
-.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 18px; }
-
-header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-.brand { display: grid; gap: 2px; min-width: 0; }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.wrap { max-width: 1440px; margin: 0 auto; display: grid; gap: 16px; }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1; margin: 2px 0; text-wrap: balance; }
 h1 span { color: var(--accent); }
 .models { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.hmm-link { font-size: 13px; color: var(--muted); max-width: 46ch; margin: 0; }
+.hmm-link a { color: var(--accent); }
 
-.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
-.seg button {
-  font: 600 14px/1 var(--font-body); color: var(--muted); background: transparent; border: 0;
-  padding: 9px 14px; border-radius: 7px; cursor: pointer;
-}
+.layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.viewer { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--stage); height: min(74vh, 760px); min-height: 380px; }
+@media (max-width: 1000px) { .viewer { height: 62vh; min-height: 340px; } }
+.viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+.vbar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; pointer-events: none; }
+.vbar > * { pointer-events: auto; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.seg button { font: 600 13px/1 var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 8px 11px; border-radius: 7px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--surface-2); }
-button:focus-visible, [tabindex]:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhint { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+.vhint span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; opacity: .92; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -50%); font: 600 11.5px/1.2 var(--font-body); color: #f1f5f4; background: rgba(18, 24, 23, .78); padding: 3px 7px; border-radius: 5px; white-space: nowrap; }
+.lbl.blocked { opacity: .55; }
+@media (max-width: 600px) { .lbl { font-size: 10px; padding: 2px 5px; } .vhint span:last-child { display: none; } }
+.tip3d { position: absolute; pointer-events: none; z-index: 4; background: var(--ink); color: var(--surface); border-radius: 8px; padding: 6px 9px; font-size: 13px; line-height: 1.3; max-width: 240px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.tip3d small { display: block; font-family: var(--font-mono); font-size: 11px; opacity: .78; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink); }
+.toast { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 8px 12px; border-radius: 8px; font-size: 14px; max-width: calc(100% - 24px); text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 
-.main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } }
-
-.bench { display: grid; gap: 12px; min-width: 0; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.counter { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.counter b { color: var(--ink); font-weight: 500; }
-.meter { width: 120px; height: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s; }
-.btn-ghost { font: 500 13px var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-.btn-ghost:hover { color: var(--ink); border-color: var(--muted); }
-
-.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-.stage-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-.stage-head .orient { display: inline-flex; gap: 6px; align-items: center; }
-svg#diagram { display: block; width: 100%; height: auto; max-width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-
-#diagram .part, #diagram .screw { cursor: pointer; transition: opacity .2s; }
-#diagram.focus .part:not(.sel):not(.hl), #diagram.focus .screw:not(.sel):not(.hl) { opacity: .32; }
-#diagram .part .hit { fill: transparent; stroke: transparent; stroke-width: 3; }
-#diagram .part:hover .hit, #diagram .part:focus-visible .hit { stroke: var(--on-chassis-muted); stroke-dasharray: 6 4; }
-#diagram .part.sel .hit { stroke: var(--accent); stroke-width: 4; stroke-dasharray: none; }
-#diagram .part.hl .hit { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 10 6; animation: march 1s linear infinite; }
-@keyframes march { to { stroke-dashoffset: -32; } }
-#diagram .part:focus { outline: none; }
-#diagram .screw:focus { outline: none; }
-#diagram .screw:focus-visible .ring { stroke: var(--on-chassis); stroke-width: 3; }
-#diagram .screw.sel .halo, #diagram .screw.hl .halo { opacity: 1; }
-#diagram .screw .halo { opacity: 0; transition: opacity .2s; }
-#diagram .screw.hl .halo { animation: pulse 1.2s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .35; } }
-#diagram .screw.removed .head { opacity: 0; }
-#diagram .screw.removed .ring { stroke-dasharray: 4 3; fill: var(--chassis); }
-#diagram .screw .tick { opacity: 0; }
-#diagram .screw.removed .tick { opacity: 1; }
-#diagram .fan-blades { transform-box: fill-box; transform-origin: center; }
-#diagram .part.sel .fan-blades, #diagram .part.hl .fan-blades, #diagram .part:hover .fan-blades { animation: spin 1.4s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-#layer-cover { transition: opacity .35s; }
-#diagram[data-view="interior"] #layer-cover, #diagram[data-view="interior"] #layer-cover-screws { display: none; }
-#diagram[data-view="tapa"] #layer-interior, #diagram[data-view="tapa"] #layer-comp-screws { display: none; }
-#diagram[data-view="rayosx"] #layer-cover { opacity: .2; pointer-events: none; }
-.svg-label { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: .04em; fill: var(--on-chassis); pointer-events: none; text-transform: uppercase; }
-.svg-small { font-family: var(--font-mono); font-size: 12px; fill: var(--on-chassis-muted); pointer-events: none; }
-.svg-num { font-family: var(--font-mono); font-size: 11px; font-weight: 500; fill: var(--on-chassis); pointer-events: none; }
-@media (prefers-reduced-motion: reduce) {
-  #diagram .part .fan-blades, #diagram .part.hl .hit, #diagram .screw.hl .halo { animation: none !important; }
-}
-
-.tip {
-  position: absolute; pointer-events: none; z-index: 5; max-width: 240px;
-  background: var(--ink); color: var(--surface); border-radius: 8px; padding: 7px 10px;
-  font-size: 13px; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.25);
-}
-.tip small { display: block; font-family: var(--font-mono); font-size: 11px; opacity: .75; margin-top: 2px; }
-
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; display: inline-block; flex: none; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  font: 500 13px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
-  border-radius: 999px; padding: 5px 11px; cursor: pointer;
-}
-.chip:hover { border-color: var(--muted); }
-.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.chip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
-
-.side { display: grid; gap: 14px; min-width: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
-@media (max-width: 980px) { .side { position: static; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
-.card h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; margin: 0 0 4px; text-wrap: balance; }
-.card h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+.side { display: grid; gap: 14px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+.card h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; margin: 2px 0 6px; text-wrap: balance; }
+.card h3 { font-family: var(--font-mono); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
 .card p { margin: 6px 0; }
 .card ol, .card ul { margin: 6px 0; padding-left: 20px; }
 .card li { margin: 3px 0; }
-.tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 7px; border-radius: 5px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
-.tag.ok { color: var(--ok); }
-.tag.no { color: var(--danger); }
-.tag.mid { color: var(--warn); }
+.tag.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.tag.warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.tag.acc { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
 dl.specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 4px 0; font-size: 14px; }
 dl.specs dt { color: var(--muted); }
 dl.specs dd { margin: 0; font-family: var(--font-mono); font-size: 13px; }
 .note { border-radius: 9px; padding: 9px 12px; font-size: 14px; margin: 8px 0; }
-.note.warn { background: var(--warn-soft); }
-.note.warn strong { color: var(--warn); }
-.note.danger { background: var(--danger-soft); }
-.note.danger strong { color: var(--danger); }
-.screwlist { list-style: none; padding: 0 !important; display: grid; gap: 4px; }
-.screwlist li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.screwlist button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.screwlist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.mono { font-family: var(--font-mono); font-size: 13px; }
-.muted { color: var(--muted); }
-.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+.note.warn { background: var(--warn-soft); } .note.warn b { color: var(--warn); }
+.note.danger { background: var(--danger-soft); } .note.danger b { color: var(--danger); }
+.note.ok { background: var(--ok-soft); } .note.ok b { color: var(--ok); }
+.primary { font: 600 14px var(--font-body); background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.primary:disabled { opacity: .4; cursor: default; }
+.secondary { font: 600 14px var(--font-body); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; cursor: pointer; }
+.secondary:disabled { opacity: .4; cursor: default; }
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; }
 .linkbtn:hover { text-decoration: underline; }
 .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.primary { font: 600 14px var(--font-body); background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
-.primary:disabled { opacity: .4; cursor: default; }
-.secondary { font: 600 14px var(--font-body); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; cursor: pointer; }
-.secondary:disabled { opacity: .4; cursor: default; }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+.muted { color: var(--muted); }
 
-.guides { display: grid; gap: 6px; }
-.guide-btn { all: unset; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.guide-btn:hover { border-color: var(--muted); }
-.guide-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.guide-btn b { font-weight: 600; }
-.guide-btn .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); grid-column: 1 / -1; }
-.diff { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; align-self: center; }
-.diff.d1 { color: var(--ok); } .diff.d2 { color: var(--warn); } .diff.d3 { color: var(--danger); }
-.stepbox { display: grid; gap: 10px; }
-.stepnum { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-.steptext { font-size: 16px; line-height: 1.5; }
-.steptip { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
-.stepnav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.dots { display: flex; gap: 4px; flex-wrap: wrap; }
-.dots button { width: 22px; height: 6px; border-radius: 3px; border: 0; padding: 0; background: var(--line); cursor: pointer; }
-.dots button.done { background: var(--ok); }
-.dots button.cur { background: var(--accent); }
+.steps { list-style: none; padding: 0 !important; margin: 10px 0 !important; display: grid; gap: 6px; counter-reset: st; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); margin: 0 !important; }
+.steps li::before { counter-increment: st; content: counter(st); font: 500 12px/24px var(--font-mono); width: 24px; height: 24px; text-align: center; border-radius: 50%; background: var(--surface-2); color: var(--muted); }
+.steps li.cur { border-color: var(--accent); background: var(--accent-soft); }
+.steps li.cur::before { background: var(--accent); color: #fff; }
+.steps li.done { opacity: .62; }
+.steps li.done::before { content: "✓"; background: var(--ok); color: #fff; }
+.steps .stxt { font-size: 14.5px; }
+.steps .stip { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.steps .sctl { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.progress { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
 
-footer.disclaimer { font-size: 13px; color: var(--muted); max-width: 80ch; }
-footer.disclaimer a { color: var(--accent); }
+.plist { display: grid; gap: 4px; }
+.pbtn { all: unset; cursor: pointer; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; border: 1px solid transparent; }
+.pbtn:hover { background: var(--surface-2); }
+.pbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pbtn .pd { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.pbtn .pd.installed { background: var(--ink); }
+.pbtn .pd.removed { background: var(--ok); }
+.pbtn .pd.blocked { background: transparent; border: 2px solid var(--muted); }
+.pbtn .pn { font-size: 14px; font-weight: 500; }
+.pbtn .ps { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+.tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.slot { border: 1px dashed var(--line); border-radius: 10px; padding: 8px; display: grid; gap: 6px; background: var(--surface-2); }
+.slot .sp { font-family: var(--font-mono); font-size: 12px; }
+.slot .from { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.screws { display: flex; flex-wrap: wrap; gap: 4px; }
+.screws svg { width: 14px; height: 30px; }
+
+footer.disc { font-size: 13px; color: var(--muted); max-width: 90ch; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand">
-      <div class="eyebrow">Manual de servicio interactivo</div>
+    <div>
+      <div class="eyebrow">Manual de servicio interactivo · 3D</div>
       <h1>Taller Legion 5 Pro <span>16ACH6H</span></h1>
-      <div class="models">Modelo 16ACH6H · Gen 6 · AMD Ryzen 5000 H · NVIDIA RTX 30</div>
+      <div class="models">Legion 5 Pro (16″, 6) · MT 82JQ · 82JS · 82JD · 82JF</div>
     </div>
-    <div class="seg" role="group" aria-label="Vista del diagrama">
-      <button type="button" data-view="tapa" aria-pressed="true">Tapa y tornillos</button>
-      <button type="button" data-view="interior" aria-pressed="false">Interior</button>
-      <button type="button" data-view="rayosx" aria-pressed="false">Rayos X</button>
-    </div>
+    <p class="hmm-link">Procedimientos, orden y medidas de tornillos tomados del <a href="https://download.lenovo.com/Consumer/mobiles_pub/lenovo_legion_5_pro_16_hmm.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual oficial de Lenovo</a> (capítulo 4). El número de página de cada pieza remite a ese PDF.</p>
   </header>
 
-  <div class="main">
-    <section class="bench" aria-label="Diagrama de la laptop">
-      <div class="toolbar">
-        <div class="counter" aria-live="polite">
-          <span>Tornillos de la tapa retirados: <b id="cnt">0 / 10</b></span>
-          <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+  <div class="layout">
+    <section class="viewer" id="viewer" aria-label="Modelo 3D de la laptop">
+      <div class="labels" id="labels"></div>
+      <div class="vbar">
+        <div class="seg" role="group" aria-label="Cámara">
+          <button type="button" data-cam="persp" aria-pressed="true">3D</button>
+          <button type="button" data-cam="top" aria-pressed="false">Desde arriba</button>
+          <button type="button" data-cam="front" aria-pressed="false">Frente</button>
         </div>
-        <button type="button" class="btn-ghost" id="reset">Reiniciar tornillos</button>
-      </div>
-
-      <div class="stage" id="stage">
-        <div class="stage-head">
-          <span class="orient">▲ Bisagras / salidas de aire</span>
-          <span>Laptop boca abajo · izquierda y derecha invertidas</span>
+        <div class="seg" role="group" aria-label="Opciones de vista">
+          <button type="button" id="btn-xray" aria-pressed="false">Rayos X</button>
+          <button type="button" id="btn-labels" aria-pressed="true">Etiquetas</button>
+          <button type="button" id="btn-reset" aria-pressed="false">Rearmar todo</button>
         </div>
-        <svg id="diagram" viewBox="0 0 1000 760" data-view="tapa" role="img" aria-label="Vista inferior de la Legion 5 Pro"></svg>
-        <div class="stage-head" style="margin: 8px 0 0;">
-          <span class="orient">▼ Borde frontal (reposamuñecas)</span>
-          <span id="viewhint">Toca un tornillo para marcarlo como retirado</span>
-        </div>
-        <div class="tip" id="tip" hidden></div>
       </div>
-
-      <div class="legend">
-        <span><i class="dot" style="color: var(--accent)"></i>Tapa · largo 12,7 mm (×6)</span>
-        <span><i class="dot" style="color: var(--screw-b)"></i>Tapa · corto 4,2 mm (×4)</span>
-        <span><i class="dot" style="color: var(--on-chassis-muted)"></i>Tornillos internos</span>
-        <span><i class="dot" style="color: var(--ok)"></i>Retirado (marcado)</span>
-      </div>
-
-      <div class="chips" id="chips" aria-label="Componentes"></div>
+      <div class="vhint"><span>▲ Bisagras y salidas de aire</span><span>Arrastra para girar · rueda o pellizco para zoom · toca una pieza</span></div>
+      <div class="tip3d" id="tip3d" hidden></div>
+      <div class="toast" id="toast" hidden></div>
     </section>
 
     <aside class="side">
-      <div class="card" id="guidecard"></div>
-      <div class="card" id="detail" aria-live="polite"></div>
+      <div class="card" id="task" aria-live="polite"></div>
+      <div class="card">
+        <div class="eyebrow">Piezas</div>
+        <h2>Elige qué retirar</h2>
+        <div class="plist" id="plist"></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Tapete magnético</div>
+        <h2>Bandeja de tornillos</h2>
+        <p class="muted" style="font-size:13.5px">Cada tornillo que quitas aparece aquí agrupado por medida, igual que en un tapete. Al volver a instalar una pieza, sus tornillos regresan.</p>
+        <div class="tray" id="tray"></div>
+      </div>
     </aside>
   </div>
 
-  <footer class="disclaimer">
-    El diagrama es una representación a escala aproximada pensada para orientarte: la cantidad y las medidas de los tornillos de la tapa y del SSD vienen de las guías de iFixit para la 16ACH6H, pero la posición de cada pieza y de cada tornillo largo o corto es aproximada. Antes de abrir, consulta el <em>Hardware Maintenance Manual</em> (HMM) de tu modelo exacto en
-    <a href="https://pcsupport.lenovo.com" target="_blank" rel="noopener">pcsupport.lenovo.com</a>
-    buscando el número de tipo de máquina (MT) que aparece en la etiqueta de la tapa. Abrir la laptop puede afectar la garantía en algunos países.
+  <footer class="disc">
+    El modelo 3D está hecho a escala (356 × 264 mm) siguiendo las figuras del manual, pero es una reconstrucción: úsalo para orientarte y confirma cada paso con el PDF. Antes de empezar, apaga la laptop por completo y desconecta el cargador. La placa es sensible a la electricidad estática: toca metal sin pintura o usa una pulsera antiestática. Abrir el equipo puede afectar la garantía según tu país.
   </footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (() => {
-  /* ---------- Datos ---------- */
-  const SCREW_TYPES = {
-    A: { label: 'Tornillo de tapa · largo', size: '12,7 mm · PH00', color: 'var(--accent)' },
-    B: { label: 'Tornillo de tapa · corto', size: '4,2 mm · PH00', color: 'var(--screw-b)' },
-    I: { label: 'Tornillo interno', size: '', color: 'var(--on-chassis-muted)' }
+'use strict';
+const viewer = document.getElementById('viewer');
+if (!window.THREE || !THREE.OrbitControls) {
+  viewer.insertAdjacentHTML('beforeend', '<div class="fallback"><p>No se pudo cargar el motor 3D. Revisa tu conexión a internet y recarga la página.</p></div>');
+  return;
+}
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+   DATOS DEL MANUAL (HMM Legion 5 Pro 16″ Gen 6, cap. 4)
+   Unidades: milímetros. Laptop boca abajo:
+   z negativo = bisagras (atrás), z positivo = borde frontal.
+   ========================================================= */
+const SPEC = {
+  'M2 × L12.5': { len: 12.5, r: 1.0, head: 2.4, finish: 'black' },
+  'M2 × L4':    { len: 4,    r: 1.0, head: 2.4, finish: 'black' },
+  'M2 × L4.5':  { len: 4.5,  r: 1.0, head: 2.0, finish: 'silver' },
+  'M2 × L2.0':  { len: 2.0,  r: 1.0, head: 2.0, finish: 'silver' },
+  'M2.5 × L7':  { len: 7,    r: 1.25, head: 2.4, finish: 'silver' },
+  'Cautivo':    { len: 5,    r: 1.1, head: 2.6, finish: 'silver' }
+};
+
+// y = altura de la superficie donde apoya la cabeza del tornillo
+const SCREWS = [
+  // Tapa inferior — figura 3: «1» = M2 × L12.5 (6), «2» = M2 × L4 (4)
+  { id: 'c1', part: 'cover', spec: 'M2 × L12.5', x: -163, z: -121, y: 21.8, where: 'Esquina trasera izquierda' },
+  { id: 'c2', part: 'cover', spec: 'M2 × L12.5', x: -55,  z: -124, y: 21.8, where: 'Borde trasero' },
+  { id: 'c3', part: 'cover', spec: 'M2 × L12.5', x: 55,   z: -124, y: 21.8, where: 'Borde trasero' },
+  { id: 'c4', part: 'cover', spec: 'M2 × L12.5', x: 163,  z: -121, y: 21.8, where: 'Esquina trasera derecha' },
+  { id: 'c5', part: 'cover', spec: 'M2 × L12.5', x: -171, z: 2,    y: 21.8, where: 'Lateral izquierdo' },
+  { id: 'c6', part: 'cover', spec: 'M2 × L12.5', x: 171,  z: 2,    y: 21.8, where: 'Lateral derecho' },
+  { id: 'c7', part: 'cover', spec: 'M2 × L4',    x: -163, z: 121,  y: 21.8, where: 'Esquina frontal izquierda' },
+  { id: 'c8', part: 'cover', spec: 'M2 × L4',    x: -58,  z: 124,  y: 21.8, where: 'Borde frontal' },
+  { id: 'c9', part: 'cover', spec: 'M2 × L4',    x: 58,   z: 124,  y: 21.8, where: 'Borde frontal' },
+  { id: 'c10', part: 'cover', spec: 'M2 × L4',   x: 163,  z: 121,  y: 21.8, where: 'Esquina frontal derecha' },
+  // Placa SSD derecha — figura 6 (3 × M2 × L4.5)
+  { id: 'pr1', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 58,  z: 14, y: 13.6 },
+  { id: 'pr2', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 160, z: 12, y: 13.6 },
+  { id: 'pr3', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 160, z: 50, y: 13.6 },
+  // Placa SSD izquierda — figura 10 (3 × M2 × L4.5)
+  { id: 'pl1', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -158, z: -5, y: 13.6 },
+  { id: 'pl2', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -158, z: 29, y: 13.6 },
+  { id: 'pl3', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -62,  z: 12, y: 13.6 },
+  // SSD — figuras 7 y 11 (M2 × L2.0)
+  { id: 'sr1', part: 'ssdR', spec: 'M2 × L2.0', x: 136, z: 40, y: 9.1 },
+  { id: 'sl1', part: 'ssdL', spec: 'M2 × L2.0', x: -156, z: 11, y: 9.1 },
+  // Wi-Fi — figura 16 (M2 × L2.0)
+  { id: 'w1', part: 'wifi', spec: 'M2 × L2.0', x: 150, z: 39, y: 8.4 },
+  // Batería — figura 9 (6 × M2 × L4.5)
+  { id: 'b1', part: 'battery', spec: 'M2 × L4.5', x: -163, z: 64,  y: 13.3 },
+  { id: 'b2', part: 'battery', spec: 'M2 × L4.5', x: -163, z: 116, y: 13.3 },
+  { id: 'b3', part: 'battery', spec: 'M2 × L4.5', x: -92,  z: 62,  y: 13.3 },
+  { id: 'b4', part: 'battery', spec: 'M2 × L4.5', x: 10,   z: 118, y: 13.3 },
+  { id: 'b5', part: 'battery', spec: 'M2 × L4.5', x: 123,  z: 64,  y: 13.3 },
+  { id: 'b6', part: 'battery', spec: 'M2 × L4.5', x: 123,  z: 116, y: 13.3 },
+  // Módulo térmico — figura 14: «2» = M2 × L4.5, «3» = M2.5 × L7
+  { id: 't1', part: 'thermal', spec: 'M2 × L4.5', x: -70,  z: -36,  y: 17.8, step: 1 },
+  { id: 't2', part: 'thermal', spec: 'M2 × L4.5', x: 72,   z: -22,  y: 17.8, step: 1 },
+  { id: 't3', part: 'thermal', spec: 'M2.5 × L7', x: -154, z: -108, y: 17.8, step: 1 },
+  { id: 't4', part: 'thermal', spec: 'M2.5 × L7', x: 158,  z: -18,  y: 17.8, step: 1 },
+  // Módulo térmico — figura 15: 6 tornillos cautivos (se aflojan, no salen)
+  { id: 'k1', part: 'thermal', spec: 'Cautivo', x: -56, z: -101, y: 12.6, captive: true, step: 2 },
+  { id: 'k2', part: 'thermal', spec: 'Cautivo', x: -14, z: -101, y: 12.6, captive: true, step: 2 },
+  { id: 'k3', part: 'thermal', spec: 'Cautivo', x: -35, z: -57,  y: 12.6, captive: true, step: 2 },
+  { id: 'k4', part: 'thermal', spec: 'Cautivo', x: 18,  z: -106, y: 12.6, captive: true, step: 2 },
+  { id: 'k5', part: 'thermal', spec: 'Cautivo', x: 72,  z: -106, y: 12.6, captive: true, step: 2 },
+  { id: 'k6', part: 'thermal', spec: 'Cautivo', x: 45,  z: -50,  y: 12.6, captive: true, step: 2 }
+];
+const SCREW = {}; SCREWS.forEach(s => { SCREW[s.id] = s; s.state = 'in'; });
+
+const PARTS = {
+  cover: {
+    name: 'Tapa inferior', en: 'Lower case', page: 30, req: [], kind: 'part',
+    desc: 'Cubierta de plástico con rejillas de ventilación. Se sujeta con 10 tornillos y una fila de clips alrededor de todo el borde.',
+    specs: [['Tornillos', '6 × M2 × L12.5 + 4 × M2 × L4'], ['Herramientas', 'Phillips PH1, púa de plástico']],
+    warn: 'Los 6 tornillos largos van en el borde trasero y los laterales. Los 4 cortos van en el borde frontal. Un tornillo largo en un hueco corto puede dañar el teclado.',
+    steps: [
+      { type: 'screws', filter: s => s.spec === 'M2 × L12.5', text: 'Quita los 6 tornillos largos M2 × L12.5: cuatro en el borde trasero y uno en cada lateral.', tip: 'En la figura 3 del manual llevan la marca 1.' },
+      { type: 'screws', filter: s => s.spec === 'M2 × L4', text: 'Quita los 4 tornillos cortos M2 × L4 del borde frontal.', tip: 'Déjalos separados de los largos.' },
+      { type: 'action', anim: 'cover', label: 'Liberar clips y levantar', text: 'Con la púa, libera los clips en este orden: borde trasero, laterales, borde frontal. Al final, levanta la tapa desde el centro trasero.', tip: 'Figura 4: orden 3 → 4 → 5 → 6. Haz palanca hacia afuera, no hacia arriba, para no romper los clips.' }
+    ]
+  },
+  batconn: {
+    name: 'Conector de batería', en: 'Battery pack cable', page: 31, req: ['cover'], kind: 'connector',
+    desc: 'Une la batería con la placa madre. El manual lo desconecta antes de tocar cualquier otra pieza.',
+    specs: [['Ubicación', 'Centro-izquierda, entre batería y placa'], ['Herramienta', 'Uña']],
+    warn: 'Usa la uña para tirar del conector. No tires del cable.',
+    steps: [{ type: 'action', anim: 'unplug', label: 'Desconectar', text: 'Tira del conector con la uña, en paralelo a la placa, alejándolo del zócalo.', tip: 'Después mantén pulsado el botón de encendido unos segundos para descargar la energía residual.' }]
+  },
+  ssdPlateR: {
+    name: 'Placa del SSD derecho', en: 'SSD plate (right)', page: 33, req: ['batconn'], kind: 'part',
+    desc: 'Disipador de aluminio negro sobre el SSD derecho y la tarjeta Wi-Fi. Lleva una almohadilla térmica por debajo.',
+    specs: [['Tornillos', '3 × M2 × L4.5']],
+    steps: [
+      { type: 'screws', text: 'Quita los 3 tornillos M2 × L4.5 de la placa.' },
+      { type: 'action', anim: 'lift', label: 'Retirar placa', text: 'Levanta la placa con cuidado.', tip: 'No toques ni dobles la almohadilla térmica de la cara inferior.' }
+    ]
+  },
+  ssdPlateL: {
+    name: 'Placa del SSD izquierdo', en: 'SSD plate (left)', page: 33, req: ['batconn'], kind: 'part',
+    desc: 'Disipador de aluminio sobre la ranura M.2 izquierda. Si tu equipo trae un solo SSD, la ranura puede estar vacía.',
+    specs: [['Tornillos', '3 × M2 × L4.5']],
+    steps: [
+      { type: 'screws', text: 'Quita los 3 tornillos M2 × L4.5 de la placa.' },
+      { type: 'action', anim: 'lift', label: 'Retirar placa', text: 'Levanta la placa con cuidado.' }
+    ]
+  },
+  ssdR: {
+    name: 'SSD derecho', en: 'Solid-state drive', page: 34, req: ['ssdPlateR'], kind: 'part',
+    desc: 'Unidad M.2 2280 NVMe. Al quitar el tornillo se levanta sola unos grados.',
+    specs: [['Formato', 'M.2 2280 NVMe (PCIe)'], ['Tornillo', '1 × M2 × L2.0']],
+    warn: 'Si cambias el disco del sistema, clónalo o ten listo un USB de instalación de Windows antes de empezar.',
+    steps: [
+      { type: 'screws', text: 'Quita el tornillo M2 × L2.0. El SSD se levantará en ángulo.', spring: true },
+      { type: 'action', anim: 'ssd', label: 'Sacar SSD', text: 'Tira del SSD en ángulo, alejándolo de la ranura.' }
+    ]
+  },
+  ssdL: {
+    name: 'SSD izquierdo', en: 'Solid-state drive', page: 34, req: ['ssdPlateL'], kind: 'part',
+    desc: 'Segunda ranura M.2 2280. Tiene un separador roscado (stand off) donde va el tornillo.',
+    specs: [['Formato', 'M.2 2280 NVMe (PCIe)'], ['Tornillo', '1 × M2 × L2.0']],
+    steps: [
+      { type: 'screws', text: 'Quita el tornillo M2 × L2.0. El SSD se levantará en ángulo.', spring: true },
+      { type: 'action', anim: 'ssd', label: 'Sacar SSD', text: 'Tira del SSD en ángulo, alejándolo de la ranura.' }
+    ]
+  },
+  wifi: {
+    name: 'Tarjeta Wi-Fi', en: 'Wi-Fi card', page: 37, req: ['ssdPlateR'], kind: 'part',
+    desc: 'Tarjeta M.2 2230 con dos cables de antena (principal y auxiliar).',
+    specs: [['Formato', 'M.2 2230'], ['Tornillo', '1 × M2 × L2.0']],
+    warn: 'Los conectores de antena son muy frágiles: levántalos en vertical. Anota cuál va en MAIN y cuál en AUX.',
+    steps: [
+      { type: 'action', anim: 'antenna', label: 'Soltar antenas', text: 'Desconecta los cables de antena principal y auxiliar, levantándolos en vertical.' },
+      { type: 'screws', text: 'Quita el tornillo M2 × L2.0.' },
+      { type: 'action', anim: 'slideWifi', label: 'Sacar tarjeta', text: 'Saca la tarjeta tirando de ella, alejándola de la ranura.' }
+    ]
+  },
+  memShield: {
+    name: 'Blindaje de memoria', en: 'Memory shielding', page: 39, req: ['batconn'], kind: 'part',
+    desc: 'Lámina negra que cubre las dos ranuras de RAM. Va sin tornillos.',
+    specs: [['Tornillos', 'Ninguno']],
+    steps: [{ type: 'action', anim: 'peel', label: 'Retirar blindaje', text: 'Levanta el blindaje de la memoria desde un borde y retíralo.', tip: 'Guárdalo plano: hay que volver a ponerlo.' }]
+  },
+  ram1: {
+    name: 'RAM · ranura trasera', en: 'Memory', page: 39, req: ['memShield'], kind: 'part',
+    desc: 'Módulo SO-DIMM DDR4-3200. Las dos ranuras están una junto a la otra y miran en sentidos opuestos.',
+    specs: [['Tipo', 'DDR4-3200 SO-DIMM'], ['Máximo oficial', '32 GB (2 × 16 GB)'], ['Sujeción', '2 pestañas metálicas']],
+    warn: 'Usa módulos iguales en ambas ranuras para el doble canal. El primer encendido tras cambiar la RAM puede quedarse en negro 1–3 minutos.',
+    steps: [{ type: 'action', anim: 'ram', label: 'Abrir pestañas y sacar', text: 'Separa a la vez las dos pestañas metálicas. El módulo se levanta en ángulo; tira de él para sacarlo.', tip: 'Al instalar: entra a unos 30° con la muesca alineada y se presiona hasta oír el clic.' }]
+  },
+  ram2: {
+    name: 'RAM · ranura frontal', en: 'Memory', page: 39, req: ['memShield'], kind: 'part',
+    desc: 'Segundo módulo SO-DIMM DDR4-3200, enfrentado al primero.',
+    specs: [['Tipo', 'DDR4-3200 SO-DIMM'], ['Sujeción', '2 pestañas metálicas']],
+    steps: [{ type: 'action', anim: 'ram', label: 'Abrir pestañas y sacar', text: 'Separa a la vez las dos pestañas metálicas. El módulo se levanta en ángulo; tira de él para sacarlo.' }]
+  },
+  battery: {
+    name: 'Batería', en: 'Battery pack', page: 31, req: ['batconn', 'ssdR'], kind: 'part',
+    desc: 'Batería interna de 80 Wh que ocupa casi todo el borde frontal. El manual pide retirar antes la placa y el SSD derecho.',
+    specs: [['Capacidad', '80 Wh'], ['Tornillos', '6 × M2 × L4.5']],
+    warn: 'Si la batería está hinchada, no la perfores ni la dobles. Llévala a un punto de reciclaje.',
+    steps: [
+      { type: 'screws', text: 'Quita los 6 tornillos M2 × L4.5 de la batería.' },
+      { type: 'action', anim: 'lift', label: 'Retirar batería', text: 'Levanta la batería y sácala del chasis.', tip: 'Fíjate en que los cables de los altavoces no queden enganchados.' }
+    ]
+  },
+  thermal: {
+    name: 'Módulo térmico', en: 'Thermal module', page: 35, req: ['batconn', 'ssdPlateL', 'ssdPlateR'], kind: 'part',
+    desc: 'Disipador completo: dos ventiladores, heatpipes de cobre y placas de contacto sobre CPU y GPU. Sale como una sola pieza.',
+    specs: [['Ventiladores', '2 × M2 × L4.5 + 2 × M2.5 × L7'], ['Disipador', '6 tornillos cautivos']],
+    warn: 'Al reinstalar, renueva la pasta térmica de CPU y GPU. Revisa que las almohadillas de VRAM y VRM estén completas y conserven su grosor.',
+    steps: [
+      { type: 'action', anim: 'fanplugs', label: 'Desconectar ventiladores', text: 'Desconecta de la placa los dos cables de los ventiladores.' },
+      { type: 'screws', step: 1, text: 'Quita los 4 tornillos de los ventiladores: 2 × M2 × L4.5 (lado interior) y 2 × M2.5 × L7 (esquinas exteriores).' },
+      { type: 'screws', step: 2, text: 'Afloja los 6 tornillos cautivos del disipador. No salen: quedan sujetos al módulo.', tip: 'Aflójalos poco a poco y en cruz para que el disipador suba parejo.' },
+      { type: 'action', anim: 'lift', label: 'Retirar módulo', text: 'Levanta el módulo térmico completo.', tip: 'Si está pegado por la pasta, gíralo un poco de lado a lado. No hagas palanca contra la placa.' }
+    ]
+  },
+  cmos: {
+    name: 'Pila CMOS', en: 'CMOS battery', page: 40, req: ['ssdL'], kind: 'part',
+    desc: 'Pila de botón con cable, bajo el SSD izquierdo. Mantiene la hora y los ajustes de la BIOS.',
+    specs: [['Montaje', 'Adhesivo + conector']],
+    warn: 'Desconectarla devuelve la BIOS a los valores de fábrica.',
+    steps: [{ type: 'action', anim: 'lift', label: 'Desconectar y sacar', text: 'Desconecta el cable de la pila CMOS de la placa y retira la pila.' }]
+  },
+  speakers: {
+    name: 'Altavoces', en: 'Speakers', page: 41, req: ['battery'], kind: 'part',
+    desc: 'Dos altavoces en las esquinas frontales, unidos por un mismo cable. El izquierdo queda bajo la batería.',
+    specs: [['Tornillos', 'Ninguno (gomas de posicionamiento)']],
+    steps: [{ type: 'action', anim: 'lift', label: 'Retirar altavoces', text: 'Desconecta el cable de los altavoces de la placa, sácalo de sus guías y levanta los altavoces.' }]
+  },
+  cpu: {
+    name: 'Procesador AMD Ryzen', en: 'CPU', page: null, req: ['thermal'], kind: 'info',
+    desc: 'Ryzen 5 5600H o Ryzen 7 5800H, soldado a la placa (BGA). No se puede cambiar: solo se limpia y se renueva la pasta térmica.',
+    specs: [['Montaje', 'BGA soldado'], ['Mantenimiento', 'Pasta térmica nueva']]
+  },
+  gpu: {
+    name: 'Gráfica NVIDIA RTX', en: 'GPU', page: null, req: ['thermal'], kind: 'info',
+    desc: 'RTX 3050 Ti, 3060 o 3070 según la configuración, con la VRAM alrededor. Soldada a la placa.',
+    specs: [['Montaje', 'BGA soldada'], ['VRAM', 'Chips GDDR6 con almohadillas']]
+  }
+};
+const ORDER = ['cover', 'batconn', 'memShield', 'ram1', 'ram2', 'ssdPlateR', 'ssdR', 'wifi', 'ssdPlateL', 'ssdL', 'cmos', 'battery', 'speakers', 'thermal', 'cpu', 'gpu'];
+const state = { part: {}, sel: null, proc: null, busy: false, xray: false, labels: true, hover: null };
+ORDER.forEach(id => { state.part[id] = 'installed'; });
+
+/* =========================================================
+   ESCENA
+   ========================================================= */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  viewer.insertAdjacentHTML('beforeend', '<div class="fallback"><p>Tu navegador no tiene WebGL activado, así que no puede mostrar el modelo 3D.</p></div>');
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+viewer.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 5, 6000);
+camera.position.set(-60, 400, 400);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 8, 8);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 80;
+controls.maxDistance = 1400;
+controls.maxPolarAngle = Math.PI * 0.47;
+controls.screenSpacePanning = true;
+
+// Entorno para reflejos metálicos (estudio sencillo)
+(function env() {
+  const pm = new THREE.PMREMGenerator(renderer);
+  const es = new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(100, 60, 100), new THREE.MeshBasicMaterial({ color: 0x5c6466, side: THREE.BackSide })));
+  const panel = (w, h, x, y, z, ry, rx, c) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); es.add(m);
   };
+  panel(60, 30, 0, 29, 0, 0, Math.PI / 2, 0xffffff);
+  panel(30, 20, -49, 10, 0, Math.PI / 2, 0, 0xdfe8ff);
+  panel(30, 20, 49, 6, 10, -Math.PI / 2, 0, 0xffe9d6);
+  panel(80, 6, 0, -20, -49, 0, 0, 0x9aa4a8);
+  scene.environment = pm.fromScene(es, 0.03).texture;
+  pm.dispose();
+})();
 
-  const COVER_SCREWS = [
-    { id: 'cs1',  x: 70,  y: 44,  t: 'A', where: 'Esquina trasera izquierda (junto a la bisagra)' },
-    { id: 'cs2',  x: 360, y: 44,  t: 'A', where: 'Borde trasero, centro-izquierda' },
-    { id: 'cs3',  x: 640, y: 44,  t: 'A', where: 'Borde trasero, centro-derecha' },
-    { id: 'cs4',  x: 930, y: 44,  t: 'A', where: 'Esquina trasera derecha (junto a la bisagra)' },
-    { id: 'cs5',  x: 38,  y: 400, t: 'A', where: 'Lateral izquierdo, centro' },
-    { id: 'cs6',  x: 962, y: 400, t: 'A', where: 'Lateral derecho, centro' },
-    { id: 'cs7',  x: 70,  y: 722, t: 'B', where: 'Esquina frontal izquierda' },
-    { id: 'cs8',  x: 360, y: 722, t: 'B', where: 'Borde frontal, centro-izquierda' },
-    { id: 'cs9',  x: 640, y: 722, t: 'B', where: 'Borde frontal, centro-derecha' },
-    { id: 'cs10', x: 930, y: 722, t: 'B', where: 'Esquina frontal derecha' }
-  ];
+scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x3a3f3c, 0.35));
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(-260, 520, 300);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 50, far: 1500 });
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.4;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe9ff, 0.45);
+fill.position.set(350, 260, -260);
+scene.add(fill);
 
-  const GROUP_COLORS = {
-    'Actualizable': 'var(--ok)',
-    'Reemplazable': 'var(--warn)',
-    'Soldado': 'var(--danger)'
-  };
+/* ---------- utilidades ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+const M = (color, rough, metal, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: rough, metalness: metal }, extra || {}));
+function roundRect(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+function rrPath(w, h, r, cx, cy) {
+  const p = new THREE.Path(), x = cx - w / 2, y = cy - h / 2;
+  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
+  p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+  p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y);
+  return p;
+}
+// Extruye una forma del plano XY hacia +y del mundo (la y de la forma pasa a ser -z)
+function slab(shape, depth, mat, y0) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 10 });
+  g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, mat);
+  m.position.y = y0 || 0;
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function box(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x || 0, (y || 0) + h / 2, z || 0);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function cyl(r, h, mat, x, y, z, seg) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 32), mat);
+  m.position.set(x || 0, (y || 0) + h / 2, z || 0);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+// Caja con textura solo en la cara superior
+function topBox(w, h, d, sideMat, topTex, x, y, z) {
+  const top = M(0xffffff, 0.55, 0.05, { map: topTex });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [sideMat, sideMat, top, sideMat, sideMat, sideMat]);
+  m.position.set(x || 0, (y || 0) + h / 2, z || 0);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
 
-  const C = {}; // componentes por id
-  const COMPONENTS = [
-    {
-      id: 'ram', name: 'Memoria RAM', short: 'RAM', group: 'Actualizable',
-      desc: 'Dos ranuras SO-DIMM apiladas en el centro de la placa, normalmente bajo una lámina protectora negra. Se sujetan con dos pestañas metálicas laterales, sin tornillos.',
-      specs: [['Ranuras', '2 × SO-DIMM (apiladas)'], ['Tipo', 'DDR4-3200 (PC4-25600)'], ['Máximo oficial', '32 GB (2 × 16 GB)'], ['Tornillos', 'Ninguno (pestañas)']],
-      steps: ['Retira la tapa inferior y desconecta la batería.', 'Levanta la lámina protectora con cuidado (no la arranques, tiene adhesivo).', 'Abre hacia afuera las dos pestañas metálicas de la ranura al mismo tiempo.', 'El módulo se levanta solo a unos 30°; tíralo hacia afuera en ese ángulo.'],
-      warn: 'Usa módulos en pares iguales (misma capacidad y velocidad) para mantener el modo de doble canal. El primer encendido tras cambiar la RAM puede quedarse en pantalla negra 1–3 minutos mientras entrena la memoria: no lo apagues.',
-      guide: 'ram'
-    },
-    {
-      id: 'ssd1', name: 'SSD M.2 · ranura 1', short: 'SSD 1', group: 'Actualizable',
-      desc: 'Ranura M.2 2280 del lado derecho (con la laptop boca abajo). Está cubierta por un blindaje metálico sujeto con 3 tornillos. En muchas unidades trae el disco del sistema.',
-      specs: [['Formato', 'M.2 2280, clave M, solo NVMe'], ['Blindaje', '3 × 5,1 mm · PH00'], ['SSD', '1 × 2,6 mm · PH1'], ['Grosor', 'SSD de una cara recomendado']],
-      steps: ['Desconecta la batería.', 'Quita los 3 tornillos del blindaje (5,1 mm) y retíralo.', 'Quita el tornillo del extremo del SSD (2,6 mm).', 'El SSD salta solo a unos 30°; desliza hacia afuera del conector.'],
-      warn: 'Un SSD con chips por las dos caras puede no caber bajo el blindaje. Guarda la lámina térmica y pásala al disco nuevo. No uses SSD SATA: esta ranura es solo NVMe.',
-      screws: [
-        { id: 'ssd1-s', x: 852, y: 349, size: '2,6 mm · PH1 (SSD)' },
-        { id: 'ssd1-b1', x: 628, y: 314, size: '5,1 mm · PH00 (blindaje)' },
-        { id: 'ssd1-b2', x: 628, y: 386, size: '5,1 mm · PH00 (blindaje)' },
-        { id: 'ssd1-b3', x: 840, y: 314, size: '5,1 mm · PH00 (blindaje)' }
-      ],
-      guide: 'ssd'
-    },
-    {
-      id: 'ssd2', name: 'SSD M.2 · ranura 2', short: 'SSD 2', group: 'Actualizable',
-      desc: 'Ranura M.2 2280 del lado izquierdo (con la laptop boca abajo). En muchas unidades viene vacía: ideal para añadir almacenamiento sin tocar el disco del sistema.',
-      specs: [['Formato', 'M.2 2280, clave M, solo NVMe'], ['Interfaz', 'PCIe NVMe (no admite SATA)'], ['Tornillos', '1 × ≈ 2,6 mm (a veces viene sin él)']],
-      steps: ['Desconecta la batería.', 'Si hay tornillo o separador, retíralo.', 'Inserta el SSD a 30° en el conector, bájalo y atorníllalo.'],
-      warn: 'Si la ranura vino vacía puede faltar el tornillo. Un kit de tornillos M.2 para laptop lo resuelve.',
-      screws: [{ id: 'ssd2-s', x: 148, y: 349, size: '≈ 2,6 mm · PH1' }],
-      guide: 'ssd'
-    },
-    {
-      id: 'wifi', name: 'Tarjeta Wi-Fi / Bluetooth', short: 'Wi-Fi', group: 'Reemplazable',
-      desc: 'Tarjeta M.2 2230 con dos cables de antena (principal y auxiliar) que suben hacia la pantalla por las bisagras.',
-      specs: [['Formato', 'M.2 2230, clave E'], ['Estándar', 'Wi-Fi 6 / 6E según modelo'], ['Tornillos', '1 × ≈ M2 × 3 mm']],
-      steps: ['Desconecta la batería.', 'Quita el soporte metálico y el tornillo.', 'Haz palanca suave en los conectores de antena hacia arriba (nunca tires del cable).', 'Desliza la tarjeta fuera del conector.'],
-      warn: 'Anota qué cable va en cada conector (MAIN / AUX). Los conectores de antena son muy frágiles.',
-      screws: [{ id: 'wifi-s', x: 907, y: 404, size: '≈ M2 × 3 mm' }]
-    },
-    {
-      id: 'battery', name: 'Batería', short: 'Batería', group: 'Reemplazable',
-      desc: 'Batería interna de polímero de litio que ocupa casi todo el frente del chasis. Se atornilla al chasis y se conecta a la placa con un conector plano.',
-      specs: [['Capacidad', '80 Wh, 4 celdas'], ['Tornillos', '4 × ≈ M2 × 4 mm (puede variar)'], ['Conector', 'Al centro, hacia la placa']],
-      steps: ['Desconecta primero el conector de la batería (deslízalo en paralelo a la placa).', 'Quita los tornillos de la batería.', 'Levanta la batería desde el borde más cercano a la placa.'],
-      warn: 'Si la batería está hinchada, no la perfores ni la dobles. Llévala a un centro de reciclaje y no la cargues más.',
-      screws: [
-        { id: 'bat-s1', x: 228, y: 482, size: '≈ M2 × 4 mm' },
-        { id: 'bat-s2', x: 772, y: 482, size: '≈ M2 × 4 mm' },
-        { id: 'bat-s3', x: 228, y: 682, size: '≈ M2 × 4 mm' },
-        { id: 'bat-s4', x: 772, y: 682, size: '≈ M2 × 4 mm' }
-      ],
-      guide: 'bateria'
-    },
-    {
-      id: 'batconn', name: 'Conector de batería', short: 'Conector bat.', group: 'Reemplazable',
-      desc: 'El primer paso de cualquier reparación interna. Desconectarlo elimina la energía de la placa y evita cortos al manipular RAM, SSD o el disipador.',
-      specs: [['Ubicación', 'Centro, entre batería y placa'], ['Herramienta', 'Uñas o espátula de plástico']],
-      steps: ['Empuja el conector en paralelo a la placa, alejándolo del zócalo, con ambas uñas o una espátula de plástico.', 'No levantes el conector hacia arriba ni tires de los cables.'],
-      warn: 'Tras desconectar, mantén pulsado el botón de encendido 15 segundos para descargar la energía residual.',
-      guide: 'tapa'
-    },
-    {
-      id: 'fanL', name: 'Ventilador izquierdo', short: 'Vent. izq.', group: 'Reemplazable',
-      desc: 'Uno de los dos ventiladores centrífugos. Expulsa el aire caliente a través de las aletas del disipador hacia atrás y los laterales.',
-      specs: [['Tipo', 'Centrífugo, 12 V aprox.'], ['Tornillos', '3 × ≈ M2 × 4 mm'], ['Conector', 'Cable plano de 4 pines a la placa']],
-      steps: ['Desconecta la batería.', 'Desconecta el cable del ventilador de la placa.', 'Quita los 3 tornillos y retíralo.'],
-      warn: 'Al usar aire comprimido, sujeta las aspas con un palillo: si giran muy rápido pueden dañar el motor o generar corriente hacia la placa.',
-      screws: [
-        { id: 'fl-s1', x: 98, y: 120, size: '≈ M2 × 4 mm' },
-        { id: 'fl-s2', x: 258, y: 140, size: '≈ M2 × 4 mm' },
-        { id: 'fl-s3', x: 112, y: 288, size: '≈ M2 × 4 mm' }
-      ],
-      guide: 'ventiladores'
-    },
-    {
-      id: 'fanR', name: 'Ventilador derecho', short: 'Vent. der.', group: 'Reemplazable',
-      desc: 'Segundo ventilador centrífugo, en el lado opuesto. Comparte el disipador con el izquierdo.',
-      specs: [['Tipo', 'Centrífugo, 12 V aprox.'], ['Tornillos', '3 × ≈ M2 × 4 mm'], ['Conector', 'Cable plano de 4 pines a la placa']],
-      steps: ['Desconecta la batería.', 'Desconecta el cable del ventilador de la placa.', 'Quita los 3 tornillos y retíralo.'],
-      warn: 'Sujeta las aspas al limpiar con aire comprimido.',
-      screws: [
-        { id: 'fr-s1', x: 902, y: 120, size: '≈ M2 × 4 mm' },
-        { id: 'fr-s2', x: 742, y: 140, size: '≈ M2 × 4 mm' },
-        { id: 'fr-s3', x: 888, y: 288, size: '≈ M2 × 4 mm' }
-      ],
-      guide: 'ventiladores'
-    },
-    {
-      id: 'heatsink', name: 'Disipador (heatpipes)', short: 'Disipador', group: 'Reemplazable',
-      desc: 'Conjunto de tubos de calor de cobre que une CPU y GPU con las aletas de ambos ventiladores. Los tornillos están numerados: se aflojan en orden inverso y se aprietan en orden numérico, en cruz.',
-      specs: [['Contacto', 'CPU + GPU con pasta térmica; VRAM y VRM con almohadillas'], ['Tornillos', '8 cautivos numerados (≈ 4 CPU + 4 GPU)'], ['Orden', 'Apretar 1 → 8, aflojar 8 → 1']],
-      steps: ['Desconecta la batería y los dos ventiladores.', 'Afloja los tornillos cautivos en orden inverso (8 → 1), media vuelta cada uno y repite.', 'Levanta el disipador con cuidado; si está pegado, gíralo ligeramente, no hagas palanca.'],
-      warn: 'Revisa el tipo de interfaz térmica antes de limpiar. Si ves metal líquido (brillante, plateado), no uses papel áspero y protege los componentes alrededor del chip. Conserva el grosor original de las almohadillas térmicas.',
-      screws: [
-        { id: 'hs-1', x: 318, y: 132, n: 1, size: 'Cautivo' },
-        { id: 'hs-2', x: 442, y: 242, n: 2, size: 'Cautivo' },
-        { id: 'hs-3', x: 442, y: 132, n: 3, size: 'Cautivo' },
-        { id: 'hs-4', x: 318, y: 242, n: 4, size: 'Cautivo' },
-        { id: 'hs-5', x: 506, y: 126, n: 5, size: 'Cautivo' },
-        { id: 'hs-6', x: 656, y: 256, n: 6, size: 'Cautivo' },
-        { id: 'hs-7', x: 656, y: 126, n: 7, size: 'Cautivo' },
-        { id: 'hs-8', x: 506, y: 256, n: 8, size: 'Cautivo' }
-      ],
-      guide: 'pasta'
-    },
-    {
-      id: 'cpu', name: 'Procesador (CPU)', short: 'CPU', group: 'Soldado',
-      desc: 'AMD Ryzen 5 5600H o Ryzen 7 5800H (8 núcleos, Zen 3) según configuración. Está soldado a la placa (BGA) y no se puede cambiar.',
-      specs: [['Montaje', 'BGA, soldado'], ['Mantenimiento', 'Cambio de pasta térmica']],
-      steps: ['No se retira. Solo se accede para limpiar y renovar la pasta térmica.'],
-      warn: 'No presiones con fuerza sobre el chip desnudo al limpiar.',
-      guide: 'pasta'
-    },
-    {
-      id: 'gpu', name: 'Gráfica (GPU) + VRAM', short: 'GPU', group: 'Soldado',
-      desc: 'NVIDIA GeForce RTX 3050 Ti, 3060 o 3070 según configuración, con los chips de VRAM alrededor. Soldada a la placa.',
-      specs: [['Montaje', 'BGA, soldada'], ['VRAM', '4–8 GB GDDR6 en chips alrededor'], ['Mantenimiento', 'Pasta en el núcleo, almohadillas en VRAM']],
-      steps: ['No se retira. Se accede para cambiar pasta y almohadillas térmicas.'],
-      warn: 'Las almohadillas de la VRAM deben tener el grosor correcto (normalmente 1–1,5 mm). Si son demasiado gruesas, el disipador no hará buen contacto con el núcleo.',
-      guide: 'pasta'
-    },
-    {
-      id: 'cmos', name: 'Pila CMOS / RTC', short: 'Pila CMOS', group: 'Reemplazable',
-      desc: 'Pequeña pila de botón con cable, forrada en plástico. Mantiene la hora y algunos ajustes de BIOS cuando la batería principal está desconectada.',
-      specs: [['Tipo', 'Pila de botón tipo CR2032 con cable'], ['Montaje', 'Adhesivo + conector a la placa']],
-      steps: ['Desconecta la batería principal.', 'Desconecta el cable de la pila y despégala.'],
-      warn: 'Desconectarla reinicia la BIOS a valores de fábrica. Útil si la laptop no enciende tras un cambio.'
-    },
-    {
-      id: 'spkL', name: 'Altavoz izquierdo', short: 'Altavoz izq.', group: 'Reemplazable',
-      desc: 'Altavoz estéreo en la esquina frontal, junto a la batería. Su cable recorre el borde del chasis hasta la placa.',
-      specs: [['Montaje', 'Gomas de posicionamiento, sin tornillos o con 1–2']],
-      steps: ['Desconecta el cable de audio de la placa.', 'Saca el cable de sus guías y levanta el altavoz.'],
-      warn: 'Al reinstalar, vuelve a pasar el cable por sus guías para que no lo pellizque la tapa.'
-    },
-    {
-      id: 'spkR', name: 'Altavoz derecho', short: 'Altavoz der.', group: 'Reemplazable',
-      desc: 'Altavoz estéreo de la esquina frontal opuesta.',
-      specs: [['Montaje', 'Gomas de posicionamiento, sin tornillos o con 1–2']],
-      steps: ['Desconecta el cable de audio de la placa.', 'Saca el cable de sus guías y levanta el altavoz.'],
-      warn: 'Al reinstalar, vuelve a pasar el cable por sus guías.'
+/* ---------- materiales base ---------- */
+const MAT = {
+  chassis: M(0x3a3f44, 0.5, 0.35),
+  rubber: M(0x111214, 0.92, 0),
+  black: M(0x16181b, 0.45, 0.1),
+  blackMatte: M(0x1b1d20, 0.8, 0.05),
+  copper: M(0xc0773d, 0.28, 1),
+  nickel: M(0xc9cdd1, 0.25, 1),
+  alu: M(0xb7bcc2, 0.32, 1),
+  anodized: M(0x1d2023, 0.42, 0.6),
+  gold: M(0xd8ab4c, 0.28, 1),
+  white: M(0xe9e6df, 0.55, 0),
+  pcbEdge: M(0x1a2a44, 0.6, 0.1),
+  ramEdge: M(0x0d4a32, 0.6, 0.1),
+  die: M(0x2b2f36, 0.12, 0.6),
+  screwBlack: M(0x2b2e33, 0.38, 0.85),
+  screwSilver: M(0xaab0b6, 0.3, 1),
+  wireRed: M(0xb3261e, 0.5, 0), wireBlack: M(0x141414, 0.5, 0), wireYellow: M(0xd8b52a, 0.5, 0)
+};
+
+/* ---------- texturas ---------- */
+function pcbTexture(w, h, seed) {
+  return canvasTex(w, h, (g, W, H) => {
+    const r = rng(seed);
+    g.fillStyle = '#1c3150'; g.fillRect(0, 0, W, H);
+    g.globalAlpha = 0.55;
+    for (let i = 0; i < 260; i++) {
+      g.strokeStyle = r() > 0.5 ? '#2a4a74' : '#25426a'; g.lineWidth = 1 + r() * 2;
+      let x = r() * W, y = r() * H; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { if (r() > 0.5) x += (r() - 0.5) * 180; else y += (r() - 0.5) * 180; if (r() > 0.7) { x += 30; y += 30; } g.lineTo(x, y); }
+      g.stroke();
     }
-  ];
-  COMPONENTS.forEach(c => { C[c.id] = c; });
-
-  const GUIDES = {
-    tapa: {
-      title: 'Quitar la tapa inferior', diff: 1, time: '10 min',
-      tools: 'Destornillador Phillips PH00, púa o espátula de plástico',
-      steps: [
-        { view: 'tapa', text: 'Apaga la laptop por completo (Inicio → Apagar, no suspender) y desconecta el cargador y todos los cables.', tip: 'Si tu BIOS lo permite, activa “Disable Built-in Battery”: la laptop se apaga y la batería queda aislada hasta que conectes el cargador.' },
-        { view: 'tapa', text: 'Colócala boca abajo sobre una superficie suave y limpia, con las bisagras alejadas de ti.', tip: 'Una toalla o un tapete antiestático evita rayones en la tapa y en la pantalla.' },
-        { view: 'tapa', text: 'Retira los 10 tornillos de la tapa con un PH00: 6 largos (12,7 mm) y 4 cortos (4,2 mm). Toca cada uno en el diagrama para marcarlo mientras lo quitas.', targets: COVER_SCREWS.map(s => s.id), tip: 'Colócalos sobre la mesa en la misma posición que tenían. Si al sacarlo ves que un tornillo es corto donde el diagrama marca largo, corrige tu tapete: lo que cuenta es tu equipo.' },
-        { view: 'tapa', text: 'Introduce la púa por una esquina y recorre los laterales, las rejillas y por último el borde frontal, liberando los clips.', tip: 'Los clips se rompen con facilidad. Haz palanca hacia afuera, no hacia arriba, y no fuerces una zona que no cede: revisa que no quede ningún tornillo.' },
-        { view: 'interior', text: 'Levanta la tapa y apártala. Lo primero que verás: batería al frente, placa con ventiladores al fondo.', targets: ['battery', 'fanL', 'fanR'] },
-        { view: 'interior', text: 'Desconecta el conector de la batería empujándolo en paralelo a la placa.', targets: ['batconn'], tip: 'Después mantén pulsado el botón de encendido 15 s para descargar la energía residual.' }
-      ]
-    },
-    ram: {
-      title: 'Ampliar o cambiar la RAM', diff: 1, time: '15 min', pre: 'tapa',
-      tools: 'Pulsera antiestática (recomendada)',
-      steps: [
-        { view: 'interior', text: 'Con la tapa retirada, confirma que la batería está desconectada.', targets: ['batconn'] },
-        { view: 'interior', text: 'Localiza las ranuras SO-DIMM en el centro y levanta la lámina protectora.', targets: ['ram'] },
-        { view: 'interior', text: 'Abre hacia afuera las dos pestañas laterales a la vez. El módulo se levantará a unos 30°.', targets: ['ram'] },
-        { view: 'interior', text: 'Retira el módulo e inserta el nuevo a 30°, con la muesca alineada, hasta el fondo del conector.', targets: ['ram'], tip: 'Sujeta los módulos por los bordes. No toques los contactos dorados.' },
-        { view: 'interior', text: 'Presiona el módulo hacia abajo hasta que las pestañas hagan clic. Repite con la ranura de abajo si cambias ambos.', targets: ['ram'] },
-        { view: 'interior', text: 'Reconecta la batería, coloca la tapa y enciende. El primer arranque puede tardar 1–3 minutos en pantalla negra.', targets: ['batconn'], tip: 'Comprueba la capacidad en Administrador de tareas → Rendimiento → Memoria.' }
-      ]
-    },
-    ssd: {
-      title: 'Instalar o cambiar un SSD', diff: 1, time: '15 min', pre: 'tapa',
-      tools: 'Phillips PH00 y PH1, SSD NVMe M.2 2280 (no SATA)',
-      steps: [
-        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería.', targets: ['batconn'] },
-        { view: 'interior', text: 'Elige la ranura: la 1 suele tener el disco de Windows; la 2 suele estar libre.', targets: ['ssd1', 'ssd2'] },
-        { view: 'interior', text: 'En la ranura derecha, quita primero los 3 tornillos del blindaje (5,1 mm, PH00) y retíralo.', targets: ['ssd1-b1', 'ssd1-b2', 'ssd1-b3'] },
-        { view: 'interior', text: 'Quita el tornillo del extremo del SSD (2,6 mm) o de la ranura vacía. El SSD salta solo a unos 30°.', targets: ['ssd1-s', 'ssd2-s'] },
-        { view: 'interior', text: 'Inserta el SSD a 30° en el conector, bájalo y fíjalo con el tornillo.', targets: ['ssd1', 'ssd2'], tip: 'Pasa la lámina térmica o el disipador del disco viejo al nuevo.' },
-        { view: 'interior', text: 'Reconecta la batería y cierra. En Windows, abre Administración de discos e inicializa el disco nuevo (GPT).', targets: ['batconn'], tip: 'Si reemplazas el disco del sistema, clónalo antes o instala Windows desde un USB.' }
-      ]
-    },
-    ventiladores: {
-      title: 'Limpiar ventiladores y aletas', diff: 2, time: '30 min', pre: 'tapa',
-      tools: 'Aire comprimido, brocha suave, palillo, PH0/PH1',
-      steps: [
-        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería.', targets: ['batconn'] },
-        { view: 'interior', text: 'Sujeta las aspas con un palillo y sopla con aire comprimido desde el centro del ventilador hacia afuera.', targets: ['fanL', 'fanR'] },
-        { view: 'interior', text: 'Sopla las aletas del disipador desde dentro hacia las rejillas traseras para sacar la pelusa acumulada.', targets: ['heatsink'] },
-        { view: 'interior', text: 'Para una limpieza a fondo: desconecta el cable del ventilador, quita sus 3 tornillos y retíralo.', targets: ['fl-s1', 'fl-s2', 'fl-s3', 'fr-s1', 'fr-s2', 'fr-s3'], tip: 'Con el ventilador fuera, retira la capa de polvo que tapa la cara interior de las aletas.' },
-        { view: 'tapa', text: 'Limpia también las rejillas de entrada de la tapa antes de volver a montarla.', targets: [] }
-      ]
-    },
-    bateria: {
-      title: 'Reemplazar la batería', diff: 2, time: '20 min', pre: 'tapa',
-      tools: 'Phillips PH0/PH1, espátula de plástico, batería original',
-      steps: [
-        { view: 'interior', text: 'Con la tapa retirada, desconecta el conector de la batería.', targets: ['batconn'] },
-        { view: 'interior', text: 'Retira los tornillos de la batería.', targets: ['bat-s1', 'bat-s2', 'bat-s3', 'bat-s4'], tip: 'Algunas versiones tienen 5 tornillos. Revisa los bordes cerca de los altavoces.' },
-        { view: 'interior', text: 'Levanta la batería desde el borde de la placa. Revisa que los cables de los altavoces no queden enganchados.', targets: ['battery', 'spkL', 'spkR'] },
-        { view: 'interior', text: 'Coloca la batería nueva, atorníllala y conecta el conector.', targets: ['battery', 'batconn'] },
-        { view: 'tapa', text: 'Cierra la tapa y conecta el cargador para encender (si usaste “Disable Built-in Battery”, es obligatorio). Haz un ciclo de carga completo.', targets: [] }
-      ]
-    },
-    pasta: {
-      title: 'Cambiar pasta térmica', diff: 3, time: '60 min', pre: 'tapa',
-      tools: 'PH0/PH1, alcohol isopropílico 90 %+, paños sin pelusa, pasta térmica, almohadillas (opcional)',
-      steps: [
-        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería y los cables de ambos ventiladores.', targets: ['batconn', 'fanL', 'fanR'] },
-        { view: 'interior', text: 'Afloja los tornillos cautivos del disipador en orden inverso: 8 → 1, media vuelta cada uno y repite.', targets: ['hs-8', 'hs-7', 'hs-6', 'hs-5', 'hs-4', 'hs-3', 'hs-2', 'hs-1'] },
-        { view: 'interior', text: 'Quita los tornillos de los ventiladores si están unidos al disipador y levanta todo el conjunto.', targets: ['heatsink', 'fl-s1', 'fl-s2', 'fl-s3', 'fr-s1', 'fr-s2', 'fr-s3'] },
-        { view: 'interior', text: 'Limpia la pasta vieja de CPU, GPU y de las placas de cobre con alcohol isopropílico.', targets: ['cpu', 'gpu'], tip: 'Revisa las almohadillas de VRAM y VRM. Si se rompen, sustitúyelas por unas del mismo grosor.' },
-        { view: 'interior', text: 'Aplica pasta nueva: un punto o una X fina sobre CPU y cubre por completo el núcleo de la GPU.', targets: ['cpu', 'gpu'] },
-        { view: 'interior', text: 'Coloca el disipador y aprieta en orden 1 → 8, poco a poco y en cruz, hasta el tope.', targets: ['hs-1', 'hs-2', 'hs-3', 'hs-4', 'hs-5', 'hs-6', 'hs-7', 'hs-8'] },
-        { view: 'interior', text: 'Reconecta ventiladores y batería. Enciende y comprueba temperaturas con una prueba de estrés.', targets: ['fanL', 'fanR', 'batconn'] }
-      ]
+    g.globalAlpha = 1;
+    for (let i = 0; i < 420; i++) {
+      const x = r() * W, y = r() * H, a = r() > 0.5, w = a ? 6 + r() * 6 : 3 + r() * 3, h = a ? 3 + r() * 3 : 6 + r() * 6;
+      g.fillStyle = r() > 0.3 ? '#2a2420' : '#5c4a33'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#c9c4b8'; if (a) { g.fillRect(x - 1.5, y, 2, h); g.fillRect(x + w - 0.5, y, 2, h); } else { g.fillRect(x, y - 1.5, w, 2); g.fillRect(x, y + h - 0.5, w, 2); }
     }
-  };
-
-  /* ---------- Estado ---------- */
-  const STORE = 'legion5pro-taller-v1';
-  const state = { view: 'tapa', sel: null, removed: new Set(), guide: null, step: 0, done: {} };
-  try {
-    const raw = localStorage.getItem(STORE);
-    if (raw) {
-      const s = JSON.parse(raw);
-      (s.removed || []).forEach(id => state.removed.add(id));
-      state.done = s.done || {};
-    }
-  } catch (e) { /* sin almacenamiento */ }
-  const save = () => {
-    try { localStorage.setItem(STORE, JSON.stringify({ removed: [...state.removed], done: state.done })); } catch (e) {}
-  };
-
-  /* ---------- Dibujo SVG ---------- */
-  const svg = document.getElementById('diagram');
-  const screwOwner = {}; // id tornillo -> componente o null (tapa)
-  const screwInfo = {};
-
-  function screwSVG(s, kind) {
-    const r = kind === 'cover' ? 14 : 10;
-    const col = kind === 'cover' ? SCREW_TYPES[s.t].color : 'var(--on-chassis-muted)';
-    const label = kind === 'cover' ? `Tornillo de tapa ${s.id.slice(2)}` : `Tornillo ${s.n ? '#' + s.n + ' ' : ''}de ${s.owner}`;
-    return `<g class="screw" data-screw="${s.id}" tabindex="0" role="button" aria-label="${label}">
-      <circle class="halo" cx="${s.x}" cy="${s.y}" r="${r + 9}" fill="none" stroke="var(--accent)" stroke-width="3"/>
-      <circle cx="${s.x}" cy="${s.y}" r="${r + 10}" fill="transparent"/>
-      <circle class="ring" cx="${s.x}" cy="${s.y}" r="${r}" fill="var(--chassis-2)" stroke="${col}" stroke-width="3"/>
-      <g class="head">
-        <circle cx="${s.x}" cy="${s.y}" r="${r - 4}" fill="var(--chassis-edge)"/>
-        <path d="M${s.x - r * .45} ${s.y}H${s.x + r * .45}M${s.x} ${s.y - r * .45}V${s.y + r * .45}" stroke="var(--chassis)" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <path class="tick" d="M${s.x - r * .45} ${s.y + 1}l${r * .3} ${r * .32} ${r * .6}-${r * .7}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      ${s.n ? `<text class="svg-num" x="${s.x + r + 3}" y="${s.y - r + 1}">${s.n}</text>` : ''}
-    </g>`;
-  }
-
-  function fan(cx, cy, r) {
-    let blades = '';
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2;
-      const x1 = cx + Math.cos(a) * r * 0.34, y1 = cy + Math.sin(a) * r * 0.34;
-      const x2 = cx + Math.cos(a + 0.35) * r * 0.86, y2 = cy + Math.sin(a + 0.35) * r * 0.86;
-      blades += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(cx + Math.cos(a + 0.1) * r * 0.7).toFixed(1)} ${(cy + Math.sin(a + 0.1) * r * 0.7).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="var(--on-chassis-muted)" stroke-width="2" fill="none" opacity=".55"/>`;
-    }
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="3"/>
-      <g class="fan-blades">${blades}<circle cx="${cx}" cy="${cy}" r="${r * 0.3}" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/></g>`;
-  }
-
-  function fins(x, y, w, h) {
-    let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--chassis-2)"/>`;
-    for (let i = x + 4; i < x + w - 2; i += 6) s += `<line x1="${i}" y1="${y + 2}" x2="${i}" y2="${y + h - 2}" stroke="var(--copper)" stroke-width="1.6" opacity=".8"/>`;
-    return s;
-  }
-
-  function dimm(x, y, w, h, lighter) {
-    let chips = '';
-    for (let i = 0; i < 4; i++) chips += `<rect x="${x + 16 + i * ((w - 40) / 4)}" y="${y + 14}" width="${(w - 40) / 4 - 8}" height="${h - 38}" rx="2" fill="var(--chassis)"/>`;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${lighter ? 'var(--pcb-2)' : '#0f3a2e'}" stroke="var(--pcb-2)" stroke-width="1.5"/>
-      ${chips}<rect x="${x + 8}" y="${y + h - 14}" width="${w - 16}" height="10" fill="var(--gold)" opacity=".85"/>`;
-  }
-
-  function m2(x, y, w, h, label, filled) {
-    const conn = label === 'right' ? `<rect x="${x - 10}" y="${y + 6}" width="12" height="${h - 12}" fill="var(--chassis)"/>` : `<rect x="${x + w - 2}" y="${y + 6}" width="12" height="${h - 12}" fill="var(--chassis)"/>`;
-    if (!filled) return `${conn}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="var(--on-chassis-muted)" stroke-width="2" stroke-dasharray="7 5"/>`;
-    let chips = '';
-    for (let i = 0; i < 3; i++) chips += `<rect x="${x + 50 + i * 50}" y="${y + 12}" width="40" height="${h - 24}" rx="2" fill="var(--chassis)"/>`;
-    return `${conn}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#123a30" stroke="var(--pcb-2)" stroke-width="1.5"/>${chips}
-      <rect x="${x + 4}" y="${y + 4}" width="34" height="${h - 8}" rx="3" fill="var(--chassis-2)"/>`;
-  }
-
-  const PART_SVG = {
-    battery: () => {
-      let cells = '';
-      for (let i = 1; i < 4; i++) cells += `<line x1="${205 + i * 147.5}" y1="474" x2="${205 + i * 147.5}" y2="690" stroke="var(--chassis-edge)" stroke-width="2" stroke-dasharray="4 6"/>`;
-      return `<rect class="hit" x="200" y="460" width="600" height="242" rx="18"/>
-        <rect x="205" y="465" width="590" height="232" rx="14" fill="#3a4246" stroke="var(--chassis-edge)" stroke-width="2"/>${cells}
-        <text class="svg-label" x="500" y="580" text-anchor="middle">Batería 80 Wh</text>
-        <text class="svg-small" x="500" y="602" text-anchor="middle">4 celdas Li-Po</text>`;
-    },
-    batconn: () => `<rect class="hit" x="452" y="428" width="96" height="40" rx="8"/>
-      <rect x="466" y="440" width="68" height="20" rx="3" fill="var(--chassis)" stroke="var(--gold)" stroke-width="2"/>
-      <path d="M478 460v14M490 460v14M502 460v14M514 460v14M526 460v14" stroke="var(--on-chassis-muted)" stroke-width="2"/>`,
-    fanL: () => `<circle class="hit" cx="175" cy="205" r="104"/>${fan(175, 205, 96)}<text class="svg-label" x="175" y="211" text-anchor="middle">Fan</text>`,
-    fanR: () => `<circle class="hit" cx="825" cy="205" r="104"/>${fan(825, 205, 96)}<text class="svg-label" x="825" y="211" text-anchor="middle">Fan</text>`,
-    heatsink: () => `<path class="hit" d="M76 18H924V100H760L670 270H300L250 100H76Z"/>
-      ${fins(80, 22, 196, 30)}${fins(724, 22, 196, 30)}
-      <g fill="none" stroke="var(--copper)" stroke-linecap="round">
-        <path d="M110 64L290 66C330 68 340 172 380 174L580 180C620 182 670 68 710 66L890 64" stroke-width="12"/>
-        <path d="M130 80L280 82C320 84 330 204 380 206L580 214C630 212 680 84 720 82L870 80" stroke-width="12"/>
-        <path d="M150 94L270 96C310 100 330 148 400 150L600 152C650 152 690 98 730 96L850 94" stroke-width="10"/>
-      </g>
-      <rect x="326" y="140" width="108" height="94" rx="6" fill="var(--copper)" opacity=".95"/>
-      <rect x="514" y="134" width="134" height="114" rx="6" fill="var(--copper)" opacity=".95"/>
-      <path d="M318 132L442 242M442 132L318 242M506 126L656 256M656 126L506 256" stroke="#8a5428" stroke-width="5" opacity=".7"/>
-      <text class="svg-small" x="500" y="292" text-anchor="middle">Disipador · heatpipes de cobre</text>`,
-    cpu: () => `<rect class="hit" x="336" y="150" width="88" height="74" rx="6"/>
-      <rect x="350" y="164" width="60" height="46" rx="3" fill="none" stroke="var(--on-chassis)" stroke-width="2" stroke-dasharray="5 4"/>
-      <text class="svg-label" x="380" y="194" text-anchor="middle" style="font-size:16px">CPU</text>`,
-    gpu: () => `<rect class="hit" x="524" y="144" width="114" height="94" rx="6"/>
-      <rect x="556" y="168" width="50" height="46" rx="3" fill="none" stroke="var(--on-chassis)" stroke-width="2" stroke-dasharray="5 4"/>
-      <text class="svg-label" x="581" y="197" text-anchor="middle" style="font-size:16px">GPU</text>`,
-    ram: () => `<rect class="hit" x="392" y="300" width="222" height="112" rx="8"/>
-      ${dimm(412, 312, 196, 82, true)}${dimm(398, 304, 196, 82, false)}
-      <rect x="392" y="320" width="8" height="50" rx="2" fill="var(--on-chassis-muted)"/><rect x="594" y="320" width="8" height="50" rx="2" fill="var(--on-chassis-muted)"/>
-      <text class="svg-label" x="496" y="352" text-anchor="middle" style="font-size:17px">RAM × 2</text>`,
-    ssd1: () => `<rect class="hit" x="620" y="312" width="252" height="76" rx="8"/>${m2(640, 320, 224, 60, 'right', true)}
-      <text class="svg-label" x="760" y="357" text-anchor="middle" style="font-size:16px">SSD 1</text>`,
-    ssd2: () => `<rect class="hit" x="128" y="312" width="252" height="76" rx="8"/>${m2(136, 320, 224, 60, 'left', false)}
-      <text class="svg-label" x="250" y="357" text-anchor="middle" style="font-size:16px">SSD 2 · libre</text>`,
-    wifi: () => `<rect class="hit" x="868" y="304" width="78" height="112" rx="8"/>
-      <rect x="876" y="312" width="62" height="84" rx="4" fill="#123a30" stroke="var(--pcb-2)" stroke-width="1.5"/>
-      <rect x="882" y="300" width="50" height="12" fill="var(--chassis)"/>
-      <circle cx="892" cy="340" r="5" fill="var(--gold)"/><circle cx="922" cy="340" r="5" fill="var(--gold)"/>
-      <path d="M892 340C880 300 940 260 960 120M922 340C930 300 950 260 970 120" stroke="var(--on-chassis-muted)" stroke-width="2" fill="none" opacity=".7"/>
-      <text class="svg-small" x="907" y="378" text-anchor="middle">Wi-Fi</text>`,
-    cmos: () => `<circle class="hit" cx="700" cy="425" r="22"/>
-      <circle cx="700" cy="425" r="15" fill="#c8ccce" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <circle cx="700" cy="425" r="9" fill="none" stroke="#8d9396" stroke-width="1.5"/>
-      <path d="M685 425C660 425 650 410 640 402" stroke="var(--danger)" stroke-width="2" fill="none"/>`,
-    spkL: () => `<rect class="hit" x="34" y="536" width="158" height="170" rx="12"/>
-      <rect x="42" y="544" width="142" height="154" rx="10" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <ellipse cx="113" cy="621" rx="46" ry="54" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <text class="svg-small" x="113" y="625" text-anchor="middle">Altavoz</text>`,
-    spkR: () => `<rect class="hit" x="808" y="536" width="158" height="170" rx="12"/>
-      <rect x="816" y="544" width="142" height="154" rx="10" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <ellipse cx="887" cy="621" rx="46" ry="54" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <text class="svg-small" x="887" y="625" text-anchor="middle">Altavoz</text>`
-  };
-
-  function coverSVG() {
-    let vents = '';
-    for (let x = 96; x < 905; x += 14) vents += `<rect x="${x}" y="26" width="7" height="34" rx="3.5" fill="var(--chassis)"/>`;
-    const mesh = (cx, cy) => {
-      let m = '';
-      for (let y = cy - 92; y <= cy + 92; y += 13) {
-        for (let x = cx - 92; x <= cx + 92; x += 13) {
-          const off = (Math.round((y - cy) / 13) % 2) ? 6.5 : 0;
-          const dx = x + off - cx, dy = y - cy;
-          if (dx * dx + dy * dy < 88 * 88) m += `<circle cx="${(x + off).toFixed(1)}" cy="${y}" r="3.4" fill="var(--chassis)"/>`;
-        }
-      }
-      return m;
-    };
-    return `<rect x="10" y="12" width="980" height="736" rx="38" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="3"/>
-      ${vents}${mesh(175, 205)}${mesh(825, 205)}
-      <rect x="320" y="104" width="360" height="16" rx="8" fill="var(--chassis)"/>
-      <rect x="80" y="650" width="840" height="18" rx="9" fill="var(--chassis)"/>
-      <rect x="330" y="408" width="340" height="104" rx="6" fill="none" stroke="var(--chassis-edge)" stroke-width="2"/>
-      <text class="svg-small" x="500" y="444" text-anchor="middle">Etiqueta: MT / S/N</text>
-      <text class="svg-small" x="500" y="466" text-anchor="middle">(número de tipo de máquina)</text>
-      <text class="svg-label" x="500" y="300" text-anchor="middle" style="opacity:.6">Tapa inferior</text>
-      <text class="svg-small" x="175" y="324" text-anchor="middle">rejilla de entrada</text>
-      <text class="svg-small" x="825" y="324" text-anchor="middle">rejilla de entrada</text>
-      <text class="svg-small" x="500" y="640" text-anchor="middle">pata de goma frontal</text>`;
-  }
-
-  function scaleBar() {
-    // Ancho real ≈ 356 mm → 980 px  ⇒  ≈ 2,75 px/mm. 50 mm ≈ 138 px.
-    return `<g transform="translate(436 742)" aria-hidden="true">
-      <path d="M0 0H138M0 -5V5M69 -3V3M138 -5V5" stroke="var(--on-chassis-muted)" stroke-width="1.5"/>
-      </g>`;
-  }
-
-  function build() {
-    let interior = `<rect x="10" y="12" width="980" height="736" rx="38" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="3"/>
-      <path d="M40 18H960V446H40Z" fill="var(--pcb)" opacity=".9"/>
-      <path d="M40 446H960" stroke="var(--pcb-2)" stroke-width="2"/>
-      <text class="svg-small" x="56" y="436">placa madre</text>`;
-    const order = ['heatsink', 'fanL', 'fanR', 'cpu', 'gpu', 'ram', 'ssd1', 'ssd2', 'wifi', 'cmos', 'battery', 'batconn', 'spkL', 'spkR'];
-    order.forEach(id => {
-      const c = C[id];
-      interior += `<g class="part" data-id="${id}" tabindex="0" role="button" aria-label="${c.name}">${PART_SVG[id]()}</g>`;
-    });
-
-    let compScrews = '';
-    COMPONENTS.forEach(c => (c.screws || []).forEach(s => {
-      s.owner = c.short; screwOwner[s.id] = c.id; screwInfo[s.id] = s;
-      compScrews += screwSVG(s, 'comp');
-    }));
-    let coverScrews = '';
-    COVER_SCREWS.forEach(s => { screwOwner[s.id] = null; screwInfo[s.id] = s; coverScrews += screwSVG(s, 'cover'); });
-
-    svg.innerHTML = `<g id="layer-interior">${interior}</g>
-      <g id="layer-comp-screws">${compScrews}</g>
-      <g id="layer-cover">${coverSVG()}</g>
-      <g id="layer-cover-screws">${coverScrews}</g>
-      <g id="layer-scale">${scaleBar()}<text class="svg-small" x="582" y="746">50 mm</text></g>`;
-  }
-
-  /* ---------- Render de estado ---------- */
-  const detail = document.getElementById('detail');
-  const guidecard = document.getElementById('guidecard');
-  const chipsEl = document.getElementById('chips');
-  const viewHints = {
-    tapa: 'Toca un tornillo para marcarlo como retirado',
-    interior: 'Toca una pieza para ver cómo se retira',
-    rayosx: 'Tapa transparente: tornillos de tapa e interior a la vez'
-  };
-
-  function currentTargets() {
-    if (!state.guide) return [];
-    const st = GUIDES[state.guide].steps[state.step];
-    return (st && st.targets) || [];
-  }
-
-  function paint() {
-    svg.dataset.view = state.view;
-    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-    document.getElementById('viewhint').textContent = viewHints[state.view];
-    const targets = new Set(currentTargets());
-    svg.querySelectorAll('.part').forEach(g => {
-      g.classList.toggle('sel', state.sel === g.dataset.id);
-      g.classList.toggle('hl', targets.has(g.dataset.id));
-    });
-    svg.querySelectorAll('.screw').forEach(g => {
-      const id = g.dataset.screw;
-      const owner = screwOwner[id];
-      g.classList.toggle('removed', state.removed.has(id));
-      g.classList.toggle('sel', state.sel === id || (owner && state.sel === owner));
-      g.classList.toggle('hl', targets.has(id));
-    });
-    svg.classList.toggle('focus', !!state.sel || targets.size > 0);
-    const n = COVER_SCREWS.filter(s => state.removed.has(s.id)).length;
-    document.getElementById('cnt').textContent = `${n} / ${COVER_SCREWS.length}`;
-    document.getElementById('meter').style.width = `${(n / COVER_SCREWS.length) * 100}%`;
-    chipsEl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === state.sel)));
-  }
-
-  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-
-  function renderDetail() {
-    const id = state.sel;
-    if (!id) {
-      detail.innerHTML = `
-        <div class="eyebrow">Antes de empezar</div>
-        <h2>Herramientas y seguridad</h2>
-        <h3>Necesitas</h3>
-        <ul>
-          <li>Destornillador Phillips <span class="mono">PH00</span> (tapa y blindaje del SSD) y <span class="mono">PH1</span></li>
-          <li>Púa de guitarra o espátula de plástico</li>
-          <li>Pulsera antiestática o tocar metal sin pintura</li>
-          <li>Tapete o bandeja para ordenar tornillos</li>
-        </ul>
-        <h3>Reglas</h3>
-        <ol>
-          <li>Apaga por completo y desconecta el cargador.</li>
-          <li>Desconecta la batería antes de tocar cualquier pieza interna.</li>
-          <li>Nunca hagas palanca con metal en la placa.</li>
-          <li>Guarda cada tornillo según su posición: hay longitudes distintas.</li>
-        </ol>
-        <div class="note warn"><strong>Tornillo largo en hueco corto</strong> puede atravesar la tapa o dañar la placa. Usa el contador de arriba para no perder ninguno.</div>
-        <p class="muted" style="font-size:14px">Toca cualquier pieza o tornillo del diagrama para ver sus detalles.</p>`;
-      return;
-    }
-    if (screwInfo[id]) {
-      const s = screwInfo[id];
-      const owner = screwOwner[id];
-      const isCover = owner === null;
-      const t = isCover ? SCREW_TYPES[s.t] : SCREW_TYPES.I;
-      const removed = state.removed.has(id);
-      detail.innerHTML = `
-        <div class="eyebrow">${isCover ? 'Tapa inferior' : 'Tornillo de ' + esc(C[owner].name)}</div>
-        <h2>${isCover ? 'Tornillo de tapa ' + id.slice(2) : 'Tornillo' + (s.n ? ' #' + s.n : '')}</h2>
-        <div class="tagrow"><span class="tag">${esc(t.label)}</span><span class="tag ${removed ? 'ok' : ''}">${removed ? 'Retirado' : 'Colocado'}</span></div>
-        <dl class="specs">
-          <dt>Medida</dt><dd>${esc(isCover ? t.size : s.size)}</dd>
-          <dt>Posición</dt><dd>${esc(isCover ? s.where : 'Ver diagrama')}</dd>
-          ${s.n ? `<dt>Orden</dt><dd>Apretar ${s.n}º · aflojar ${9 - s.n}º</dd>` : ''}
-        </dl>
-        <div class="stepnav" style="margin-top:12px">
-          <button type="button" class="primary" data-act="toggle-screw" data-screw="${id}">${removed ? 'Marcar como colocado' : 'Marcar como retirado'}</button>
-          ${!isCover ? `<button type="button" class="secondary" data-act="select" data-id="${owner}">Ver ${esc(C[owner].short)}</button>` : ''}
-        </div>
-        ${isCover ? '<p class="muted" style="font-size:14px;margin-top:12px">Al cerrar, aprieta primero los del centro y luego las esquinas, sin forzar: entran en rosca metálica.</p>' : ''}`;
-      return;
-    }
-    const c = C[id];
-    const groupCls = c.group === 'Actualizable' ? 'ok' : c.group === 'Soldado' ? 'no' : 'mid';
-    const screws = c.screws || [];
-    detail.innerHTML = `
-      <div class="eyebrow">Componente</div>
-      <h2>${esc(c.name)}</h2>
-      <div class="tagrow"><span class="tag ${groupCls}">${esc(c.group)}</span>${screws.length ? `<span class="tag">${screws.length} tornillo${screws.length > 1 ? 's' : ''}</span>` : ''}</div>
-      <p>${esc(c.desc)}</p>
-      <h3>Especificaciones</h3>
-      <dl class="specs">${c.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-      <h3>${c.group === 'Soldado' ? 'Mantenimiento' : 'Cómo retirarlo'}</h3>
-      <ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-      ${c.warn ? `<div class="note ${c.group === 'Soldado' || id === 'battery' ? 'danger' : 'warn'}"><strong>Cuidado.</strong> ${esc(c.warn)}</div>` : ''}
-      ${screws.length ? `<h3>Tornillos</h3><ul class="screwlist">${screws.map(s => `<li><button type="button" data-act="toggle-screw" data-screw="${s.id}"><i class="dot" style="color:${state.removed.has(s.id) ? 'var(--ok)' : 'var(--muted)'}"></i><span>${s.n ? '#' + s.n + ' · ' : ''}${esc(s.size)}</span><span class="muted mono">${state.removed.has(s.id) ? 'retirado' : 'colocado'}</span></button></li>`).join('')}</ul>` : ''}
-      ${c.guide ? `<p style="margin-top:14px"><button type="button" class="linkbtn" data-act="guide" data-guide="${c.guide}">Abrir guía: ${esc(GUIDES[c.guide].title)} →</button></p>` : ''}`;
-  }
-
-  function renderGuide() {
-    if (!state.guide) {
-      guidecard.innerHTML = `
-        <div class="eyebrow">Guías paso a paso</div>
-        <h2>¿Qué quieres hacer?</h2>
-        <div class="guides" style="margin-top:10px">
-          ${Object.entries(GUIDES).map(([k, g]) => {
-            const done = (state.done[k] || []).length;
-            return `<button type="button" class="guide-btn" data-act="guide" data-guide="${k}">
-              <b>${esc(g.title)}</b>
-              <span class="diff d${g.diff}">${['', 'Fácil', 'Media', 'Avanzada'][g.diff]}</span>
-              <span class="meta">${g.steps.length} pasos · ${g.time}${done ? ` · ${done}/${g.steps.length} hechos` : ''}</span>
-            </button>`;
-          }).join('')}
-        </div>`;
-      return;
-    }
-    const g = GUIDES[state.guide];
-    const st = g.steps[state.step];
-    const done = new Set(state.done[state.guide] || []);
-    guidecard.innerHTML = `
-      <div class="stepnum"><span>${esc(g.title)}</span><button type="button" class="linkbtn" data-act="close-guide" style="font-size:13px">Todas las guías</button></div>
-      ${g.pre && state.step === 0 ? `<div class="note warn" style="margin-top:4px"><strong>Requisito:</strong> <button type="button" class="linkbtn" data-act="guide" data-guide="${g.pre}">${esc(GUIDES[g.pre].title)}</button></div>` : ''}
-      <div class="stepbox">
-        <div class="stepnum"><span>Paso ${state.step + 1} de ${g.steps.length}</span><span>${esc(g.time)}</span></div>
-        <div class="dots" aria-label="Progreso">${g.steps.map((_, i) => `<button type="button" aria-label="Ir al paso ${i + 1}" data-act="goto" data-step="${i}" class="${i === state.step ? 'cur' : done.has(i) ? 'done' : ''}"></button>`).join('')}</div>
-        <div class="steptext">${esc(st.text)}</div>
-        ${st.tip ? `<div class="steptip">${esc(st.tip)}</div>` : ''}
-        ${state.step === 0 ? `<div class="mono muted">Herramientas: ${esc(g.tools)}</div>` : ''}
-        <div class="stepnav">
-          <button type="button" class="secondary" data-act="prev" ${state.step === 0 ? 'disabled' : ''}>Anterior</button>
-          <button type="button" class="primary" data-act="next">${state.step === g.steps.length - 1 ? 'Terminar' : 'Hecho, siguiente'}</button>
-        </div>
-      </div>`;
-  }
-
-  function renderChips() {
-    chipsEl.innerHTML = COMPONENTS.map(c => `<button type="button" class="chip" data-act="select" data-id="${c.id}" aria-pressed="false"><span class="sw" style="background:${GROUP_COLORS[c.group]}"></span>${esc(c.short)}</button>`).join('');
-  }
-
-  function renderAll() { paint(); renderDetail(); renderGuide(); }
-
-  /* ---------- Acciones ---------- */
-  function select(id) {
-    state.sel = state.sel === id ? null : id;
-    if (id && C[id] && state.view === 'tapa') state.view = 'interior';
-    renderAll();
-  }
-  function toggleScrew(id) {
-    if (state.removed.has(id)) state.removed.delete(id); else state.removed.add(id);
-    save();
-  }
-  function setStep(i) {
-    const g = GUIDES[state.guide];
-    state.step = Math.max(0, Math.min(g.steps.length - 1, i));
-    state.view = g.steps[state.step].view;
-    state.sel = null;
-    renderAll();
-  }
-  function openGuide(k) { state.guide = k; setStep(0); }
-
-  svg.addEventListener('click', e => {
-    const sc = e.target.closest('.screw');
-    if (sc) {
-      const id = sc.dataset.screw;
-      toggleScrew(id);
-      state.sel = id;
-      renderAll();
-      return;
-    }
-    const p = e.target.closest('.part');
-    if (p) select(p.dataset.id);
+    for (let i = 0; i < 26; i++) { const x = r() * W, y = r() * H, s = 16 + r() * 34; g.fillStyle = '#121418'; g.fillRect(x, y, s, s * (0.6 + r() * 0.6)); }
+    g.font = '600 13px monospace'; g.fillStyle = 'rgba(235,238,240,.78)';
+    for (let i = 0; i < 70; i++) g.fillText(['C', 'R', 'L', 'U', 'PL', 'J', 'D', 'Q'][Math.floor(r() * 8)] + Math.floor(r() * 2000), r() * W, r() * H);
+    for (let i = 0; i < 12; i++) { const x = r() * W, y = r() * H; g.strokeStyle = '#c9a24a'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.stroke(); }
   });
-  svg.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const t = e.target.closest('.screw, .part');
-    if (!t) return;
-    e.preventDefault();
-    t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+}
+const batteryTex = canvasTex(1200, 260, (g, W, H) => {
+  g.fillStyle = '#2b2f33'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#3a3f44'; g.fillRect(16, 14, W - 32, H - 28);
+  g.fillStyle = '#e6e8ea';
+  g.font = '700 26px Arial, sans-serif'; g.fillText('Li-ion Polymer Battery Pack', 46, 62);
+  g.font = '500 20px monospace';
+  g.fillText('15.36V  5210mAh  80Wh', 46, 98);
+  g.fillText('4 cells · Rechargeable', 46, 126);
+  g.font = '14px Arial, sans-serif'; g.fillStyle = '#c8ccd0';
+  ['Do not disassemble, puncture or incinerate.', 'Do not expose to temperatures above 60 °C.', 'Use only with the specified system.', 'No desarmar · No perforar · No exponer al fuego'].forEach((t, i) => g.fillText(t, 46, 162 + i * 20));
+  g.strokeStyle = '#e6e8ea'; g.lineWidth = 3;
+  [[880, 110, 'CE'], [970, 110, 'Li'], [1060, 110, 'Rx']].forEach(([x, y, t]) => {
+    g.beginPath(); g.arc(x, y, 30, 0, Math.PI * 2); g.stroke();
+    g.font = '700 18px monospace'; g.fillStyle = '#e6e8ea'; g.fillText(t, x - 12, y + 6);
   });
+  g.fillStyle = '#d4d7da'; g.fillRect(880, 172, 200, 40);
+  g.fillStyle = '#222'; for (let i = 0; i < 50; i++) g.fillRect(886 + i * 3.7, 176, (i % 3) + 1, 32);
+});
+const ramTex = canvasTex(700, 300, (g, W, H) => {
+  g.fillStyle = '#0f5a3b'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#d8ab4c'; for (let i = 0; i < 100; i++) g.fillRect(14 + i * 6.7, H - 34, 4.5, 30);
+  g.fillStyle = '#0f5a3b'; g.fillRect(318, H - 36, 12, 36);
+  g.fillStyle = '#eef0ec'; g.fillRect(40, 30, 300, 120);
+  g.fillStyle = '#1a1a1a'; g.font = '700 28px monospace'; g.fillText('8GB DDR4', 56, 72);
+  g.font = '500 21px monospace'; g.fillText('1Rx8 PC4-3200AA', 56, 104); g.fillText('SO-DIMM 260-pin', 56, 132);
+});
+const ssdTex = canvasTex(800, 220, (g, W, H) => {
+  g.fillStyle = '#16202c'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#d8ab4c'; for (let i = 0; i < 30; i++) g.fillRect(4, 10 + i * 6.8, 30, 4.5);
+  g.fillStyle = '#ededea'; g.fillRect(140, 22, 600, 176);
+  g.fillStyle = '#1b1b1b'; g.font = '700 36px Arial, sans-serif'; g.fillText('NVMe SSD', 170, 80);
+  g.font = '500 23px monospace'; g.fillText('512 GB · M.2 2280', 170, 122); g.fillText('PCIe Gen3 x4', 170, 154);
+  g.fillStyle = '#222'; for (let i = 0; i < 50; i++) g.fillRect(520 + i * 3.6, 140, (i % 3) + 1, 40);
+  g.beginPath(); g.arc(W - 22, H / 2, 14, 0, Math.PI * 2); g.fillStyle = '#c9a24a'; g.fill();
+});
+const wifiTex = canvasTex(300, 400, (g, W, H) => {
+  g.fillStyle = '#ededea'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1b1b1b'; g.font = '700 34px Arial, sans-serif'; g.fillText('Wi-Fi 6', 30, 150);
+  g.font = '500 22px monospace'; g.fillText('2x2 · BT 5.2', 30, 190); g.fillText('M.2 2230', 30, 222);
+  g.fillStyle = '#222'; for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) if ((i * 7 + j * 13) % 3) g.fillRect(160 + i * 7, 250 + j * 7, 6, 6);
+  g.fillStyle = '#c9a24a'; g.beginPath(); g.arc(70, 40, 18, 0, Math.PI * 2); g.arc(230, 40, 18, 0, Math.PI * 2); g.fill();
+});
+const shieldTex = canvasTex(512, 512, (g, W, H) => {
+  g.fillStyle = '#141619'; g.fillRect(0, 0, W, H);
+  const r = rng(7);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.05})`; g.fillRect(r() * W, r() * H, 2, 2); }
+  g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 3; g.strokeRect(10, 10, W - 20, H - 20);
+});
+const coverTex = canvasTex(1024, 760, (g, W, H) => {
+  g.fillStyle = '#3d4247'; g.fillRect(0, 0, W, H);
+  const r = rng(3);
+  for (let i = 0; i < 26000; i++) { g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.03)' : 'rgba(0,0,0,.06)'; g.fillRect(r() * W, r() * H, 1.5, 1.5); }
+  g.fillStyle = '#c9ccce'; g.fillRect(380, 470, 270, 120);
+  g.fillStyle = '#26292c'; g.font = '600 16px Arial, sans-serif'; g.fillText('MT: 82JQ  ·  S/N: PFXXXXXX', 396, 500);
+  g.font = '13px monospace'; g.fillText('Legion 5 Pro 16ACH6H', 396, 522); g.fillText('20V  15A', 396, 542);
+  for (let i = 0; i < 60; i++) g.fillRect(396 + i * 3.6, 552, (i % 3) + 1, 26);
+});
+const matTex = canvasTex(1024, 1024, (g, W, H) => {
+  g.fillStyle = '#2f5d62'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2;
+  for (let i = 0; i <= W; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(W, i); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
+  for (let i = 0; i <= W; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(W, i); g.stroke(); }
+});
+matTex.wrapS = matTex.wrapT = THREE.RepeatWrapping; matTex.repeat.set(3, 3);
 
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]');
-    if (!b) {
-      const v = e.target.closest('.seg button');
-      if (v) { state.view = v.dataset.view; paint(); }
-      return;
+/* ---------- tapete antiestático ---------- */
+const matMesh = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1100), M(0xffffff, 0.92, 0, { map: matTex }));
+matMesh.rotation.x = -Math.PI / 2; matMesh.position.y = -0.6; matMesh.receiveShadow = true;
+scene.add(matMesh);
+
+/* =========================================================
+   CONSTRUCCIÓN DEL EQUIPO
+   ========================================================= */
+const W = 356, D = 264;
+const laptop = new THREE.Group(); scene.add(laptop);
+const groups = {};
+function partGroup(id) { const g = new THREE.Group(); g.userData.partId = id; groups[id] = g; laptop.add(g); return g; }
+
+// Chasis (cubierta superior vista boca abajo): bañera con paredes
+(function chassis() {
+  const outer = roundRect(W, D, 16);
+  outer.holes.push(rrPath(W - 7, D - 7, 13, 0, 0));
+  laptop.add(slab(outer, 18, MAT.chassis, 2));
+  laptop.add(slab(roundRect(W, D, 16), 2, MAT.chassis, 0));
+  laptop.add(slab(roundRect(W - 8, D - 8, 12), 0.6, M(0x2b2f33, 0.75, 0.2), 2));
+  [-120, 120].forEach(x => laptop.add(box(46, 6, 12, MAT.alu, x, 2.6, -122)));
+  [-60, -30, 0, 30, 60].forEach(x => laptop.add(box(14, 6, 2, MAT.black, x, 6, -131)));
+})();
+
+// Placa madre
+(function board() {
+  const tex = pcbTexture(1024, 540, 11);
+  const shape = new THREE.Shape();
+  shape.moveTo(-170, 128); shape.lineTo(170, 128); shape.lineTo(170, -52); shape.lineTo(-170, -52); shape.closePath();
+  const g = new THREE.ExtrudeGeometry(shape, { depth: 1.6, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 170) / 340, 1 - (pos.getZ(i) + 128) / 180);
+  const mesh = new THREE.Mesh(g, [M(0xffffff, 0.55, 0.15, { map: tex }), MAT.pcbEdge]);
+  mesh.position.y = 5; mesh.receiveShadow = true; mesh.castShadow = true;
+  laptop.add(mesh);
+  // zócalos de ventiladores, DC-in, puertos
+  laptop.add(box(10, 3, 6, MAT.black, -70, 6.6, -28));
+  laptop.add(box(9, 3, 6, MAT.black, 70, 6.6, -10));
+  laptop.add(box(20, 4, 9, MAT.black, -150, 6.6, 38));
+  laptop.add(box(16, 5, 12, MAT.alu, 154, 6.6, -110));
+  // zócalo del conector de batería
+  laptop.add(box(16, 2.4, 4, MAT.black, -40, 6.6, 44));
+})();
+
+// CPU y GPU (bajo el disipador)
+(function chips() {
+  const cpu = partGroup('cpu');
+  cpu.add(box(35, 1.2, 35, M(0x1f5e3a, 0.5, 0.1), -35, 6.6, -80));
+  cpu.add(box(10, 0.7, 14, MAT.die, -40, 7.8, -82));
+  cpu.add(box(8, 0.7, 12, MAT.die, -28, 7.8, -82));
+  const gpu = partGroup('gpu');
+  gpu.add(box(40, 1.2, 40, M(0x1f5e3a, 0.5, 0.1), 45, 6.6, -80));
+  gpu.add(box(18, 0.8, 16, MAT.die, 45, 7.8, -80));
+  [[22, -100], [68, -100], [22, -60], [68, -60]].forEach(([x, z]) => gpu.add(box(12, 1.2, 10, MAT.blackMatte, x, 6.6, z)));
+  cpu.visible = false; gpu.visible = false;
+})();
+
+// Módulo térmico (ventiladores + heatpipes + aletas + placas de contacto)
+const fanBlades = [];
+(function thermal() {
+  const g = partGroup('thermal');
+  function fan(cx, cz, R) {
+    const f = new THREE.Group(); f.position.set(cx, 6.6, cz);
+    const disk = new THREE.Shape(); disk.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
+    f.add(slab(disk, 1, MAT.black, 0));
+    const ring = new THREE.Shape(); ring.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
+    const hole = new THREE.Path(); hole.absarc(0, 0, R + 1.5, 0, Math.PI * 2, true); ring.holes.push(hole);
+    f.add(slab(ring, 10.5, MAT.black, 0));
+    const top = new THREE.Shape(); top.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
+    const open = new THREE.Path(); open.absarc(0, 0, R * 0.72, 0, Math.PI * 2, true); top.holes.push(open);
+    f.add(slab(top, 0.8, M(0x101214, 0.35, 0.3), 10.5));
+    const blades = new THREE.Group(); blades.position.y = 1;
+    blades.add(cyl(R * 0.34, 8.5, M(0x1a1c1f, 0.4, 0.1), 0, 0, 0));
+    blades.add(cyl(R * 0.22, 8.8, M(0x8a8f95, 0.3, 0.8), 0, 0, 0));
+    const bladeMat = M(0x16181a, 0.45, 0.05);
+    const N = 41;
+    for (let i = 0; i < N; i++) {
+      const geo = new THREE.BoxGeometry(R * 0.62, 7.8, 0.45); geo.translate(R * 0.31, 0, 0);
+      const b = new THREE.Mesh(geo, bladeMat);
+      const a = (i / N) * Math.PI * 2;
+      b.position.set(Math.cos(a) * R * 0.34, 4.2, Math.sin(a) * R * 0.34);
+      b.rotation.y = -a - 0.55;
+      blades.add(b);
     }
-    const act = b.dataset.act;
-    if (act === 'select') select(b.dataset.id);
-    else if (act === 'toggle-screw') { toggleScrew(b.dataset.screw); renderAll(); }
-    else if (act === 'guide') openGuide(b.dataset.guide);
-    else if (act === 'close-guide') { state.guide = null; state.sel = null; renderAll(); }
-    else if (act === 'goto') setStep(+b.dataset.step);
-    else if (act === 'prev') setStep(state.step - 1);
-    else if (act === 'next') {
-      const k = state.guide, g = GUIDES[k];
-      const d = new Set(state.done[k] || []); d.add(state.step); state.done[k] = [...d]; save();
-      if (state.step === g.steps.length - 1) { state.guide = null; state.sel = null; renderAll(); }
-      else setStep(state.step + 1);
+    f.add(blades); fanBlades.push(blades);
+    return f;
+  }
+  g.add(fan(-110, -72, 38));
+  g.add(fan(116, -55, 40));
+  function fins(a0, a1, c, depth, axis) {
+    const plate = new THREE.BoxGeometry(axis === 'x' ? 0.25 : depth, 10.6, axis === 'x' ? depth : 0.25);
+    const n = Math.floor(Math.abs(a1 - a0) / 1.3);
+    const inst = new THREE.InstancedMesh(plate, M(0xc5cad0, 0.3, 1), n);
+    const m4 = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      const t = a0 + (a1 - a0) * (i / (n - 1));
+      if (axis === 'x') m4.makeTranslation(t, 11.9, c); else m4.makeTranslation(c, 11.9, t);
+      inst.setMatrixAt(i, m4);
     }
+    inst.castShadow = true; inst.receiveShadow = true;
+    return inst;
+  }
+  g.add(fins(-158, -64, -120, 14, 'x'));
+  g.add(fins(72, 160, -116, 14, 'x'));
+  g.add(fins(-40, -8, 164, 12, 'z'));
+  g.add(box(44, 3, 42, MAT.copper, -35, 8.6, -81));
+  g.add(box(52, 3, 50, MAT.copper, 45, 8.6, -80));
+  const pipe = (pts, r) => {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 12.2 / 0.62, p[1])), false, 'centripetal');
+    const geo = new THREE.TubeGeometry(curve, 120, r || 3, 14, false);
+    geo.scale(1, 0.62, 1);
+    const m = new THREE.Mesh(geo, MAT.copper); m.castShadow = true; m.receiveShadow = true;
+    return m;
+  };
+  g.add(pipe([[-150, -118], [-100, -118], [-62, -106], [-40, -90], [0, -86], [40, -88], [80, -108], [150, -112]]));
+  g.add(pipe([[-140, -112], [-90, -110], [-55, -86], [-30, -72], [10, -72], [50, -70], [92, -96], [140, -108]]));
+  g.add(pipe([[-60, -96], [-35, -95], [10, -92], [45, -96], [80, -116], [120, -118]], 2.6));
+  g.add(pipe([[20, -64], [60, -64], [100, -60], [140, -40], [162, -30]], 2.6));
+  const spring = M(0x2a2d31, 0.35, 0.9);
+  [[[-56, -101], [-14, -101]], [[-14, -101], [-35, -57]], [[-56, -101], [-35, -57]], [[18, -106], [72, -106]], [[72, -106], [45, -50]], [[18, -106], [45, -50]]].forEach(([a, b]) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+    const m = box(L, 0.8, 5, spring, (a[0] + b[0]) / 2, 11.8, (a[1] + b[1]) / 2);
+    m.rotation.y = -Math.atan2(dz, dx); g.add(m);
   });
+  SCREWS.filter(s => s.captive).forEach(s => g.add(box(8, 0.8, 8, spring, s.x, 11.8, s.z)));
+  // conectores de los ventiladores (paso 1)
+  const plugs = [box(9, 2.6, 5, MAT.white, -70, 9.6, -28), box(8, 2.6, 5, MAT.white, 70, 9.6, -10)];
+  plugs.forEach(p => g.add(p));
+  g.userData.plugs = plugs;
+  // orejetas de fijación de los ventiladores
+  SCREWS.filter(s => s.part === 'thermal' && !s.captive).forEach(s => g.add(box(9, 11.2, 9, MAT.black, s.x, 6.6, s.z)));
+  g.add(box(30, 1, 8, M(0x8e969c, 0.9, 0), 45, 7.8, -52));
+})();
 
-  document.getElementById('reset').addEventListener('click', () => {
-    state.removed.clear(); save(); renderAll();
+// Blindaje de memoria
+(function memShield() {
+  const g = partGroup('memShield');
+  const pivot = new THREE.Group(); pivot.position.set(-35, 12.2, -8); g.add(pivot); g.userData.pivot = pivot;
+  pivot.add(topBox(80, 0.45, 76, MAT.blackMatte, shieldTex, 40, 0, 0));
+})();
+
+// RAM × 2 (ranuras enfrentadas, una junto a la otra)
+function ramModule(id, z, facing) {
+  const g = partGroup(id);
+  const slotZ = z + facing * 17;
+  g.add(box(72, 3, 6, MAT.black, 5, 6.6, slotZ));
+  [-32, 42].forEach(x => g.add(box(3, 4.5, 5, MAT.alu, x, 6.6, slotZ - facing * 9)));
+  const pivot = new THREE.Group(); pivot.position.set(5, 8.6, slotZ); g.add(pivot);
+  const pcb = topBox(69.6, 1, 30, MAT.ramEdge, ramTex, 0, 0, -facing * 15);
+  if (facing > 0) pcb.rotation.y = Math.PI;
+  pivot.add(pcb);
+  for (let i = 0; i < 4; i++) pivot.add(box(9, 1, 11, MAT.blackMatte, 2 + i * 10.5, 1, -facing * 12));
+  g.userData.pivot = pivot; g.userData.facing = facing; g.userData.home0z = slotZ;
+  return g;
+}
+ramModule('ram1', -26, -1);
+ramModule('ram2', 6, 1);
+
+// SSDs (dir = +1 → conector a la izquierda, tornillo a la derecha)
+function ssd(id, x0, z, dir) {
+  const g = partGroup(id);
+  g.add(box(4, 3.4, 22, MAT.black, x0 - dir * 2, 6.6, z));
+  const pivot = new THREE.Group(); pivot.position.set(x0, 8.2, z); g.add(pivot);
+  const pcb = topBox(80, 0.9, 22, M(0x16202c, 0.6, 0.1), ssdTex, dir * 40, 0, 0);
+  if (dir < 0) pcb.rotation.y = Math.PI;
+  pivot.add(pcb);
+  [12, 34, 56].forEach(o => pivot.add(box(14, 1.1, 14, MAT.blackMatte, dir * (o + 8), 0.9, 0)));
+  g.userData.pivot = pivot; g.userData.dir = dir; g.userData.home0x = x0;
+  return g;
+}
+ssd('ssdR', 56, 40, 1);
+ssd('ssdL', -76, 11, -1);
+function plate(id, cx, cz, w, d) {
+  const g = partGroup(id);
+  g.add(slab(roundRect(w, d, 3), 1.6, MAT.anodized, 12));
+  for (let i = 0; i < Math.floor(w / 4) - 2; i++) g.add(box(1.4, 1.1, d - 12, MAT.anodized, -w / 2 + 6 + i * 4, 13.6, 0));
+  g.add(box(w - 6, 0.6, d - 6, M(0x7d8b96, 0.9, 0), 0, 11.4, 0));
+  g.children.forEach(c => { c.position.x += cx; c.position.z += cz; });
+  return g;
+}
+plate('ssdPlateR', 110, 31, 112, 48);
+plate('ssdPlateL', -110, 12, 104, 40);
+
+// Wi-Fi
+(function wifi() {
+  const g = partGroup('wifi');
+  g.add(box(26, 3, 4, MAT.black, 150, 6.6, 8));
+  const card = topBox(22, 0.8, 30, M(0x1d3a2b, 0.5, 0.1), wifiTex, 150, 7.6, 25);
+  g.add(card);
+  const ant = [cyl(1.6, 1.6, MAT.gold, 144, 8.4, 14, 16), cyl(1.6, 1.6, MAT.gold, 156, 8.4, 14, 16)];
+  ant.forEach(a => g.add(a));
+  const wire = (x, mat) => {
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(x, 10.2, 14), new THREE.Vector3(x, 10.5, 0), new THREE.Vector3(x + 6, 10, -10), new THREE.Vector3(166, 9, -100), new THREE.Vector3(150, 8, -126)]);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 50, 0.7, 8, false), mat); m.castShadow = true; return m;
+  };
+  const w1 = wire(144, M(0x222222, 0.5, 0)), w2 = wire(156, M(0xb9bcbf, 0.5, 0));
+  g.add(w1); g.add(w2);
+  g.userData.ant = ant; g.userData.antWires = [w1, w2]; g.userData.card = card; g.userData.cardHome = card.position.clone();
+})();
+
+// Pila CMOS (bajo el SSD izquierdo)
+(function cmos() {
+  const g = partGroup('cmos');
+  g.add(cyl(10, 1.2, M(0x1c1d20, 0.6, 0), -110, 6.6, 12, 40));
+  g.add(cyl(7.5, 0.2, MAT.nickel, -110, 7.8, 12, 40));
+  g.add(box(6, 1.6, 4, MAT.white, -88, 6.6, 28));
+})();
+
+// Batería
+(function battery() {
+  const g = partGroup('battery');
+  const body = slab(roundRect(296, 64, 6), 11, M(0x2b2f33, 0.55, 0.2), 2);
+  body.position.x = -20; body.position.z = 90;
+  g.add(body);
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(286, 58), M(0xffffff, 0.6, 0, { map: batteryTex }));
+  label.rotation.x = -Math.PI / 2; label.position.set(-20, 13.05, 90); label.receiveShadow = true;
+  g.add(label);
+  SCREWS.filter(s => s.part === 'battery').forEach(s => g.add(box(9, 0.3, 9, MAT.alu, s.x, 13, s.z)));
+  [MAT.wireRed, MAT.wireRed, MAT.wireYellow, MAT.wireBlack, MAT.wireBlack].forEach((m, i) => g.add(box(1.1, 1.1, 9, m, -43.2 + i * 1.6, 6.8, 54)));
+})();
+
+// Conector de batería
+(function batconn() {
+  const g = partGroup('batconn');
+  g.add(box(14, 3.2, 6, MAT.white, -40, 6.6, 47));
+  g.add(box(14.4, 0.6, 6.4, MAT.alu, -40, 9.8, 47));
+})();
+
+// Altavoces
+(function speakers() {
+  const g = partGroup('speakers');
+  g.add(box(30, 9, 46, MAT.black, -155, 2.6, 96));
+  g.add(box(30, 9, 46, MAT.black, 154, 2.6, 96));
+  [[-155, 96], [154, 96]].forEach(([x, z]) => g.add(cyl(9, 0.4, M(0x2c2f33, 0.8, 0), x, 11.6, z, 30)));
+  g.add(box(2, 1, 60, MAT.wireRed, 146, 3, 40));
+})();
+
+// Tapa inferior con rejillas reales
+(function cover() {
+  const g = partGroup('cover');
+  const s = roundRect(W, D, 16);
+  const slots = [];
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 46; i++) slots.push([-136 + i * 6, -112 + row * 24]);
+  for (let i = 0; i < 28; i++) slots.push([-150 + i * 4.8, -38]);
+  for (let i = 0; i < 28; i++) slots.push([20 + i * 4.8, -38]);
+  slots.forEach(([x, z]) => s.holes.push(rrPath(2.4, 18, 1.1, x, -z)));
+  const plateMesh = slab(s, 1.8, M(0xffffff, 0.62, 0.15, { map: coverTex }), 20);
+  const geo = plateMesh.geometry, pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + W / 2) / W, 1 - (pos.getZ(i) + D / 2) / D);
+  g.add(plateMesh);
+  g.add(box(250, 2.4, 7, MAT.rubber, 0, 21.8, 112));
+  g.add(box(130, 2.4, 6, MAT.rubber, 0, 21.8, -60));
+  [-150, 150].forEach(x => g.add(box(7, 2.4, 40, MAT.rubber, x, 21.8, 70)));
+  g.add(box(W - 40, 1.2, 8, M(0x30353a, 0.6, 0.15), 0, 21.8, -127));
+})();
+
+/* ---------- tornillos ---------- */
+function makeScrew(s) {
+  const sp = SPEC[s.spec];
+  const grp = new THREE.Group();
+  const mat = (sp.finish === 'black' ? MAT.screwBlack : MAT.screwSilver).clone();
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(sp.head * 0.92, sp.head, 1.1, 28), mat);
+  head.position.y = 0.55; head.castShadow = true;
+  grp.add(head);
+  const rec = M(0x0b0c0d, 0.8, 0.2);
+  grp.add(box(sp.head * 1.1, 0.4, 0.55, rec, 0, 0.85, 0));
+  grp.add(box(0.55, 0.4, sp.head * 1.1, rec, 0, 0.85, 0));
+  grp.add(cyl(sp.r, sp.len, mat, 0, -sp.len, 0, 16));
+  for (let i = 0.6; i < sp.len - 0.3; i += 0.55) { const t = new THREE.Mesh(new THREE.TorusGeometry(sp.r, 0.14, 4, 16), mat); t.rotation.x = Math.PI / 2; t.position.y = -i; grp.add(t); }
+  const halo = new THREE.Mesh(new THREE.RingGeometry(sp.head + 1.2, sp.head + 2.6, 32), new THREE.MeshBasicMaterial({ color: 0xff6a2b, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.25; grp.add(halo);
+  // zona de toque más grande e invisible
+  const hit = new THREE.Mesh(new THREE.CylinderGeometry(sp.head + 2.5, sp.head + 2.5, 3, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.y = 1; hit.userData.hitZone = true; grp.add(hit);
+  grp.userData.halo = halo;
+  grp.position.set(s.x, s.y, s.z);
+  grp.userData.screwId = s.id;
+  s.obj = grp; s.home = grp.position.clone();
+  (s.captive ? groups.thermal : laptop).add(grp);
+}
+SCREWS.forEach(makeScrew);
+
+// materiales propios por pieza (para resaltar sin afectar a otras)
+Object.values(groups).forEach(g => g.traverse(o => {
+  if (!o.isMesh || o.userData.ownMat) return;
+  o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+  o.userData.ownMat = true;
+}));
+
+Object.values(groups).forEach(g => {
+  g.userData.home = { pos: g.position.clone(), rot: g.rotation.clone() };
+  const b = new THREE.Box3();
+  g.traverse(o => { if (o.isMesh && !o.userData.hitZone && !(o.parent && o.parent.userData.halo === o)) b.expandByObject(o); });
+  g.userData.center = b.getCenter(new THREE.Vector3()); g.userData.size = b.getSize(new THREE.Vector3());
+});
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+const tweens = [];
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function tween(dur, fn) {
+  dur = REDUCED ? Math.min(dur, 120) : dur;
+  return new Promise(res => tweens.push({ t0: performance.now(), dur, fn, res }));
+}
+const wait = ms => tween(ms, () => {});
+
+function setEmissive(obj, hex, intensity) {
+  obj.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.emissive) { m.emissive.setHex(hex); m.emissiveIntensity = intensity; } });
   });
+}
 
-  /* Tooltip */
-  const tip = document.getElementById('tip');
-  const stage = document.getElementById('stage');
-  svg.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const sc = e.target.closest('.screw');
-    const p = sc ? null : e.target.closest('.part');
-    if (!sc && !p) { tip.hidden = true; return; }
-    let html;
-    if (sc) {
-      const id = sc.dataset.screw, s = screwInfo[id], owner = screwOwner[id];
-      html = owner === null
-        ? `Tornillo de tapa ${id.slice(2)} · ${SCREW_TYPES[s.t].size}<small>${esc(s.where)}${state.removed.has(id) ? ' · retirado' : ''}</small>`
-        : `${esc(C[owner].short)}${s.n ? ' · #' + s.n : ''}<small>${esc(s.size)}${state.removed.has(id) ? ' · retirado' : ''}</small>`;
-    } else {
-      const c = C[p.dataset.id];
-      html = `${esc(c.name)}<small>${esc(c.group)}</small>`;
-    }
-    tip.innerHTML = html;
-    tip.hidden = false;
-    const r = stage.getBoundingClientRect();
-    let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
-    if (x + 240 > r.width) x = e.clientX - r.left - 250;
-    tip.style.left = Math.max(4, x) + 'px';
-    tip.style.top = y + 'px';
+async function removeScrew(s) {
+  if (s.state !== 'in') return;
+  s.state = 'moving';
+  const g = s.obj, y0 = s.home.y, L = SPEC[s.spec].len;
+  const rise = s.captive ? 3 : L + 1.2;
+  await tween(s.captive ? 500 : 650 + L * 25, k => { const e = ease(k); g.position.y = y0 + e * rise; g.rotation.y = -e * Math.PI * (s.captive ? 4 : 6 + L); });
+  if (s.captive) { s.state = 'loose'; renderUI(); return; }
+  await tween(320, k => { const e = ease(k); g.position.y = y0 + rise + e * 40; g.scale.setScalar(Math.max(0.02, 1 - e)); });
+  g.visible = false; s.state = 'out';
+  renderTray(); renderUI();
+}
+function restoreScrew(s, instant) {
+  const g = s.obj;
+  g.visible = true; g.scale.setScalar(1); g.rotation.set(0, 0, 0);
+  if (instant) { g.position.copy(s.home); s.state = 'in'; return Promise.resolve(); }
+  const y0 = s.home.y, rise = s.captive ? 3 : SPEC[s.spec].len + 1.2;
+  s.state = 'moving';
+  return tween(380, k => { const e = ease(k); g.position.y = y0 + rise * (1 - e); g.rotation.y = e * Math.PI * 4; }).then(() => { s.state = 'in'; });
+}
+async function fadeAway(g) {
+  const y0 = g.position.y;
+  await tween(420, k => { const e = ease(k); g.position.y = y0 + e * 90; g.scale.setScalar(Math.max(0.02, 1 - e * 0.6)); });
+  g.visible = false;
+}
+
+const ANIM = {
+  async cover(g) {
+    await tween(500, k => { g.position.y = ease(k) * 3; });
+    await tween(850, k => { const e = ease(k); g.position.y = 3 + e * 130; g.position.z = -e * 50; g.rotation.x = -e * 0.4; });
+    g.visible = false;
+  },
+  async lift(g) { await tween(650, k => { g.position.y = ease(k) * 30; }); await fadeAway(g); },
+  async unplug(g) { await tween(500, k => { g.position.z = ease(k) * 7; }); },
+  async peel(g) { const p = g.userData.pivot; await tween(600, k => { p.rotation.z = ease(k) * 0.5; }); await fadeAway(g); },
+  async ram(g) {
+    const p = g.userData.pivot, f = g.userData.facing;
+    await tween(550, k => { p.rotation.x = f * ease(k) * 0.45; });
+    await tween(600, k => { p.position.z = g.userData.home0z - f * ease(k) * 34; });
+    await fadeAway(g);
+  },
+  async spring(g) { const p = g.userData.pivot, d = g.userData.dir; await tween(350, k => { p.rotation.z = d * ease(k) * 0.3; }); },
+  async ssd(g) {
+    const p = g.userData.pivot, d = g.userData.dir;
+    await tween(600, k => { p.position.x = g.userData.home0x + d * ease(k) * 30; p.position.y = 8.2 + ease(k) * 12; });
+    await fadeAway(g);
+  },
+  async antenna(g) {
+    const a = g.userData.ant.concat(g.userData.antWires);
+    a.forEach(o => { if (o.userData.y0 === undefined) o.userData.y0 = o.position.y; });
+    await tween(450, k => a.forEach(o => { o.position.y = o.userData.y0 + ease(k) * 5; }));
+  },
+  async slideWifi(g) {
+    const card = g.userData.card, h = g.userData.cardHome;
+    await tween(500, k => { card.position.z = h.z + ease(k) * 26; });
+    await tween(400, k => { const e = ease(k); card.position.y = h.y + e * 70; card.scale.setScalar(Math.max(0.02, 1 - e * 0.5)); });
+    card.visible = false;
+  },
+  async fanplugs(g) {
+    const p = g.userData.plugs;
+    p.forEach(o => { if (o.userData.z0 === undefined) o.userData.z0 = o.position.z; });
+    await tween(450, k => p.forEach(o => { o.position.z = o.userData.z0 + ease(k) * 7; }));
+  }
+};
+
+function resetGroupPose(id) {
+  const g = groups[id], h = g.userData.home;
+  g.position.copy(h.pos); g.rotation.copy(h.rot); g.scale.setScalar(1);
+  g.visible = PARTS[id].kind === 'info' ? isOut('thermal') : true;
+  const p = g.userData.pivot;
+  if (p) {
+    p.rotation.set(0, 0, 0);
+    if (g.userData.facing !== undefined) p.position.z = g.userData.home0z;
+    if (g.userData.dir !== undefined) { p.position.x = g.userData.home0x; p.position.y = 8.2; }
+  }
+  g.traverse(o => {
+    if (o.userData.y0 !== undefined) o.position.y = o.userData.y0;
+    if (o.userData.z0 !== undefined) o.position.z = o.userData.z0;
   });
-  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+  if (g.userData.card) { const c = g.userData.card; c.position.copy(g.userData.cardHome); c.scale.setScalar(1); c.visible = true; }
+}
 
-  build();
-  renderChips();
+/* =========================================================
+   LÓGICA DE PROCEDIMIENTOS
+   ========================================================= */
+const isOut = id => state.part[id] === 'removed';
+const missing = id => PARTS[id].req.filter(r => !isOut(r));
+const canRemove = id => PARTS[id].kind !== 'info' && state.part[id] === 'installed' && missing(id).length === 0;
+const dependents = id => ORDER.filter(o => PARTS[o].req.includes(id) && isOut(o) && PARTS[o].kind !== 'info');
+const canReinstall = id => isOut(id) && dependents(id).length === 0;
+const reachable = id => PARTS[id].kind === 'info' ? isOut('thermal') : id === 'cover' ? !isOut('cover') : (isOut('cover') || state.xray) && state.part[id] !== 'removed';
+
+function stepScrews(id, step) {
+  const st = PARTS[id].steps && PARTS[id].steps[step];
+  if (!st || st.type !== 'screws') return [];
+  return SCREWS.filter(s => s.part === id && (st.filter ? st.filter(s) : st.step !== undefined ? s.step === st.step : true));
+}
+const stepComplete = (id, step) => stepScrews(id, step).every(s => s.state === 'out' || s.state === 'loose');
+
+function startProc(id) {
+  if (!canRemove(id) || state.busy) return;
+  state.proc = { id, step: 0 };
+  state.part[id] = 'working';
+  state.sel = id;
+  focusPart(id);
   renderAll();
+}
+let advancing = false;
+async function advanceIfDone() {
+  const p = state.proc; if (!p || advancing) { renderUI(); return; }
+  const st = PARTS[p.id].steps[p.step];
+  if (st.type !== 'screws' || !stepComplete(p.id, p.step)) { renderUI(); return; }
+  advancing = true;
+  if (st.spring) await ANIM.spring(groups[p.id]);
+  advancing = false;
+  nextStep();
+}
+function nextStep() {
+  const p = state.proc;
+  p.step++;
+  if (p.step >= PARTS[p.id].steps.length) finishProc();
+  renderAll();
+}
+function finishProc() {
+  const id = state.proc.id;
+  state.part[id] = 'removed';
+  state.proc = null;
+  if (id === 'thermal') { groups.cpu.visible = true; groups.gpu.visible = true; }
+  if (id === 'cover') setXray(false);
+  const unlocked = ORDER.filter(o => PARTS[o].req.includes(id) && (canRemove(o) || (PARTS[o].kind === 'info' && isOut('thermal'))));
+  if (unlocked.length) toast('Ahora puedes acceder a: ' + unlocked.map(u => PARTS[u].name).join(', '));
+}
+async function doAction() {
+  const p = state.proc; if (!p || state.busy) return;
+  const st = PARTS[p.id].steps[p.step];
+  state.busy = true; renderUI();
+  await ANIM[st.anim](groups[p.id]);
+  state.busy = false;
+  nextStep();
+}
+async function removeAllScrews() {
+  const p = state.proc; if (!p || state.busy) return;
+  state.busy = true; renderUI();
+  const list = stepScrews(p.id, p.step).filter(s => s.state === 'in');
+  const all = [];
+  for (const s of list) { all.push(removeScrew(s)); await wait(160); }
+  await Promise.all(all);
+  state.busy = false;
+  advanceIfDone();
+}
+async function cancelProc() {
+  const p = state.proc; if (!p || state.busy) return;
+  const id = p.id;
+  state.busy = true;
+  state.proc = null;
+  resetGroupPose(id);
+  await Promise.all(SCREWS.filter(s => s.part === id && s.state !== 'in').map(s => restoreScrew(s)));
+  state.part[id] = 'installed';
+  state.busy = false;
+  renderAll();
+}
+async function reinstall(id) {
+  if (!canReinstall(id) || state.busy) return;
+  state.busy = true; renderUI();
+  resetGroupPose(id);
+  const g = groups[id];
+  if (PARTS[id].kind !== 'connector') {
+    const y0 = g.userData.home.pos.y;
+    await tween(600, k => { g.position.y = y0 + (1 - ease(k)) * 60; });
+  }
+  const sc = SCREWS.filter(s => s.part === id && s.state !== 'in').reverse();
+  for (const s of sc) { restoreScrew(s); await wait(110); }
+  await wait(420);
+  state.part[id] = 'installed';
+  if (id === 'thermal') { groups.cpu.visible = false; groups.gpu.visible = false; if (state.sel === 'cpu' || state.sel === 'gpu') state.sel = 'thermal'; }
+  state.busy = false;
+  renderAll();
+}
+function resetAll() {
+  if (state.busy) return;
+  state.proc = null;
+  ORDER.forEach(id => { state.part[id] = 'installed'; });
+  ORDER.forEach(resetGroupPose);
+  SCREWS.forEach(s => restoreScrew(s, true));
+  state.sel = null;
+  setXray(false);
+  setCam('persp');
+  renderAll();
+}
+
+/* =========================================================
+   CÁMARA
+   ========================================================= */
+const camAnim = { active: false };
+function flyTo(pos, target, dur) {
+  const p0 = camera.position.clone(), t0 = controls.target.clone();
+  camAnim.active = true;
+  return tween(dur || 800, k => { const e = ease(k); camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0, target, e); camera.lookAt(controls.target); }).then(() => { camAnim.active = false; });
+}
+function fitFactor() { const a = viewer.clientWidth / Math.max(1, viewer.clientHeight); return a < 1.25 ? 1.35 / Math.max(a, 0.55) : 1; }
+function setCam(kind) {
+  document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === kind)));
+  const t = new THREE.Vector3(0, 8, 6), f = fitFactor();
+  if (kind === 'top') flyTo(new THREE.Vector3(0, 600 * f, 30), t);
+  else if (kind === 'front') flyTo(new THREE.Vector3(0, 190 * f, 480 * f), t);
+  else flyTo(new THREE.Vector3(-70 * f, 410 * f, 380 * f), t);
+}
+function focusPart(id) {
+  const g = groups[id]; if (!g) return;
+  const c = g.userData.center.clone();
+  const size = Math.max(g.userData.size.x, g.userData.size.z, 60);
+  const dist = Math.min(640, Math.max(190, size * 1.8)) * Math.min(fitFactor(), 1.8);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.y < 0.6) { dir.y = 0.8; dir.normalize(); }
+  flyTo(c.clone().add(dir.multiplyScalar(dist)), c, 700);
+}
+
+/* =========================================================
+   INTERACCIÓN 3D
+   ========================================================= */
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const tip = document.getElementById('tip3d');
+function chainVisible(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(laptop.children, true);
+  for (const h of hits) {
+    const o0 = h.object;
+    if (o0.userData.hitZone) { if (!chainVisible(o0.parent)) continue; }
+    else if (!chainVisible(o0)) continue;
+    if (o0.material && o0.material.transparent && o0.material.opacity === 0) continue;
+    let o = o0, screw = null, part = null;
+    while (o && o !== laptop) { if (o.userData.screwId && !screw) screw = o.userData.screwId; if (o.userData.partId && !part) part = o.userData.partId; o = o.parent; }
+    if (state.xray && part === 'cover' && !screw) continue;
+    if (screw) {
+      const s = SCREW[screw];
+      if (state.xray && s.part === 'cover') return { screw, part: s.part };
+      return { screw, part: s.part };
+    }
+    if (part) return { part };
+    return null;
+  }
+  return null;
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+  if (moved > 6) return;
+  const hit = pick(e);
+  if (!hit) return;
+  const p = state.proc;
+  if (hit.screw) {
+    const s = SCREW[hit.screw];
+    if (p && !state.busy && stepScrews(p.id, p.step).includes(s) && s.state === 'in') { removeScrew(s).then(advanceIfDone); return; }
+    if (p && p.id === s.part) { toast(s.state === 'in' ? 'Ese tornillo va en otro paso de este procedimiento.' : 'Ese tornillo ya está fuera.'); return; }
+    if (p) { toast('Termina o cancela el procedimiento actual primero.'); return; }
+    state.sel = s.part; renderAll();
+    if (canRemove(s.part)) toast(`Tornillo ${s.spec} de «${PARTS[s.part].name}». Pulsa «Empezar a retirar» para quitarlo.`);
+    return;
+  }
+  if (hit.part) {
+    if (p && p.id !== hit.part) { toast('Termina o cancela el procedimiento actual primero.'); return; }
+    state.sel = hit.part; renderAll();
+  }
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || e.buttons) { tip.hidden = true; return; }
+  const hit = pick(e);
+  const newHover = hit ? (hit.screw ? 's:' + hit.screw : 'p:' + hit.part) : null;
+  if (newHover !== state.hover) { state.hover = newHover; applyHighlights(); }
+  if (!hit) { tip.hidden = true; renderer.domElement.style.cursor = ''; return; }
+  renderer.domElement.style.cursor = 'pointer';
+  if (hit.screw) {
+    const s = SCREW[hit.screw];
+    tip.innerHTML = `Tornillo ${esc(s.spec)}<small>${esc(PARTS[s.part].name)}${s.where ? ' · ' + esc(s.where) : ''}${s.captive ? ' · cautivo' : ''}</small>`;
+  } else {
+    tip.innerHTML = `${esc(PARTS[hit.part].name)}<small>${statusOf(hit.part).label}</small>`;
+  }
+  const r = viewer.getBoundingClientRect();
+  let x = e.clientX - r.left + 14; const y = e.clientY - r.top + 14;
+  if (x + 240 > r.width) x -= 260;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.hidden = false;
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip.hidden = true; state.hover = null; applyHighlights(); });
+
+function applyHighlights() {
+  Object.entries(groups).forEach(([id, g]) => {
+    let hex = 0x000000, k = 0;
+    const big = id === 'cover' || id === 'battery' || id === 'thermal';
+    if (state.sel === id || (state.proc && state.proc.id === id)) { hex = 0xff6a2b; k = big ? 0.05 : 0.12; }
+    if (state.hover === 'p:' + id) { hex = k ? 0xff6a2b : 0x6fa8ff; k = k ? (big ? 0.09 : 0.2) : (big ? 0.07 : 0.14); }
+    setEmissive(g, hex, k);
+  });
+}
+
+/* =========================================================
+   INTERFAZ
+   ========================================================= */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const taskEl = document.getElementById('task');
+const plistEl = document.getElementById('plist');
+const trayEl = document.getElementById('tray');
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3800);
+}
+function statusOf(id) {
+  const s = state.part[id];
+  if (PARTS[id].kind === 'info') return isOut('thermal') ? { cls: 'ok', dot: 'removed', label: 'A la vista' } : { cls: '', dot: 'blocked', label: 'Bajo el disipador' };
+  if (s === 'working') return { cls: 'acc', dot: 'installed', label: 'En proceso' };
+  if (s === 'removed') return { cls: 'ok', dot: 'removed', label: PARTS[id].kind === 'connector' ? 'Desconectado' : 'Retirado' };
+  if (missing(id).length) return { cls: '', dot: 'blocked', label: 'Bloqueado' };
+  return { cls: 'warn', dot: 'installed', label: 'Listo' };
+}
+function screwSummary(id) {
+  const m = {};
+  SCREWS.filter(s => s.part === id).forEach(s => { m[s.spec] = (m[s.spec] || 0) + 1; });
+  return Object.entries(m);
+}
+
+function renderTask() {
+  const p = state.proc;
+  if (p) {
+    const P = PARTS[p.id];
+    taskEl.innerHTML = `
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">Retirando · manual p. ${P.page}</span><button type="button" class="linkbtn" data-act="cancel" style="font-size:13px" ${state.busy ? 'disabled' : ''}>Cancelar</button></div>
+      <h2>${esc(P.name)}</h2>
+      <ol class="steps">${P.steps.map((st, i) => {
+        const cls = i < p.step ? 'done' : i === p.step ? 'cur' : '';
+        let ctl = '';
+        if (i === p.step) {
+          if (st.type === 'screws') {
+            const sc = stepScrews(p.id, i), cap = sc[0] && sc[0].captive;
+            const done = sc.filter(s => s.state === 'out' || s.state === 'loose').length;
+            const specs = [...new Set(sc.map(s => s.spec))].join(' · ');
+            ctl = `<div class="sctl"><span class="progress">${done} / ${sc.length} ${cap ? 'aflojados' : 'fuera'} · ${esc(specs)}</span><button type="button" class="secondary" data-act="allscrews" ${state.busy ? 'disabled' : ''}>${cap ? 'Aflojar' : 'Quitar'} todos</button></div><div class="stip">Toca en el modelo los tornillos que parpadean en naranja.</div>`;
+          } else {
+            ctl = `<div class="sctl"><button type="button" class="primary" data-act="action" ${state.busy ? 'disabled' : ''}>${esc(st.label)}</button></div>`;
+          }
+        }
+        return `<li class="${cls}"><div><div class="stxt">${esc(st.text)}</div>${i === p.step && st.tip ? `<div class="stip">${esc(st.tip)}</div>` : ''}${ctl}</div></li>`;
+      }).join('')}</ol>
+      ${P.warn ? `<div class="note warn"><b>Cuidado.</b> ${esc(P.warn)}</div>` : ''}`;
+    return;
+  }
+  const id = state.sel;
+  if (!id) {
+    taskEl.innerHTML = `
+      <div class="eyebrow">Cómo usarlo</div>
+      <h2>Desarma la laptop paso a paso</h2>
+      <ol>
+        <li>Toca una pieza en el modelo o en la lista de abajo.</li>
+        <li>Pulsa <b>Empezar a retirar</b> y sigue los pasos del manual.</li>
+        <li>Toca cada tornillo que parpadea para sacarlo. Irá a la bandeja.</li>
+      </ol>
+      <div class="note danger"><b>Antes de empezar:</b> apaga por completo, desconecta el cargador y toca metal sin pintura para descargar la estática.</div>
+      <h3>Herramientas del manual</h3>
+      <ul><li>Destornillador Phillips <span class="mono">PH1</span></li><li>Herramienta de palanca de plástico</li><li>Pinzas conductoras y cinta de acetato</li></ul>
+      <p style="margin-top:12px"><button type="button" class="primary" data-act="select" data-id="cover">Empezar por la tapa inferior</button></p>`;
+    return;
+  }
+  const P = PARTS[id], st = statusOf(id), miss = missing(id), deps = dependents(id);
+  const screws = screwSummary(id);
+  const total = screws.reduce((a, [, n]) => a + n, 0);
+  let actions = '';
+  if (P.kind === 'info') actions = isOut('thermal') ? '' : `<div class="note warn"><b>Para verlo, retira antes:</b> <button type="button" class="linkbtn" data-act="select" data-id="thermal">Módulo térmico</button></div>`;
+  else if (state.part[id] === 'installed' && !miss.length) actions = `<button type="button" class="primary" data-act="start" data-id="${id}" ${state.busy ? 'disabled' : ''}>${P.kind === 'connector' ? 'Empezar a desconectar' : 'Empezar a retirar'}</button>`;
+  else if (state.part[id] === 'installed') actions = `<div class="note warn"><b>Antes debes retirar:</b> ${miss.map(m => `<button type="button" class="linkbtn" data-act="select" data-id="${m}">${esc(PARTS[m].name)}</button>`).join(', ')}</div>`;
+  else if (isOut(id)) actions = deps.length
+    ? `<div class="note ok"><b>${P.kind === 'connector' ? 'Desconectado.' : 'Retirado.'}</b> Para volver a instalarlo, primero reinstala: ${deps.map(d => `<button type="button" class="linkbtn" data-act="select" data-id="${d}">${esc(PARTS[d].name)}</button>`).join(', ')}</div>`
+    : `<button type="button" class="secondary" data-act="reinstall" data-id="${id}" ${state.busy ? 'disabled' : ''}>${P.kind === 'connector' ? 'Volver a conectar' : 'Volver a instalar'}</button>`;
+  const next = isOut(id) ? ORDER.filter(o => PARTS[o].req.includes(id) && (canRemove(o) || (PARTS[o].kind === 'info'))) : [];
+  taskEl.innerHTML = `
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(P.en)}${P.page ? ' · manual p. ' + P.page : ''}</span><button type="button" class="linkbtn" data-act="deselect" style="font-size:13px">Cerrar</button></div>
+    <h2>${esc(P.name)}</h2>
+    <div class="row" style="margin-bottom:6px"><span class="tag ${st.cls}">${st.label}</span>${total ? `<span class="tag">${total} tornillo${total > 1 ? 's' : ''}</span>` : ''}</div>
+    <p>${esc(P.desc)}</p>
+    <dl class="specs">${P.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${P.steps ? `<h3>Pasos del manual</h3><ol>${P.steps.map(s => `<li>${esc(s.text)}</li>`).join('')}</ol>` : ''}
+    ${P.warn && state.part[id] === 'installed' ? `<div class="note warn"><b>Cuidado.</b> ${esc(P.warn)}</div>` : ''}
+    <div class="row" style="margin-top:10px">${actions}</div>
+    ${next.length ? `<h3>Ahora puedes seguir con</h3><div class="row">${next.map(n => `<button type="button" class="secondary" data-act="select" data-id="${n}">${esc(PARTS[n].name)}</button>`).join('')}</div>` : ''}`;
+}
+
+function renderList() {
+  plistEl.innerHTML = ORDER.map(id => {
+    const st = statusOf(id);
+    return `<button type="button" class="pbtn" data-act="select" data-id="${id}" aria-pressed="${state.sel === id}"><span class="pd ${st.dot}"></span><span class="pn">${esc(PARTS[id].name)}</span><span class="ps">${st.label}</span></button>`;
+  }).join('');
+}
+
+function screwIcon(spec) {
+  const sp = SPEC[spec], h = Math.min(29, 7 + sp.len * 1.7);
+  const fill = sp.finish === 'black' ? 'var(--ink)' : 'var(--muted)';
+  let threads = '';
+  for (let y = 7; y < h - 1; y += 2.4) threads += `<rect x="4" y="${y}" width="6" height="0.9" fill="${fill}"/>`;
+  return `<svg viewBox="0 0 14 30" aria-hidden="true"><rect x="1" y="1" width="12" height="4" rx="1.5" fill="${fill}"/><rect x="5" y="5" width="4" height="${h - 5}" fill="${fill}"/>${threads}</svg>`;
+}
+function renderTray() {
+  const out = SCREWS.filter(s => s.state === 'out');
+  const loose = SCREWS.filter(s => s.state === 'loose');
+  if (!out.length && !loose.length) { trayEl.innerHTML = '<p class="muted" style="grid-column:1/-1;margin:0;font-size:14px">Vacía. Aún no has quitado ningún tornillo.</p>'; return; }
+  const by = {};
+  out.forEach(s => { (by[s.spec] = by[s.spec] || []).push(s); });
+  trayEl.innerHTML = Object.entries(by).map(([spec, list]) => {
+    const from = [...new Set(list.map(s => PARTS[s.part].name))];
+    return `<div class="slot"><div class="screws">${list.map(() => screwIcon(spec)).join('')}</div><div class="sp">${esc(spec)} × ${list.length}</div><div class="from">${esc(from.join(', '))}</div></div>`;
+  }).join('') + (loose.length ? `<div class="slot"><div class="screws">${loose.map(() => screwIcon('Cautivo')).join('')}</div><div class="sp">Cautivos × ${loose.length}</div><div class="from">Siguen sujetos al módulo térmico</div></div>` : '');
+}
+
+const labelsEl = document.getElementById('labels');
+const labelEls = {};
+ORDER.forEach(id => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = PARTS[id].name; d.hidden = true; labelsEl.appendChild(d); labelEls[id] = d; });
+const LABEL_AT = { thermal: [-110, -72], speakers: [154, 96], cmos: [-110, 12], wifi: [150, 25], ram1: [5, -30], ram2: [5, 10], ssdL: [-116, 11], ssdR: [96, 40], batconn: [-40, 47] };
+// piezas que quedan tapadas por otras mientras estas sigan instaladas
+const COVERED_BY = { ram1: ['memShield'], ram2: ['memShield'], ssdR: ['ssdPlateR'], wifi: ['ssdPlateR'], ssdL: ['ssdPlateL'], cmos: ['ssdL', 'ssdPlateL'], speakers: ['battery'] };
+const v3 = new THREE.Vector3();
+function updateLabels() {
+  const W2 = viewer.clientWidth, H2 = viewer.clientHeight;
+  ORDER.forEach(id => {
+    const el = labelEls[id], g = groups[id];
+    const covered = (COVERED_BY[id] || []).some(c => !isOut(c)) && !state.xray;
+    const show = state.labels && g.visible && reachable(id) && state.part[id] !== 'removed' && !covered;
+    if (!show) { el.hidden = true; return; }
+    const top = g.userData.center.y + g.userData.size.y / 2 + 4;
+    if (LABEL_AT[id]) v3.set(LABEL_AT[id][0], top, LABEL_AT[id][1]); else v3.set(g.userData.center.x, top, g.userData.center.z);
+    v3.add(g.position);
+    v3.project(camera);
+    if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) { el.hidden = true; return; }
+    el.hidden = false;
+    el.style.left = ((v3.x + 1) / 2 * W2) + 'px';
+    el.style.top = ((1 - v3.y) / 2 * H2) + 'px';
+    el.classList.toggle('blocked', state.part[id] === 'installed' && missing(id).length > 0);
+  });
+}
+
+function setXray(on) {
+  state.xray = !!on && !isOut('cover');
+  document.getElementById('btn-xray').setAttribute('aria-pressed', String(state.xray));
+  groups.cover.traverse(o => {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.transparent = state.xray; m.opacity = state.xray ? 0.13 : 1; m.depthWrite = !state.xray; m.needsUpdate = true; });
+  });
+  renderList();
+}
+
+function renderUI() { renderTask(); renderList(); applyHighlights(); }
+function renderAll() { renderUI(); renderTray(); }
+
+document.addEventListener('click', e => {
+  const cam = e.target.closest('[data-cam]'); if (cam) { setCam(cam.dataset.cam); return; }
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  if (act === 'select') {
+    if (state.proc && state.proc.id !== id) { toast('Termina o cancela el procedimiento actual primero.'); return; }
+    state.sel = id; renderAll();
+    if (reachable(id) && groups[id].visible) focusPart(id);
+  }
+  else if (act === 'deselect') { state.sel = null; renderAll(); }
+  else if (act === 'start') startProc(id);
+  else if (act === 'allscrews') removeAllScrews();
+  else if (act === 'action') doAction();
+  else if (act === 'cancel') cancelProc();
+  else if (act === 'reinstall') reinstall(id);
+});
+document.getElementById('btn-xray').addEventListener('click', () => {
+  if (isOut('cover')) { toast('La tapa ya está fuera.'); return; }
+  setXray(!state.xray);
+});
+document.getElementById('btn-labels').addEventListener('click', e => { state.labels = !state.labels; e.currentTarget.setAttribute('aria-pressed', String(state.labels)); });
+document.getElementById('btn-reset').addEventListener('click', resetAll);
+
+/* ---------- tema y tamaño ---------- */
+function applyTheme() {
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#c9d3d0';
+  scene.background = new THREE.Color(c);
+  scene.fog = new THREE.Fog(scene.background, 1000, 2600);
+}
+applyTheme();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+function resize() {
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(viewer);
+resize();
+{ const f = fitFactor(); camera.position.set(-70 * f, 410 * f, 380 * f); }
+
+/* ---------- bucle ---------- */
+const clock = new THREE.Clock();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const t = tweens[i]; const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur));
+    t.fn(k);
+    if (k >= 1) { tweens.splice(i, 1); t.res(); }
+  }
+  const active = state.proc ? stepScrews(state.proc.id, state.proc.step) : [];
+  const pulse = 0.5 + 0.4 * Math.sin(now / 160);
+  SCREWS.forEach(s => {
+    const on = active.includes(s) && s.state === 'in';
+    const hov = state.hover === 's:' + s.id;
+    const h = s.obj.userData.halo.material;
+    h.opacity = on ? pulse : hov ? 0.75 : 0;
+    h.color.setHex(on ? 0xff6a2b : 0x6fa8ff);
+  });
+  const spin = state.sel === 'thermal' || (state.proc && state.proc.id === 'thermal') || state.hover === 'p:thermal';
+  if (spin && !REDUCED) fanBlades.forEach((b, i) => { b.rotation.y += dt * (i ? -9 : 9); });
+  if (!camAnim.active) controls.update();
+  renderer.render(scene, camera);
+  updateLabels();
+}
+setXray(false);
+renderAll();
+requestAnimationFrame(loop);
+window.__taller = { state, SCREWS, groups, PARTS };
 })();
 </script>
 </body>

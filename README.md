@@ -1,17 +1,20 @@
 # Taller Legion 5 Pro
 
-App web interactiva para reparar y actualizar una **Lenovo Legion 5 Pro 16ACH6H** (Gen 6, AMD Ryzen 5000 H, NVIDIA RTX 30).
+App web interactiva en 3D para desarmar y reparar una **Lenovo Legion 5 Pro 16ACH6H** (Gen 6, MT 82JQ / 82JS / 82JD / 82JF).
+
+Los procedimientos, el orden de los pasos y las medidas de los tornillos vienen del
+[Hardware Maintenance Manual oficial de Lenovo](https://download.lenovo.com/Consumer/mobiles_pub/lenovo_legion_5_pro_16_hmm.pdf), capítulo 4.
 
 ## Qué incluye
 
-- **Vista de la tapa:** muestra dónde va cada uno de los 10 tornillos (6 largos de 12,7 mm y 4 cortos de 4,2 mm, punta PH00). Al tocar uno queda marcado como retirado y el contador lleva la cuenta.
-- **Vista interior:** RAM, SSD 1 y 2, Wi-Fi, batería y su conector, ventiladores, disipador (con los tornillos numerados en el orden de apriete), CPU, GPU, pila CMOS y altavoces.
-- **Rayos X:** muestra la tapa transparente sobre el interior.
-- **Guías paso a paso** que resaltan en el diagrama las piezas de cada paso: quitar la tapa, RAM, SSD, limpiar ventiladores, cambiar la batería y cambiar la pasta térmica.
-- El progreso se guarda en el navegador.
+- **Modelo 3D a escala** (356 × 264 mm) que puedes girar y ampliar: tapa con rejillas, placa madre, módulo térmico con dos ventiladores y heatpipes, RAM, SSD con sus placas disipadoras, Wi-Fi, batería, pila CMOS y altavoces.
+- **Retiro paso a paso de cada pieza** según el manual. Los tornillos de cada paso parpadean, y al tocarlos se desenroscan mostrando su largo real.
+- **Dependencias reales:** por ejemplo, la batería pide retirar antes el conector, la placa y el SSD derecho, igual que el manual.
+- **Bandeja de tornillos** agrupada por medida (M2 × L12.5, M2 × L4, M2 × L4.5, M2 × L2.0, M2.5 × L7).
+- **Rayos X, etiquetas y vistas de cámara.** Cada pieza se puede volver a instalar.
 
 ## Uso
 
-Abre `index.html` en cualquier navegador. No necesita instalación ni servidor.
+Abre `index.html` en un navegador con WebGL. Necesita conexión para cargar three.js desde un CDN.
 
-> El diagrama es aproximado. Revisa el *Hardware Maintenance Manual* de tu modelo exacto en pcsupport.lenovo.com.
+> El modelo es una reconstrucción a partir de las figuras del manual. Confirma cada paso con el PDF.
