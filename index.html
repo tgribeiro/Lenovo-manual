@@ -222,8 +222,8 @@ footer.disclaimer a { color: var(--accent); }
   <header class="top">
     <div class="brand">
       <div class="eyebrow">Manual de servicio interactivo</div>
-      <h1>Taller Legion 5 Pro <span>16″</span></h1>
-      <div class="models">16ACH6H · 16ITH6H (Gen 6) · 16ARH7H · 16IAH7H (Gen 7)</div>
+      <h1>Taller Legion 5 Pro <span>16ACH6H</span></h1>
+      <div class="models">Modelo 16ACH6H · Gen 6 · AMD Ryzen 5000 H · NVIDIA RTX 30</div>
     </div>
     <div class="seg" role="group" aria-label="Vista del diagrama">
       <button type="button" data-view="tapa" aria-pressed="true">Tapa y tornillos</button>
@@ -256,8 +256,8 @@ footer.disclaimer a { color: var(--accent); }
       </div>
 
       <div class="legend">
-        <span><i class="dot" style="color: var(--accent)"></i>Tapa · largo ≈ M2 × 6,5 mm</span>
-        <span><i class="dot" style="color: var(--screw-b)"></i>Tapa · corto ≈ M2 × 4,5 mm</span>
+        <span><i class="dot" style="color: var(--accent)"></i>Tapa · largo 12,7 mm (×6)</span>
+        <span><i class="dot" style="color: var(--screw-b)"></i>Tapa · corto 4,2 mm (×4)</span>
         <span><i class="dot" style="color: var(--on-chassis-muted)"></i>Tornillos internos</span>
         <span><i class="dot" style="color: var(--ok)"></i>Retirado (marcado)</span>
       </div>
@@ -272,7 +272,7 @@ footer.disclaimer a { color: var(--accent); }
   </div>
 
   <footer class="disclaimer">
-    El diagrama es una representación a escala aproximada pensada para orientarte: la posición exacta de los componentes, la cantidad y longitud de los tornillos cambia entre generaciones y configuraciones (AMD/Intel, RTX 3050–3070, etc.). Antes de abrir, consulta el <em>Hardware Maintenance Manual</em> (HMM) de tu modelo exacto en
+    El diagrama es una representación a escala aproximada pensada para orientarte: la cantidad y las medidas de los tornillos de la tapa y del SSD vienen de las guías de iFixit para la 16ACH6H, pero la posición de cada pieza y de cada tornillo largo o corto es aproximada. Antes de abrir, consulta el <em>Hardware Maintenance Manual</em> (HMM) de tu modelo exacto en
     <a href="https://pcsupport.lenovo.com" target="_blank" rel="noopener">pcsupport.lenovo.com</a>
     buscando el número de tipo de máquina (MT) que aparece en la etiqueta de la tapa. Abrir la laptop puede afectar la garantía en algunos países.
   </footer>
@@ -282,8 +282,8 @@ footer.disclaimer a { color: var(--accent); }
 (() => {
   /* ---------- Datos ---------- */
   const SCREW_TYPES = {
-    A: { label: 'Tornillo de tapa · largo', size: '≈ M2 × 6,5 mm', color: 'var(--accent)' },
-    B: { label: 'Tornillo de tapa · corto', size: '≈ M2 × 4,5 mm', color: 'var(--screw-b)' },
+    A: { label: 'Tornillo de tapa · largo', size: '12,7 mm · PH00', color: 'var(--accent)' },
+    B: { label: 'Tornillo de tapa · corto', size: '4,2 mm · PH00', color: 'var(--screw-b)' },
     I: { label: 'Tornillo interno', size: '', color: 'var(--on-chassis-muted)' }
   };
 
@@ -311,27 +311,32 @@ footer.disclaimer a { color: var(--accent); }
     {
       id: 'ram', name: 'Memoria RAM', short: 'RAM', group: 'Actualizable',
       desc: 'Dos ranuras SO-DIMM apiladas en el centro de la placa, normalmente bajo una lámina protectora negra. Se sujetan con dos pestañas metálicas laterales, sin tornillos.',
-      specs: [['Ranuras', '2 × SO-DIMM (apiladas)'], ['Gen 6', 'DDR4-3200, hasta 32 GB oficial'], ['Gen 7', 'DDR5-4800, hasta 32 GB oficial'], ['Tornillos', 'Ninguno (pestañas)']],
+      specs: [['Ranuras', '2 × SO-DIMM (apiladas)'], ['Tipo', 'DDR4-3200 (PC4-25600)'], ['Máximo oficial', '32 GB (2 × 16 GB)'], ['Tornillos', 'Ninguno (pestañas)']],
       steps: ['Retira la tapa inferior y desconecta la batería.', 'Levanta la lámina protectora con cuidado (no la arranques, tiene adhesivo).', 'Abre hacia afuera las dos pestañas metálicas de la ranura al mismo tiempo.', 'El módulo se levanta solo a unos 30°; tíralo hacia afuera en ese ángulo.'],
       warn: 'Usa módulos en pares iguales (misma capacidad y velocidad) para mantener el modo de doble canal. El primer encendido tras cambiar la RAM puede quedarse en pantalla negra 1–3 minutos mientras entrena la memoria: no lo apagues.',
       guide: 'ram'
     },
     {
       id: 'ssd1', name: 'SSD M.2 · ranura 1', short: 'SSD 1', group: 'Actualizable',
-      desc: 'Ranura principal para SSD NVMe M.2 2280. De fábrica suele traer el disco del sistema. Puede tener un disipador o lámina térmica encima.',
-      specs: [['Formato', 'M.2 2280, clave M'], ['Interfaz', 'PCIe NVMe (Gen 3 o Gen 4 según modelo)'], ['Tornillos', '1 × ≈ M2 × 2,5 mm']],
-      steps: ['Desconecta la batería.', 'Quita el tornillo del extremo del SSD.', 'El SSD se levanta unos 20–30°; desliza hacia afuera del conector.'],
-      warn: 'Guarda la lámina térmica o el disipador del SSD y pásalo al disco nuevo.',
-      screws: [{ id: 'ssd1-s', x: 852, y: 349, size: '≈ M2 × 2,5 mm' }],
+      desc: 'Ranura M.2 2280 del lado derecho (con la laptop boca abajo). Está cubierta por un blindaje metálico sujeto con 3 tornillos. En muchas unidades trae el disco del sistema.',
+      specs: [['Formato', 'M.2 2280, clave M, solo NVMe'], ['Blindaje', '3 × 5,1 mm · PH00'], ['SSD', '1 × 2,6 mm · PH1'], ['Grosor', 'SSD de una cara recomendado']],
+      steps: ['Desconecta la batería.', 'Quita los 3 tornillos del blindaje (5,1 mm) y retíralo.', 'Quita el tornillo del extremo del SSD (2,6 mm).', 'El SSD salta solo a unos 30°; desliza hacia afuera del conector.'],
+      warn: 'Un SSD con chips por las dos caras puede no caber bajo el blindaje. Guarda la lámina térmica y pásala al disco nuevo. No uses SSD SATA: esta ranura es solo NVMe.',
+      screws: [
+        { id: 'ssd1-s', x: 852, y: 349, size: '2,6 mm · PH1 (SSD)' },
+        { id: 'ssd1-b1', x: 628, y: 314, size: '5,1 mm · PH00 (blindaje)' },
+        { id: 'ssd1-b2', x: 628, y: 386, size: '5,1 mm · PH00 (blindaje)' },
+        { id: 'ssd1-b3', x: 840, y: 314, size: '5,1 mm · PH00 (blindaje)' }
+      ],
       guide: 'ssd'
     },
     {
       id: 'ssd2', name: 'SSD M.2 · ranura 2', short: 'SSD 2', group: 'Actualizable',
-      desc: 'Segunda ranura M.2 2280, normalmente vacía de fábrica. Ideal para añadir almacenamiento sin tocar el disco del sistema.',
-      specs: [['Formato', 'M.2 2280, clave M'], ['Interfaz', 'PCIe NVMe'], ['Tornillos', '1 × ≈ M2 × 2,5 mm (a veces viene sin él)']],
+      desc: 'Ranura M.2 2280 del lado izquierdo (con la laptop boca abajo). En muchas unidades viene vacía: ideal para añadir almacenamiento sin tocar el disco del sistema.',
+      specs: [['Formato', 'M.2 2280, clave M, solo NVMe'], ['Interfaz', 'PCIe NVMe (no admite SATA)'], ['Tornillos', '1 × ≈ 2,6 mm (a veces viene sin él)']],
       steps: ['Desconecta la batería.', 'Si hay tornillo o separador, retíralo.', 'Inserta el SSD a 30° en el conector, bájalo y atorníllalo.'],
       warn: 'Si la ranura vino vacía puede faltar el tornillo. Un kit de tornillos M.2 para laptop lo resuelve.',
-      screws: [{ id: 'ssd2-s', x: 148, y: 349, size: '≈ M2 × 2,5 mm' }],
+      screws: [{ id: 'ssd2-s', x: 148, y: 349, size: '≈ 2,6 mm · PH1' }],
       guide: 'ssd'
     },
     {
@@ -410,7 +415,7 @@ footer.disclaimer a { color: var(--accent); }
     },
     {
       id: 'cpu', name: 'Procesador (CPU)', short: 'CPU', group: 'Soldado',
-      desc: 'AMD Ryzen 5/7 serie H (Gen 6: 5600H/5800H; Gen 7: 6600H/6800H) o Intel Core i5/i7 serie H. Está soldado a la placa (BGA) y no se puede cambiar.',
+      desc: 'AMD Ryzen 5 5600H o Ryzen 7 5800H (8 núcleos, Zen 3) según configuración. Está soldado a la placa (BGA) y no se puede cambiar.',
       specs: [['Montaje', 'BGA, soldado'], ['Mantenimiento', 'Cambio de pasta térmica']],
       steps: ['No se retira. Solo se accede para limpiar y renovar la pasta térmica.'],
       warn: 'No presiones con fuerza sobre el chip desnudo al limpiar.',
@@ -418,7 +423,7 @@ footer.disclaimer a { color: var(--accent); }
     },
     {
       id: 'gpu', name: 'Gráfica (GPU) + VRAM', short: 'GPU', group: 'Soldado',
-      desc: 'NVIDIA GeForce RTX 3050 Ti – 3070 Ti según configuración, con los chips de VRAM alrededor. Soldada a la placa.',
+      desc: 'NVIDIA GeForce RTX 3050 Ti, 3060 o 3070 según configuración, con los chips de VRAM alrededor. Soldada a la placa.',
       specs: [['Montaje', 'BGA, soldada'], ['VRAM', '4–8 GB GDDR6 en chips alrededor'], ['Mantenimiento', 'Pasta en el núcleo, almohadillas en VRAM']],
       steps: ['No se retira. Se accede para cambiar pasta y almohadillas térmicas.'],
       warn: 'Las almohadillas de la VRAM deben tener el grosor correcto (normalmente 1–1,5 mm). Si son demasiado gruesas, el disipador no hará buen contacto con el núcleo.',
@@ -451,12 +456,12 @@ footer.disclaimer a { color: var(--accent); }
   const GUIDES = {
     tapa: {
       title: 'Quitar la tapa inferior', diff: 1, time: '10 min',
-      tools: 'Destornillador Phillips PH0/PH1, púa o espátula de plástico',
+      tools: 'Destornillador Phillips PH00, púa o espátula de plástico',
       steps: [
         { view: 'tapa', text: 'Apaga la laptop por completo (Inicio → Apagar, no suspender) y desconecta el cargador y todos los cables.', tip: 'Si tu BIOS lo permite, activa “Disable Built-in Battery”: la laptop se apaga y la batería queda aislada hasta que conectes el cargador.' },
         { view: 'tapa', text: 'Colócala boca abajo sobre una superficie suave y limpia, con las bisagras alejadas de ti.', tip: 'Una toalla o un tapete antiestático evita rayones en la tapa y en la pantalla.' },
-        { view: 'tapa', text: 'Retira los 10 tornillos de la tapa. Toca cada uno en el diagrama para marcarlo mientras lo quitas.', targets: COVER_SCREWS.map(s => s.id), tip: 'Los del borde frontal suelen ser más cortos. Colócalos sobre la mesa en la misma posición que tenían.' },
-        { view: 'tapa', text: 'Introduce la púa por una esquina trasera, junto a las rejillas de las bisagras, y recorre el lateral hacia el frente liberando los clips.', tip: 'Los clips del borde frontal son los más firmes. Haz palanca hacia afuera, no hacia arriba, para no romperlos.' },
+        { view: 'tapa', text: 'Retira los 10 tornillos de la tapa con un PH00: 6 largos (12,7 mm) y 4 cortos (4,2 mm). Toca cada uno en el diagrama para marcarlo mientras lo quitas.', targets: COVER_SCREWS.map(s => s.id), tip: 'Colócalos sobre la mesa en la misma posición que tenían. Si al sacarlo ves que un tornillo es corto donde el diagrama marca largo, corrige tu tapete: lo que cuenta es tu equipo.' },
+        { view: 'tapa', text: 'Introduce la púa por una esquina y recorre los laterales, las rejillas y por último el borde frontal, liberando los clips.', tip: 'Los clips se rompen con facilidad. Haz palanca hacia afuera, no hacia arriba, y no fuerces una zona que no cede: revisa que no quede ningún tornillo.' },
         { view: 'interior', text: 'Levanta la tapa y apártala. Lo primero que verás: batería al frente, placa con ventiladores al fondo.', targets: ['battery', 'fanL', 'fanR'] },
         { view: 'interior', text: 'Desconecta el conector de la batería empujándolo en paralelo a la placa.', targets: ['batconn'], tip: 'Después mantén pulsado el botón de encendido 15 s para descargar la energía residual.' }
       ]
@@ -475,11 +480,12 @@ footer.disclaimer a { color: var(--accent); }
     },
     ssd: {
       title: 'Instalar o cambiar un SSD', diff: 1, time: '15 min', pre: 'tapa',
-      tools: 'Phillips PH0, SSD NVMe M.2 2280',
+      tools: 'Phillips PH00 y PH1, SSD NVMe M.2 2280 (no SATA)',
       steps: [
         { view: 'interior', text: 'Con la tapa retirada, desconecta la batería.', targets: ['batconn'] },
         { view: 'interior', text: 'Elige la ranura: la 1 suele tener el disco de Windows; la 2 suele estar libre.', targets: ['ssd1', 'ssd2'] },
-        { view: 'interior', text: 'Quita el tornillo del extremo del SSD (o de la ranura vacía).', targets: ['ssd1-s', 'ssd2-s'] },
+        { view: 'interior', text: 'En la ranura derecha, quita primero los 3 tornillos del blindaje (5,1 mm, PH00) y retíralo.', targets: ['ssd1-b1', 'ssd1-b2', 'ssd1-b3'] },
+        { view: 'interior', text: 'Quita el tornillo del extremo del SSD (2,6 mm) o de la ranura vacía. El SSD salta solo a unos 30°.', targets: ['ssd1-s', 'ssd2-s'] },
         { view: 'interior', text: 'Inserta el SSD a 30° en el conector, bájalo y fíjalo con el tornillo.', targets: ['ssd1', 'ssd2'], tip: 'Pasa la lámina térmica o el disipador del disco viejo al nuevo.' },
         { view: 'interior', text: 'Reconecta la batería y cierra. En Windows, abre Administración de discos e inicializa el disco nuevo (GPT).', targets: ['batconn'], tip: 'Si reemplazas el disco del sistema, clónalo antes o instala Windows desde un USB.' }
       ]
@@ -760,7 +766,7 @@ footer.disclaimer a { color: var(--accent); }
         <h2>Herramientas y seguridad</h2>
         <h3>Necesitas</h3>
         <ul>
-          <li>Destornillador Phillips <span class="mono">PH0</span> y <span class="mono">PH1</span></li>
+          <li>Destornillador Phillips <span class="mono">PH00</span> (tapa y blindaje del SSD) y <span class="mono">PH1</span></li>
           <li>Púa de guitarra o espátula de plástico</li>
           <li>Pulsera antiestática o tocar metal sin pintura</li>
           <li>Tapete o bandeja para ordenar tornillos</li>
