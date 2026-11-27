@@ -156,6 +156,13 @@ dl.specs dd { margin: 0; font-family: var(--font-mono); font-size: 13px; }
 .screws { display: flex; flex-wrap: wrap; gap: 4px; }
 .screws svg { width: 14px; height: 30px; }
 
+.scanrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.scanrow b { font-weight: 600; font-size: 14px; }
+.filebtn { display: inline-block; font-size: 13px; padding: 7px 11px; }
+.filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.howto { margin-top: 10px; font-size: 14px; }
+.howto summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 footer.disc { font-size: 13px; color: var(--muted); max-width: 90ch; }
 </style>
 </head>
@@ -193,6 +200,7 @@ footer.disc { font-size: 13px; color: var(--muted); max-width: 90ch; }
 
     <aside class="side">
       <div class="card" id="task" aria-live="polite"></div>
+      <div class="card" id="scan"></div>
       <div class="card">
         <div class="eyebrow">Piezas</div>
         <h2>Elige qué retirar</h2>
@@ -215,6 +223,7 @@ footer.disc { font-size: 13px; color: var(--muted); max-width: 90ch; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 (() => {
 'use strict';
@@ -512,6 +521,7 @@ const PARTS = {
     warn: 'Para cambiar el teclado hay que pasar todas las piezas a una cubierta superior nueva.'
   }
 };
+let SCAN_READY = false;
 const ORDER = ['cover', 'batconn', 'memShield', 'ram1', 'ram2', 'ssdPlateR', 'ssdR', 'wifi', 'ssdPlateL', 'ssdL', 'cmos', 'battery', 'speakers', 'tpcable', 'thermal', 'cpu', 'gpu', 'dcin', 'ioboard', 'board', 'stripCover', 'lcd', 'upperCase'];
 const state = { part: {}, sel: null, proc: null, busy: false, xray: false, labels: true, hover: null, side: 'top', cam: 'persp' };
 ORDER.forEach(id => { state.part[id] = 'installed'; });
@@ -1279,6 +1289,7 @@ function lidTo(a, dur) {
 async function flipTo(side) {
   if (side === state.side) return;
   tip.hidden = true;
+  state.flipping = true; if (SCAN_READY) updateScan();
   if (side === 'bottom') await lidTo(0, 800);
   const r0 = laptop.rotation.z, r1 = side === 'top' ? Math.PI : 0, y0 = laptop.position.y, y1 = restY(side);
   const cam = camPreset(state.cam, side);
@@ -1287,6 +1298,7 @@ async function flipTo(side) {
   state.side = side;
   updateOrientUI();
   if (side === 'top') await lidTo(OPEN, 900);
+  state.flipping = false; if (SCAN_READY) updateScan();
 }
 
 const ANIM = {
@@ -1796,7 +1808,7 @@ function updateOrientUI() {
 }
 
 function renderUI() { renderTask(); renderList(); applyHighlights(); }
-function renderAll() { renderUI(); renderTray(); }
+function renderAll() { renderUI(); renderTray(); if (typeof updateScan === "function" && SCAN_READY) updateScan(); }
 
 async function flipUser(side) {
   if (state.busy) return;
@@ -1855,6 +1867,209 @@ laptop.position.y = restY('top');
 groups.lcd.userData.lid.rotation.x = -OPEN;
 { const c = camPreset('persp', 'top'); camera.position.copy(c.pos); controls.target.copy(c.target); }
 updateOrientUI();
+
+/* =========================================================
+   ESCANEO REAL (.glb) — reemplaza el exterior dibujado
+   ========================================================= */
+const SCAN_FIT = { top: { w: W, frontZ: D / 2 }, bottom: { w: W, frontZ: null } };
+const SCAN = { top: null, bottom: null };
+const EXTERIOR = ['cover', 'upperCase', 'lcd', 'stripCover'];
+state.scanOn = true; state.flipping = false;
+const gltfLoader = THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
+const scanEl = document.getElementById('scan');
+
+const idb = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open('legion-taller', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('scans');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('scans', mode); const st = t.objectStore('scans'); const q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+  return {
+    put: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => {}),
+    get: k => tx('readonly', s => s.get(k)).catch(() => null),
+    del: k => tx('readwrite', s => s.delete(k)).catch(() => {})
+  };
+})();
+
+function fitScan(slot) {
+  const S = SCAN[slot]; if (!S) return;
+  const { holder, inner, adj } = S;
+  inner.position.set(0, 0, 0); inner.scale.setScalar(1);
+  inner.rotation.set(adj.flip ? Math.PI : 0, adj.rotY * Math.PI / 2, 0, 'YXZ');
+  holder.position.set(0, 0, 0); holder.scale.setScalar(1);
+  holder.updateMatrixWorld(true);
+  let b = new THREE.Box3().setFromObject(inner);
+  const size = b.getSize(new THREE.Vector3());
+  const k = (SCAN_FIT[slot].w / Math.max(size.x, 1e-6)) * adj.scale;
+  holder.scale.setScalar(k);
+  holder.updateMatrixWorld(true);
+  b = new THREE.Box3().setFromObject(inner);
+  const c = b.getCenter(new THREE.Vector3());
+  holder.position.x -= c.x;
+  holder.position.y -= b.min.y - adj.lift;
+  holder.position.z -= SCAN_FIT[slot].frontZ === null ? c.z : b.max.z - SCAN_FIT[slot].frontZ;
+}
+function addScan(slot, gltfScene, name, adj) {
+  removeScan(slot, true);
+  const holder = new THREE.Group(), inner = gltfScene;
+  holder.add(inner); scene.add(holder);
+  inner.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m && m.map) m.map.anisotropy = 8; }); } });
+  SCAN[slot] = { holder, inner, name, adj: adj || { rotY: 0, flip: false, scale: 1, lift: 0 } };
+  if (!adj) {
+    // primera vez: el lado más largo va a lo ancho
+    holder.updateMatrixWorld(true);
+    const s = new THREE.Box3().setFromObject(inner).getSize(new THREE.Vector3());
+    if (s.z > s.x) SCAN[slot].adj.rotY = 1;
+  }
+  fitScan(slot);
+  updateScan();
+}
+function removeScan(slot, silent) {
+  const S = SCAN[slot]; if (!S) return;
+  scene.remove(S.holder);
+  S.holder.traverse(o => { if (o.isMesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m && m.dispose()); } });
+  SCAN[slot] = null;
+  if (!silent) { idb.del(slot); updateScan(); }
+}
+function parseGlb(buf) {
+  return new Promise((res, rej) => {
+    if (!gltfLoader) { rej(new Error('No se pudo cargar el lector de modelos 3D.')); return; }
+    try { gltfLoader.parse(buf, '', g => res(g.scene || g.scenes[0]), e => rej(e)); } catch (e) { rej(e); }
+  });
+}
+async function loadScanFile(file, slot) {
+  if (!file) return;
+  if (!/\.(glb|gltf)$/i.test(file.name)) { toast('Usa un archivo .glb (exporta así desde la app de escaneo).'); return; }
+  if (/\.gltf$/i.test(file.name)) { toast('Ese .gltf necesita archivos aparte. Exporta en formato .glb, que va en un solo archivo.'); return; }
+  scanStatus(slot, 'Cargando ' + file.name + '…');
+  try {
+    const buf = await file.arrayBuffer();
+    const root = await parseGlb(buf);
+    addScan(slot, root, file.name);
+    idb.put(slot, { name: file.name, buf, adj: SCAN[slot].adj });
+    toast('Escaneo cargado. Ajusta la orientación si hace falta.');
+    if ((slot === 'top') !== (state.side === 'top') && !state.proc && !state.busy) await flipUser(slot);
+  } catch (e) {
+    scanStatus(slot, '');
+    toast('No se pudo leer el archivo. Exporta de nuevo en .glb (sin compresión Draco) e inténtalo otra vez.');
+  }
+  renderScan();
+}
+function saveAdj(slot) { const S = SCAN[slot]; if (!S) return; idb.get(slot).then(r => { if (r) { r.adj = S.adj; idb.put(slot, r); } }); }
+
+function scanActive() {
+  if (!state.scanOn || state.flipping || state.proc) return null;
+  if (EXTERIOR.some(isOut)) return null;
+  return SCAN[state.side] ? state.side : null;
+}
+let ghosted = false;
+function setGhost(on) {
+  if (on === ghosted) return;
+  ghosted = on;
+  const mark = o => { if (!o.isMesh) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.visible = !on; }); };
+  Object.values(groups).forEach(g => g.traverse(o => { if (!o.userData.hitZone && !(o.parent && o.parent.userData.halo === o)) mark(o); }));
+  SCREWS.forEach(s => s.obj.traverse(o => { if (o.isMesh && o !== s.obj.userData.halo && !o.userData.hitZone) mark(o); }));
+}
+function updateScan() {
+  const act = scanActive();
+  ['top', 'bottom'].forEach(sl => { if (SCAN[sl]) SCAN[sl].holder.visible = act === sl; });
+  setGhost(!!act);
+  renderScan();
+}
+
+let scanMsg = { top: '', bottom: '' };
+function scanStatus(slot, msg) { scanMsg[slot] = msg; renderScan(); }
+function renderScan() {
+  if (!scanEl) return;
+  const slot = state.side;
+  const row = (sl, label, hint) => {
+    const S = SCAN[sl];
+    return `<div class="scanrow">
+      <div><b>${label}</b><div class="muted" style="font-size:13px">${S ? esc(S.name) : scanMsg[sl] ? esc(scanMsg[sl]) : hint}</div></div>
+      <label class="secondary filebtn">${S ? 'Cambiar' : 'Cargar .glb'}<input type="file" accept=".glb,model/gltf-binary" data-scan="${sl}" hidden></label>
+      ${S ? `<button type="button" class="linkbtn" data-scanact="remove" data-slot="${sl}" style="font-size:13px">Quitar</button>` : ''}
+    </div>`;
+  };
+  const S = SCAN[slot], act = scanActive();
+  let ctl = '';
+  if (S) {
+    ctl = `<h3>Alinear el escaneo ${slot === 'top' ? 'boca arriba' : 'boca abajo'}</h3>
+      <div class="row">
+        <button type="button" class="secondary" data-scanact="rot">Girar 90°</button>
+        <button type="button" class="secondary" data-scanact="flip">Dar vuelta</button>
+        <button type="button" class="secondary" data-scanact="smaller" aria-label="Más pequeño">−</button>
+        <button type="button" class="secondary" data-scanact="bigger" aria-label="Más grande">+</button>
+        <button type="button" class="secondary" data-scanact="down" aria-label="Bajar">↓</button>
+        <button type="button" class="secondary" data-scanact="up" aria-label="Subir">↑</button>
+      </div>
+      <p class="muted" style="font-size:13px">El tamaño se ajusta solo a 356 mm de ancho. Gira hasta que el teclado o la tapa queden como en el modelo de piezas.</p>`;
+  }
+  const why = !state.scanOn ? '' : state.proc ? 'Durante un procedimiento se muestra el modelo de piezas.' : EXTERIOR.some(isOut) ? 'Con piezas exteriores retiradas se muestra el modelo de piezas.' : !S ? `Carga un escaneo ${slot === 'top' ? 'boca arriba' : 'boca abajo'} para verlo en este lado.` : '';
+  scanEl.innerHTML = `
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">Tu laptop real</span>
+      <label class="switch"><input type="checkbox" id="scan-on" ${state.scanOn ? 'checked' : ''}> Mostrar escaneo</label></div>
+    <h2>Escaneo 3D</h2>
+    <p style="font-size:14px">Escanea tu laptop con el celular y cárgala aquí: se mostrará tal cual es por fuera. Las piezas internas siguen siendo las del manual.</p>
+    ${row('top', 'Boca arriba (abierta)', 'Sin cargar')}
+    ${row('bottom', 'Boca abajo (cerrada)', 'Sin cargar')}
+    ${act ? '<div class="note ok"><b>Mostrando tu escaneo.</b> Toca las zonas del modelo para elegir piezas igual que antes.</div>' : why ? `<p class="muted" style="font-size:13px">${why}</p>` : ''}
+    ${ctl}
+    <details class="howto"><summary>Cómo escanear tu laptop</summary>
+      <ol>
+        <li>Instala una app gratuita de escaneo 3D: <b>Polycam</b>, <b>Scaniverse</b> o <b>RealityScan</b>.</li>
+        <li>Pon la laptop abierta sobre una mesa despejada, con luz pareja y sin reflejos fuertes. Apaga la pantalla para que no brille.</li>
+        <li>Usa el modo de objeto y rodéala despacio dando 2 o 3 vueltas a distintas alturas, con 60–100 fotos.</li>
+        <li>Haz un segundo escaneo con la laptop cerrada y boca abajo, para ver la tapa inferior.</li>
+        <li>Exporta cada uno como <b>.glb</b>, en calidad media o reducida (idealmente menos de 15 MB) y sin compresión Draco.</li>
+        <li>Cárgalos con los botones de arriba, o arrástralos sobre el visor 3D.</li>
+      </ol>
+      <p class="muted" style="font-size:13px">El escaneo se guarda solo en este navegador. Para que aparezca en todos tus dispositivos, súbelo al repositorio como <span class="mono">modelos/legion-arriba.glb</span> y <span class="mono">modelos/legion-abajo.glb</span>, o envíamelo y lo agrego.</p>
+    </details>`;
+}
+if (scanEl) {
+  scanEl.addEventListener('change', e => {
+    if (e.target.id === 'scan-on') { state.scanOn = e.target.checked; updateScan(); return; }
+    const inp = e.target.closest('input[data-scan]'); if (inp && inp.files[0]) loadScanFile(inp.files[0], inp.dataset.scan);
+  });
+  scanEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-scanact]'); if (!b) return;
+    const act = b.dataset.scanact;
+    if (act === 'remove') { removeScan(b.dataset.slot); return; }
+    const slot = state.side, S = SCAN[slot]; if (!S) return;
+    if (act === 'rot') S.adj.rotY = (S.adj.rotY + 1) % 4;
+    else if (act === 'flip') S.adj.flip = !S.adj.flip;
+    else if (act === 'smaller') S.adj.scale *= 0.97;
+    else if (act === 'bigger') S.adj.scale *= 1.03;
+    else if (act === 'down') S.adj.lift -= 2;
+    else if (act === 'up') S.adj.lift += 2;
+    fitScan(slot); saveAdj(slot);
+  });
+}
+viewer.addEventListener('dragover', e => { e.preventDefault(); });
+viewer.addEventListener('drop', e => {
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (f) loadScanFile(f, state.side);
+});
+// escaneos guardados en este navegador o publicados junto a la app
+(async () => {
+  for (const [slot, path] of [['top', 'modelos/legion-arriba.glb'], ['bottom', 'modelos/legion-abajo.glb']]) {
+    try {
+      const rec = await idb.get(slot);
+      if (rec && rec.buf) { addScan(slot, await parseGlb(rec.buf), rec.name, rec.adj); continue; }
+    } catch (e) { /* sigue con el archivo publicado */ }
+    try {
+      const r = await fetch(path);
+      if (r.ok) addScan(slot, await parseGlb(await r.arrayBuffer()), path.split('/').pop());
+    } catch (e) { /* no hay escaneo publicado */ }
+  }
+  updateScan();
+})();
+SCAN_READY = true;
 
 /* ---------- bucle ---------- */
 const clock = new THREE.Clock();

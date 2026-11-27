@@ -15,6 +15,10 @@ Los procedimientos, el orden de los pasos y las medidas de los tornillos vienen 
 - **Bandeja de tornillos** agrupada por medida (M2 × L12.5, M2 × L4, M2 × L4.5, M2 × L2.0, M2.5 × L7).
 - **Rayos X, etiquetas y vistas de cámara.** Cada pieza se puede volver a instalar.
 
+## Tu laptop real (escaneo 3D)
+
+Puedes escanear tu laptop con el celular (Polycam, Scaniverse o RealityScan) y cargar el `.glb` en el panel «Tu laptop real». La app la muestra tal cual es por fuera, ajustada a 356 mm de ancho, y pasa al modelo de piezas cuando empiezas a desarmarla. Ver [`modelos/README.md`](modelos/README.md).
+
 ## Uso
 
 Abre `index.html` en un navegador con WebGL. Necesita conexión para cargar three.js desde un CDN.
