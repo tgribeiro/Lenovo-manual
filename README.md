@@ -7,7 +7,9 @@ Los procedimientos, el orden de los pasos y las medidas de los tornillos vienen 
 
 ## Qué incluye
 
-- **Modelo 3D a escala** (356 × 264 mm) que puedes girar y ampliar: tapa con rejillas, placa madre, módulo térmico con dos ventiladores y heatpipes, RAM, SSD con sus placas disipadoras, Wi-Fi, batería, pila CMOS y altavoces.
+- **Modelo 3D a escala** (356 × 264 × 26,9 mm) que puedes girar y ampliar, con el diseño de la Gen 6: pantalla 16:10 abierta con la pestaña de la cámara, teclado completo con teclado numérico en distribución latinoamericana (con Ñ) y retroiluminación, touchpad de cristal, botón de encendido iluminado y tira trasera de puertos.
+- **Por dentro:** tapa con rejillas, placa madre, módulo térmico con dos ventiladores y heatpipes, RAM, SSD con sus placas disipadoras, Wi-Fi, batería, pila CMOS, altavoces, placa de E/S, soporte DC-in y cable del touchpad.
+- **Desarme completo hasta el teclado:** tira trasera, módulo de pantalla y placa madre, hasta dejar sola la cubierta superior con el teclado (en Lenovo es una sola pieza). La laptop se voltea sola cuando el manual dice «Turn over the computer».
 - **Retiro paso a paso de cada pieza** según el manual. Los tornillos de cada paso parpadean, y al tocarlos se desenroscan mostrando su largo real.
 - **Dependencias reales:** por ejemplo, la batería pide retirar antes el conector, la placa y el SSD derecho, igual que el manual.
 - **Bandeja de tornillos** agrupada por medida (M2 × L12.5, M2 × L4, M2 × L4.5, M2 × L2.0, M2.5 × L7).
