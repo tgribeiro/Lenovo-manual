@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller Legion 5 Pro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: banco de trabajo — diagrama sobre tapete antiestático a la izquierda, ficha técnica y guías a la derecha. */
+:root {
+  --bg: #dfe6e3;
+  --grid: rgba(30, 70, 60, 0.07);
+  --surface: #f5f8f7;
+  --surface-2: #e9efed;
+  --ink: #17211f;
+  --muted: #586a65;
+  --line: #c3cfcb;
+  --accent: #d9531c;
+  --accent-soft: rgba(217, 83, 28, 0.12);
+  --screw-b: #2f7fbf;
+  --ok: #2b8a57;
+  --warn: #a86d12;
+  --danger: #b83a2c;
+  --warn-soft: rgba(168, 109, 18, 0.12);
+  --danger-soft: rgba(184, 58, 44, 0.10);
+  /* el equipo es físico: estos colores son iguales en ambos temas */
+  --chassis: #2a3032;
+  --chassis-2: #353c3f;
+  --chassis-edge: #4b5458;
+  --pcb: #1c4a3d;
+  --pcb-2: #245a4a;
+  --copper: #c47b3f;
+  --gold: #d4a64a;
+  --on-chassis: #e6eeeb;
+  --on-chassis-muted: #9fb1ab;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101514; --grid: rgba(120, 200, 180, 0.05); --surface: #182120; --surface-2: #1f2a28;
+    --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.14);
+    --screw-b: #5aa9e6; --ok: #4cc283; --warn: #e0a83a; --danger: #ef6b5b;
+    --warn-soft: rgba(224, 168, 58, 0.12); --danger-soft: rgba(239, 107, 91, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101514; --grid: rgba(120, 200, 180, 0.05); --surface: #182120; --surface-2: #1f2a28;
+  --ink: #e1eae7; --muted: #92a59f; --line: #2c3a37; --accent: #ff7a3d; --accent-soft: rgba(255, 122, 61, 0.14);
+  --screw-b: #5aa9e6; --ok: #4cc283; --warn: #e0a83a; --danger: #ef6b5b;
+  --warn-soft: rgba(224, 168, 58, 0.12); --danger-soft: rgba(239, 107, 91, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 18px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.brand { display: grid; gap: 2px; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.models { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button {
+  font: 600 14px/1 var(--font-body); color: var(--muted); background: transparent; border: 0;
+  padding: 9px 14px; border-radius: 7px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.seg button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--surface-2); }
+button:focus-visible, [tabindex]:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } }
+
+.bench { display: grid; gap: 12px; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.counter { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.counter b { color: var(--ink); font-weight: 500; }
+.meter { width: 120px; height: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+.btn-ghost { font: 500 13px var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.btn-ghost:hover { color: var(--ink); border-color: var(--muted); }
+
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.stage-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.stage-head .orient { display: inline-flex; gap: 6px; align-items: center; }
+svg#diagram { display: block; width: 100%; height: auto; max-width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+
+#diagram .part, #diagram .screw { cursor: pointer; transition: opacity .2s; }
+#diagram.focus .part:not(.sel):not(.hl), #diagram.focus .screw:not(.sel):not(.hl) { opacity: .32; }
+#diagram .part .hit { fill: transparent; stroke: transparent; stroke-width: 3; }
+#diagram .part:hover .hit, #diagram .part:focus-visible .hit { stroke: var(--on-chassis-muted); stroke-dasharray: 6 4; }
+#diagram .part.sel .hit { stroke: var(--accent); stroke-width: 4; stroke-dasharray: none; }
+#diagram .part.hl .hit { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 10 6; animation: march 1s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -32; } }
+#diagram .part:focus { outline: none; }
+#diagram .screw:focus { outline: none; }
+#diagram .screw:focus-visible .ring { stroke: var(--on-chassis); stroke-width: 3; }
+#diagram .screw.sel .halo, #diagram .screw.hl .halo { opacity: 1; }
+#diagram .screw .halo { opacity: 0; transition: opacity .2s; }
+#diagram .screw.hl .halo { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+#diagram .screw.removed .head { opacity: 0; }
+#diagram .screw.removed .ring { stroke-dasharray: 4 3; fill: var(--chassis); }
+#diagram .screw .tick { opacity: 0; }
+#diagram .screw.removed .tick { opacity: 1; }
+#diagram .fan-blades { transform-box: fill-box; transform-origin: center; }
+#diagram .part.sel .fan-blades, #diagram .part.hl .fan-blades, #diagram .part:hover .fan-blades { animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#layer-cover { transition: opacity .35s; }
+#diagram[data-view="interior"] #layer-cover, #diagram[data-view="interior"] #layer-cover-screws { display: none; }
+#diagram[data-view="tapa"] #layer-interior, #diagram[data-view="tapa"] #layer-comp-screws { display: none; }
+#diagram[data-view="rayosx"] #layer-cover { opacity: .2; pointer-events: none; }
+.svg-label { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: .04em; fill: var(--on-chassis); pointer-events: none; text-transform: uppercase; }
+.svg-small { font-family: var(--font-mono); font-size: 12px; fill: var(--on-chassis-muted); pointer-events: none; }
+.svg-num { font-family: var(--font-mono); font-size: 11px; font-weight: 500; fill: var(--on-chassis); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  #diagram .part .fan-blades, #diagram .part.hl .hit, #diagram .screw.hl .halo { animation: none !important; }
+}
+
+.tip {
+  position: absolute; pointer-events: none; z-index: 5; max-width: 240px;
+  background: var(--ink); color: var(--surface); border-radius: 8px; padding: 7px 10px;
+  font-size: 13px; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.tip small { display: block; font-family: var(--font-mono); font-size: 11px; opacity: .75; margin-top: 2px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; display: inline-block; flex: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: 500 13px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 11px; cursor: pointer;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+
+.side { display: grid; gap: 14px; min-width: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 980px) { .side { position: static; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.card h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; margin: 0 0 4px; text-wrap: balance; }
+.card h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+.card p { margin: 6px 0; }
+.card ol, .card ul { margin: 6px 0; padding-left: 20px; }
+.card li { margin: 3px 0; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 7px; border-radius: 5px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.tag.ok { color: var(--ok); }
+.tag.no { color: var(--danger); }
+.tag.mid { color: var(--warn); }
+dl.specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 4px 0; font-size: 14px; }
+dl.specs dt { color: var(--muted); }
+dl.specs dd { margin: 0; font-family: var(--font-mono); font-size: 13px; }
+.note { border-radius: 9px; padding: 9px 12px; font-size: 14px; margin: 8px 0; }
+.note.warn { background: var(--warn-soft); }
+.note.warn strong { color: var(--warn); }
+.note.danger { background: var(--danger-soft); }
+.note.danger strong { color: var(--danger); }
+.screwlist { list-style: none; padding: 0 !important; display: grid; gap: 4px; }
+.screwlist li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.screwlist button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.screwlist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+.muted { color: var(--muted); }
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+.linkbtn:hover { text-decoration: underline; }
+.linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { font: 600 14px var(--font-body); background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+.primary:disabled { opacity: .4; cursor: default; }
+.secondary { font: 600 14px var(--font-body); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+.secondary:disabled { opacity: .4; cursor: default; }
+
+.guides { display: grid; gap: 6px; }
+.guide-btn { all: unset; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.guide-btn:hover { border-color: var(--muted); }
+.guide-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guide-btn b { font-weight: 600; }
+.guide-btn .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); grid-column: 1 / -1; }
+.diff { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; align-self: center; }
+.diff.d1 { color: var(--ok); } .diff.d2 { color: var(--warn); } .diff.d3 { color: var(--danger); }
+.stepbox { display: grid; gap: 10px; }
+.stepnum { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.steptext { font-size: 16px; line-height: 1.5; }
+.steptip { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+.stepnav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.dots { display: flex; gap: 4px; flex-wrap: wrap; }
+.dots button { width: 22px; height: 6px; border-radius: 3px; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+.dots button.done { background: var(--ok); }
+.dots button.cur { background: var(--accent); }
+
+footer.disclaimer { font-size: 13px; color: var(--muted); max-width: 80ch; }
+footer.disclaimer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">Manual de servicio interactivo</div>
+      <h1>Taller Legion 5 Pro <span>16″</span></h1>
+      <div class="models">16ACH6H · 16ITH6H (Gen 6) · 16ARH7H · 16IAH7H (Gen 7)</div>
+    </div>
+    <div class="seg" role="group" aria-label="Vista del diagrama">
+      <button type="button" data-view="tapa" aria-pressed="true">Tapa y tornillos</button>
+      <button type="button" data-view="interior" aria-pressed="false">Interior</button>
+      <button type="button" data-view="rayosx" aria-pressed="false">Rayos X</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="bench" aria-label="Diagrama de la laptop">
+      <div class="toolbar">
+        <div class="counter" aria-live="polite">
+          <span>Tornillos de la tapa retirados: <b id="cnt">0 / 10</b></span>
+          <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+        </div>
+        <button type="button" class="btn-ghost" id="reset">Reiniciar tornillos</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-head">
+          <span class="orient">▲ Bisagras / salidas de aire</span>
+          <span>Laptop boca abajo · izquierda y derecha invertidas</span>
+        </div>
+        <svg id="diagram" viewBox="0 0 1000 760" data-view="tapa" role="img" aria-label="Vista inferior de la Legion 5 Pro"></svg>
+        <div class="stage-head" style="margin: 8px 0 0;">
+          <span class="orient">▼ Borde frontal (reposamuñecas)</span>
+          <span id="viewhint">Toca un tornillo para marcarlo como retirado</span>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="color: var(--accent)"></i>Tapa · largo ≈ M2 × 6,5 mm</span>
+        <span><i class="dot" style="color: var(--screw-b)"></i>Tapa · corto ≈ M2 × 4,5 mm</span>
+        <span><i class="dot" style="color: var(--on-chassis-muted)"></i>Tornillos internos</span>
+        <span><i class="dot" style="color: var(--ok)"></i>Retirado (marcado)</span>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Componentes"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="guidecard"></div>
+      <div class="card" id="detail" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <footer class="disclaimer">
+    El diagrama es una representación a escala aproximada pensada para orientarte: la posición exacta de los componentes, la cantidad y longitud de los tornillos cambia entre generaciones y configuraciones (AMD/Intel, RTX 3050–3070, etc.). Antes de abrir, consulta el <em>Hardware Maintenance Manual</em> (HMM) de tu modelo exacto en
+    <a href="https://pcsupport.lenovo.com" target="_blank" rel="noopener">pcsupport.lenovo.com</a>
+    buscando el número de tipo de máquina (MT) que aparece en la etiqueta de la tapa. Abrir la laptop puede afectar la garantía en algunos países.
+  </footer>
+</div>
+
+<script>
+(() => {
+  /* ---------- Datos ---------- */
+  const SCREW_TYPES = {
+    A: { label: 'Tornillo de tapa · largo', size: '≈ M2 × 6,5 mm', color: 'var(--accent)' },
+    B: { label: 'Tornillo de tapa · corto', size: '≈ M2 × 4,5 mm', color: 'var(--screw-b)' },
+    I: { label: 'Tornillo interno', size: '', color: 'var(--on-chassis-muted)' }
+  };
+
+  const COVER_SCREWS = [
+    { id: 'cs1',  x: 70,  y: 44,  t: 'A', where: 'Esquina trasera izquierda (junto a la bisagra)' },
+    { id: 'cs2',  x: 360, y: 44,  t: 'A', where: 'Borde trasero, centro-izquierda' },
+    { id: 'cs3',  x: 640, y: 44,  t: 'A', where: 'Borde trasero, centro-derecha' },
+    { id: 'cs4',  x: 930, y: 44,  t: 'A', where: 'Esquina trasera derecha (junto a la bisagra)' },
+    { id: 'cs5',  x: 38,  y: 400, t: 'A', where: 'Lateral izquierdo, centro' },
+    { id: 'cs6',  x: 962, y: 400, t: 'A', where: 'Lateral derecho, centro' },
+    { id: 'cs7',  x: 70,  y: 722, t: 'B', where: 'Esquina frontal izquierda' },
+    { id: 'cs8',  x: 360, y: 722, t: 'B', where: 'Borde frontal, centro-izquierda' },
+    { id: 'cs9',  x: 640, y: 722, t: 'B', where: 'Borde frontal, centro-derecha' },
+    { id: 'cs10', x: 930, y: 722, t: 'B', where: 'Esquina frontal derecha' }
+  ];
+
+  const GROUP_COLORS = {
+    'Actualizable': 'var(--ok)',
+    'Reemplazable': 'var(--warn)',
+    'Soldado': 'var(--danger)'
+  };
+
+  const C = {}; // componentes por id
+  const COMPONENTS = [
+    {
+      id: 'ram', name: 'Memoria RAM', short: 'RAM', group: 'Actualizable',
+      desc: 'Dos ranuras SO-DIMM apiladas en el centro de la placa, normalmente bajo una lámina protectora negra. Se sujetan con dos pestañas metálicas laterales, sin tornillos.',
+      specs: [['Ranuras', '2 × SO-DIMM (apiladas)'], ['Gen 6', 'DDR4-3200, hasta 32 GB oficial'], ['Gen 7', 'DDR5-4800, hasta 32 GB oficial'], ['Tornillos', 'Ninguno (pestañas)']],
+      steps: ['Retira la tapa inferior y desconecta la batería.', 'Levanta la lámina protectora con cuidado (no la arranques, tiene adhesivo).', 'Abre hacia afuera las dos pestañas metálicas de la ranura al mismo tiempo.', 'El módulo se levanta solo a unos 30°; tíralo hacia afuera en ese ángulo.'],
+      warn: 'Usa módulos en pares iguales (misma capacidad y velocidad) para mantener el modo de doble canal. El primer encendido tras cambiar la RAM puede quedarse en pantalla negra 1–3 minutos mientras entrena la memoria: no lo apagues.',
+      guide: 'ram'
+    },
+    {
+      id: 'ssd1', name: 'SSD M.2 · ranura 1', short: 'SSD 1', group: 'Actualizable',
+      desc: 'Ranura principal para SSD NVMe M.2 2280. De fábrica suele traer el disco del sistema. Puede tener un disipador o lámina térmica encima.',
+      specs: [['Formato', 'M.2 2280, clave M'], ['Interfaz', 'PCIe NVMe (Gen 3 o Gen 4 según modelo)'], ['Tornillos', '1 × ≈ M2 × 2,5 mm']],
+      steps: ['Desconecta la batería.', 'Quita el tornillo del extremo del SSD.', 'El SSD se levanta unos 20–30°; desliza hacia afuera del conector.'],
+      warn: 'Guarda la lámina térmica o el disipador del SSD y pásalo al disco nuevo.',
+      screws: [{ id: 'ssd1-s', x: 852, y: 349, size: '≈ M2 × 2,5 mm' }],
+      guide: 'ssd'
+    },
+    {
+      id: 'ssd2', name: 'SSD M.2 · ranura 2', short: 'SSD 2', group: 'Actualizable',
+      desc: 'Segunda ranura M.2 2280, normalmente vacía de fábrica. Ideal para añadir almacenamiento sin tocar el disco del sistema.',
+      specs: [['Formato', 'M.2 2280, clave M'], ['Interfaz', 'PCIe NVMe'], ['Tornillos', '1 × ≈ M2 × 2,5 mm (a veces viene sin él)']],
+      steps: ['Desconecta la batería.', 'Si hay tornillo o separador, retíralo.', 'Inserta el SSD a 30° en el conector, bájalo y atorníllalo.'],
+      warn: 'Si la ranura vino vacía puede faltar el tornillo. Un kit de tornillos M.2 para laptop lo resuelve.',
+      screws: [{ id: 'ssd2-s', x: 148, y: 349, size: '≈ M2 × 2,5 mm' }],
+      guide: 'ssd'
+    },
+    {
+      id: 'wifi', name: 'Tarjeta Wi-Fi / Bluetooth', short: 'Wi-Fi', group: 'Reemplazable',
+      desc: 'Tarjeta M.2 2230 con dos cables de antena (principal y auxiliar) que suben hacia la pantalla por las bisagras.',
+      specs: [['Formato', 'M.2 2230, clave E'], ['Estándar', 'Wi-Fi 6 / 6E según modelo'], ['Tornillos', '1 × ≈ M2 × 3 mm']],
+      steps: ['Desconecta la batería.', 'Quita el soporte metálico y el tornillo.', 'Haz palanca suave en los conectores de antena hacia arriba (nunca tires del cable).', 'Desliza la tarjeta fuera del conector.'],
+      warn: 'Anota qué cable va en cada conector (MAIN / AUX). Los conectores de antena son muy frágiles.',
+      screws: [{ id: 'wifi-s', x: 907, y: 404, size: '≈ M2 × 3 mm' }]
+    },
+    {
+      id: 'battery', name: 'Batería', short: 'Batería', group: 'Reemplazable',
+      desc: 'Batería interna de polímero de litio que ocupa casi todo el frente del chasis. Se atornilla al chasis y se conecta a la placa con un conector plano.',
+      specs: [['Capacidad', '80 Wh, 4 celdas'], ['Tornillos', '4 × ≈ M2 × 4 mm (puede variar)'], ['Conector', 'Al centro, hacia la placa']],
+      steps: ['Desconecta primero el conector de la batería (deslízalo en paralelo a la placa).', 'Quita los tornillos de la batería.', 'Levanta la batería desde el borde más cercano a la placa.'],
+      warn: 'Si la batería está hinchada, no la perfores ni la dobles. Llévala a un centro de reciclaje y no la cargues más.',
+      screws: [
+        { id: 'bat-s1', x: 228, y: 482, size: '≈ M2 × 4 mm' },
+        { id: 'bat-s2', x: 772, y: 482, size: '≈ M2 × 4 mm' },
+        { id: 'bat-s3', x: 228, y: 682, size: '≈ M2 × 4 mm' },
+        { id: 'bat-s4', x: 772, y: 682, size: '≈ M2 × 4 mm' }
+      ],
+      guide: 'bateria'
+    },
+    {
+      id: 'batconn', name: 'Conector de batería', short: 'Conector bat.', group: 'Reemplazable',
+      desc: 'El primer paso de cualquier reparación interna. Desconectarlo elimina la energía de la placa y evita cortos al manipular RAM, SSD o el disipador.',
+      specs: [['Ubicación', 'Centro, entre batería y placa'], ['Herramienta', 'Uñas o espátula de plástico']],
+      steps: ['Empuja el conector en paralelo a la placa, alejándolo del zócalo, con ambas uñas o una espátula de plástico.', 'No levantes el conector hacia arriba ni tires de los cables.'],
+      warn: 'Tras desconectar, mantén pulsado el botón de encendido 15 segundos para descargar la energía residual.',
+      guide: 'tapa'
+    },
+    {
+      id: 'fanL', name: 'Ventilador izquierdo', short: 'Vent. izq.', group: 'Reemplazable',
+      desc: 'Uno de los dos ventiladores centrífugos. Expulsa el aire caliente a través de las aletas del disipador hacia atrás y los laterales.',
+      specs: [['Tipo', 'Centrífugo, 12 V aprox.'], ['Tornillos', '3 × ≈ M2 × 4 mm'], ['Conector', 'Cable plano de 4 pines a la placa']],
+      steps: ['Desconecta la batería.', 'Desconecta el cable del ventilador de la placa.', 'Quita los 3 tornillos y retíralo.'],
+      warn: 'Al usar aire comprimido, sujeta las aspas con un palillo: si giran muy rápido pueden dañar el motor o generar corriente hacia la placa.',
+      screws: [
+        { id: 'fl-s1', x: 98, y: 120, size: '≈ M2 × 4 mm' },
+        { id: 'fl-s2', x: 258, y: 140, size: '≈ M2 × 4 mm' },
+        { id: 'fl-s3', x: 112, y: 288, size: '≈ M2 × 4 mm' }
+      ],
+      guide: 'ventiladores'
+    },
+    {
+      id: 'fanR', name: 'Ventilador derecho', short: 'Vent. der.', group: 'Reemplazable',
+      desc: 'Segundo ventilador centrífugo, en el lado opuesto. Comparte el disipador con el izquierdo.',
+      specs: [['Tipo', 'Centrífugo, 12 V aprox.'], ['Tornillos', '3 × ≈ M2 × 4 mm'], ['Conector', 'Cable plano de 4 pines a la placa']],
+      steps: ['Desconecta la batería.', 'Desconecta el cable del ventilador de la placa.', 'Quita los 3 tornillos y retíralo.'],
+      warn: 'Sujeta las aspas al limpiar con aire comprimido.',
+      screws: [
+        { id: 'fr-s1', x: 902, y: 120, size: '≈ M2 × 4 mm' },
+        { id: 'fr-s2', x: 742, y: 140, size: '≈ M2 × 4 mm' },
+        { id: 'fr-s3', x: 888, y: 288, size: '≈ M2 × 4 mm' }
+      ],
+      guide: 'ventiladores'
+    },
+    {
+      id: 'heatsink', name: 'Disipador (heatpipes)', short: 'Disipador', group: 'Reemplazable',
+      desc: 'Conjunto de tubos de calor de cobre que une CPU y GPU con las aletas de ambos ventiladores. Los tornillos están numerados: se aflojan en orden inverso y se aprietan en orden numérico, en cruz.',
+      specs: [['Contacto', 'CPU + GPU con pasta térmica; VRAM y VRM con almohadillas'], ['Tornillos', '8 cautivos numerados (≈ 4 CPU + 4 GPU)'], ['Orden', 'Apretar 1 → 8, aflojar 8 → 1']],
+      steps: ['Desconecta la batería y los dos ventiladores.', 'Afloja los tornillos cautivos en orden inverso (8 → 1), media vuelta cada uno y repite.', 'Levanta el disipador con cuidado; si está pegado, gíralo ligeramente, no hagas palanca.'],
+      warn: 'Revisa el tipo de interfaz térmica antes de limpiar. Si ves metal líquido (brillante, plateado), no uses papel áspero y protege los componentes alrededor del chip. Conserva el grosor original de las almohadillas térmicas.',
+      screws: [
+        { id: 'hs-1', x: 318, y: 132, n: 1, size: 'Cautivo' },
+        { id: 'hs-2', x: 442, y: 242, n: 2, size: 'Cautivo' },
+        { id: 'hs-3', x: 442, y: 132, n: 3, size: 'Cautivo' },
+        { id: 'hs-4', x: 318, y: 242, n: 4, size: 'Cautivo' },
+        { id: 'hs-5', x: 506, y: 126, n: 5, size: 'Cautivo' },
+        { id: 'hs-6', x: 656, y: 256, n: 6, size: 'Cautivo' },
+        { id: 'hs-7', x: 656, y: 126, n: 7, size: 'Cautivo' },
+        { id: 'hs-8', x: 506, y: 256, n: 8, size: 'Cautivo' }
+      ],
+      guide: 'pasta'
+    },
+    {
+      id: 'cpu', name: 'Procesador (CPU)', short: 'CPU', group: 'Soldado',
+      desc: 'AMD Ryzen 5/7 serie H (Gen 6: 5600H/5800H; Gen 7: 6600H/6800H) o Intel Core i5/i7 serie H. Está soldado a la placa (BGA) y no se puede cambiar.',
+      specs: [['Montaje', 'BGA, soldado'], ['Mantenimiento', 'Cambio de pasta térmica']],
+      steps: ['No se retira. Solo se accede para limpiar y renovar la pasta térmica.'],
+      warn: 'No presiones con fuerza sobre el chip desnudo al limpiar.',
+      guide: 'pasta'
+    },
+    {
+      id: 'gpu', name: 'Gráfica (GPU) + VRAM', short: 'GPU', group: 'Soldado',
+      desc: 'NVIDIA GeForce RTX 3050 Ti – 3070 Ti según configuración, con los chips de VRAM alrededor. Soldada a la placa.',
+      specs: [['Montaje', 'BGA, soldada'], ['VRAM', '4–8 GB GDDR6 en chips alrededor'], ['Mantenimiento', 'Pasta en el núcleo, almohadillas en VRAM']],
+      steps: ['No se retira. Se accede para cambiar pasta y almohadillas térmicas.'],
+      warn: 'Las almohadillas de la VRAM deben tener el grosor correcto (normalmente 1–1,5 mm). Si son demasiado gruesas, el disipador no hará buen contacto con el núcleo.',
+      guide: 'pasta'
+    },
+    {
+      id: 'cmos', name: 'Pila CMOS / RTC', short: 'Pila CMOS', group: 'Reemplazable',
+      desc: 'Pequeña pila de botón con cable, forrada en plástico. Mantiene la hora y algunos ajustes de BIOS cuando la batería principal está desconectada.',
+      specs: [['Tipo', 'Pila de botón tipo CR2032 con cable'], ['Montaje', 'Adhesivo + conector a la placa']],
+      steps: ['Desconecta la batería principal.', 'Desconecta el cable de la pila y despégala.'],
+      warn: 'Desconectarla reinicia la BIOS a valores de fábrica. Útil si la laptop no enciende tras un cambio.'
+    },
+    {
+      id: 'spkL', name: 'Altavoz izquierdo', short: 'Altavoz izq.', group: 'Reemplazable',
+      desc: 'Altavoz estéreo en la esquina frontal, junto a la batería. Su cable recorre el borde del chasis hasta la placa.',
+      specs: [['Montaje', 'Gomas de posicionamiento, sin tornillos o con 1–2']],
+      steps: ['Desconecta el cable de audio de la placa.', 'Saca el cable de sus guías y levanta el altavoz.'],
+      warn: 'Al reinstalar, vuelve a pasar el cable por sus guías para que no lo pellizque la tapa.'
+    },
+    {
+      id: 'spkR', name: 'Altavoz derecho', short: 'Altavoz der.', group: 'Reemplazable',
+      desc: 'Altavoz estéreo de la esquina frontal opuesta.',
+      specs: [['Montaje', 'Gomas de posicionamiento, sin tornillos o con 1–2']],
+      steps: ['Desconecta el cable de audio de la placa.', 'Saca el cable de sus guías y levanta el altavoz.'],
+      warn: 'Al reinstalar, vuelve a pasar el cable por sus guías.'
+    }
+  ];
+  COMPONENTS.forEach(c => { C[c.id] = c; });
+
+  const GUIDES = {
+    tapa: {
+      title: 'Quitar la tapa inferior', diff: 1, time: '10 min',
+      tools: 'Destornillador Phillips PH0/PH1, púa o espátula de plástico',
+      steps: [
+        { view: 'tapa', text: 'Apaga la laptop por completo (Inicio → Apagar, no suspender) y desconecta el cargador y todos los cables.', tip: 'Si tu BIOS lo permite, activa “Disable Built-in Battery”: la laptop se apaga y la batería queda aislada hasta que conectes el cargador.' },
+        { view: 'tapa', text: 'Colócala boca abajo sobre una superficie suave y limpia, con las bisagras alejadas de ti.', tip: 'Una toalla o un tapete antiestático evita rayones en la tapa y en la pantalla.' },
+        { view: 'tapa', text: 'Retira los 10 tornillos de la tapa. Toca cada uno en el diagrama para marcarlo mientras lo quitas.', targets: COVER_SCREWS.map(s => s.id), tip: 'Los del borde frontal suelen ser más cortos. Colócalos sobre la mesa en la misma posición que tenían.' },
+        { view: 'tapa', text: 'Introduce la púa por una esquina trasera, junto a las rejillas de las bisagras, y recorre el lateral hacia el frente liberando los clips.', tip: 'Los clips del borde frontal son los más firmes. Haz palanca hacia afuera, no hacia arriba, para no romperlos.' },
+        { view: 'interior', text: 'Levanta la tapa y apártala. Lo primero que verás: batería al frente, placa con ventiladores al fondo.', targets: ['battery', 'fanL', 'fanR'] },
+        { view: 'interior', text: 'Desconecta el conector de la batería empujándolo en paralelo a la placa.', targets: ['batconn'], tip: 'Después mantén pulsado el botón de encendido 15 s para descargar la energía residual.' }
+      ]
+    },
+    ram: {
+      title: 'Ampliar o cambiar la RAM', diff: 1, time: '15 min', pre: 'tapa',
+      tools: 'Pulsera antiestática (recomendada)',
+      steps: [
+        { view: 'interior', text: 'Con la tapa retirada, confirma que la batería está desconectada.', targets: ['batconn'] },
+        { view: 'interior', text: 'Localiza las ranuras SO-DIMM en el centro y levanta la lámina protectora.', targets: ['ram'] },
+        { view: 'interior', text: 'Abre hacia afuera las dos pestañas laterales a la vez. El módulo se levantará a unos 30°.', targets: ['ram'] },
+        { view: 'interior', text: 'Retira el módulo e inserta el nuevo a 30°, con la muesca alineada, hasta el fondo del conector.', targets: ['ram'], tip: 'Sujeta los módulos por los bordes. No toques los contactos dorados.' },
+        { view: 'interior', text: 'Presiona el módulo hacia abajo hasta que las pestañas hagan clic. Repite con la ranura de abajo si cambias ambos.', targets: ['ram'] },
+        { view: 'interior', text: 'Reconecta la batería, coloca la tapa y enciende. El primer arranque puede tardar 1–3 minutos en pantalla negra.', targets: ['batconn'], tip: 'Comprueba la capacidad en Administrador de tareas → Rendimiento → Memoria.' }
+      ]
+    },
+    ssd: {
+      title: 'Instalar o cambiar un SSD', diff: 1, time: '15 min', pre: 'tapa',
+      tools: 'Phillips PH0, SSD NVMe M.2 2280',
+      steps: [
+        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería.', targets: ['batconn'] },
+        { view: 'interior', text: 'Elige la ranura: la 1 suele tener el disco de Windows; la 2 suele estar libre.', targets: ['ssd1', 'ssd2'] },
+        { view: 'interior', text: 'Quita el tornillo del extremo del SSD (o de la ranura vacía).', targets: ['ssd1-s', 'ssd2-s'] },
+        { view: 'interior', text: 'Inserta el SSD a 30° en el conector, bájalo y fíjalo con el tornillo.', targets: ['ssd1', 'ssd2'], tip: 'Pasa la lámina térmica o el disipador del disco viejo al nuevo.' },
+        { view: 'interior', text: 'Reconecta la batería y cierra. En Windows, abre Administración de discos e inicializa el disco nuevo (GPT).', targets: ['batconn'], tip: 'Si reemplazas el disco del sistema, clónalo antes o instala Windows desde un USB.' }
+      ]
+    },
+    ventiladores: {
+      title: 'Limpiar ventiladores y aletas', diff: 2, time: '30 min', pre: 'tapa',
+      tools: 'Aire comprimido, brocha suave, palillo, PH0/PH1',
+      steps: [
+        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería.', targets: ['batconn'] },
+        { view: 'interior', text: 'Sujeta las aspas con un palillo y sopla con aire comprimido desde el centro del ventilador hacia afuera.', targets: ['fanL', 'fanR'] },
+        { view: 'interior', text: 'Sopla las aletas del disipador desde dentro hacia las rejillas traseras para sacar la pelusa acumulada.', targets: ['heatsink'] },
+        { view: 'interior', text: 'Para una limpieza a fondo: desconecta el cable del ventilador, quita sus 3 tornillos y retíralo.', targets: ['fl-s1', 'fl-s2', 'fl-s3', 'fr-s1', 'fr-s2', 'fr-s3'], tip: 'Con el ventilador fuera, retira la capa de polvo que tapa la cara interior de las aletas.' },
+        { view: 'tapa', text: 'Limpia también las rejillas de entrada de la tapa antes de volver a montarla.', targets: [] }
+      ]
+    },
+    bateria: {
+      title: 'Reemplazar la batería', diff: 2, time: '20 min', pre: 'tapa',
+      tools: 'Phillips PH0/PH1, espátula de plástico, batería original',
+      steps: [
+        { view: 'interior', text: 'Con la tapa retirada, desconecta el conector de la batería.', targets: ['batconn'] },
+        { view: 'interior', text: 'Retira los tornillos de la batería.', targets: ['bat-s1', 'bat-s2', 'bat-s3', 'bat-s4'], tip: 'Algunas versiones tienen 5 tornillos. Revisa los bordes cerca de los altavoces.' },
+        { view: 'interior', text: 'Levanta la batería desde el borde de la placa. Revisa que los cables de los altavoces no queden enganchados.', targets: ['battery', 'spkL', 'spkR'] },
+        { view: 'interior', text: 'Coloca la batería nueva, atorníllala y conecta el conector.', targets: ['battery', 'batconn'] },
+        { view: 'tapa', text: 'Cierra la tapa y conecta el cargador para encender (si usaste “Disable Built-in Battery”, es obligatorio). Haz un ciclo de carga completo.', targets: [] }
+      ]
+    },
+    pasta: {
+      title: 'Cambiar pasta térmica', diff: 3, time: '60 min', pre: 'tapa',
+      tools: 'PH0/PH1, alcohol isopropílico 90 %+, paños sin pelusa, pasta térmica, almohadillas (opcional)',
+      steps: [
+        { view: 'interior', text: 'Con la tapa retirada, desconecta la batería y los cables de ambos ventiladores.', targets: ['batconn', 'fanL', 'fanR'] },
+        { view: 'interior', text: 'Afloja los tornillos cautivos del disipador en orden inverso: 8 → 1, media vuelta cada uno y repite.', targets: ['hs-8', 'hs-7', 'hs-6', 'hs-5', 'hs-4', 'hs-3', 'hs-2', 'hs-1'] },
+        { view: 'interior', text: 'Quita los tornillos de los ventiladores si están unidos al disipador y levanta todo el conjunto.', targets: ['heatsink', 'fl-s1', 'fl-s2', 'fl-s3', 'fr-s1', 'fr-s2', 'fr-s3'] },
+        { view: 'interior', text: 'Limpia la pasta vieja de CPU, GPU y de las placas de cobre con alcohol isopropílico.', targets: ['cpu', 'gpu'], tip: 'Revisa las almohadillas de VRAM y VRM. Si se rompen, sustitúyelas por unas del mismo grosor.' },
+        { view: 'interior', text: 'Aplica pasta nueva: un punto o una X fina sobre CPU y cubre por completo el núcleo de la GPU.', targets: ['cpu', 'gpu'] },
+        { view: 'interior', text: 'Coloca el disipador y aprieta en orden 1 → 8, poco a poco y en cruz, hasta el tope.', targets: ['hs-1', 'hs-2', 'hs-3', 'hs-4', 'hs-5', 'hs-6', 'hs-7', 'hs-8'] },
+        { view: 'interior', text: 'Reconecta ventiladores y batería. Enciende y comprueba temperaturas con una prueba de estrés.', targets: ['fanL', 'fanR', 'batconn'] }
+      ]
+    }
+  };
+
+  /* ---------- Estado ---------- */
+  const STORE = 'legion5pro-taller-v1';
+  const state = { view: 'tapa', sel: null, removed: new Set(), guide: null, step: 0, done: {} };
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) {
+      const s = JSON.parse(raw);
+      (s.removed || []).forEach(id => state.removed.add(id));
+      state.done = s.done || {};
+    }
+  } catch (e) { /* sin almacenamiento */ }
+  const save = () => {
+    try { localStorage.setItem(STORE, JSON.stringify({ removed: [...state.removed], done: state.done })); } catch (e) {}
+  };
+
+  /* ---------- Dibujo SVG ---------- */
+  const svg = document.getElementById('diagram');
+  const screwOwner = {}; // id tornillo -> componente o null (tapa)
+  const screwInfo = {};
+
+  function screwSVG(s, kind) {
+    const r = kind === 'cover' ? 14 : 10;
+    const col = kind === 'cover' ? SCREW_TYPES[s.t].color : 'var(--on-chassis-muted)';
+    const label = kind === 'cover' ? `Tornillo de tapa ${s.id.slice(2)}` : `Tornillo ${s.n ? '#' + s.n + ' ' : ''}de ${s.owner}`;
+    return `<g class="screw" data-screw="${s.id}" tabindex="0" role="button" aria-label="${label}">
+      <circle class="halo" cx="${s.x}" cy="${s.y}" r="${r + 9}" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="${s.x}" cy="${s.y}" r="${r + 10}" fill="transparent"/>
+      <circle class="ring" cx="${s.x}" cy="${s.y}" r="${r}" fill="var(--chassis-2)" stroke="${col}" stroke-width="3"/>
+      <g class="head">
+        <circle cx="${s.x}" cy="${s.y}" r="${r - 4}" fill="var(--chassis-edge)"/>
+        <path d="M${s.x - r * .45} ${s.y}H${s.x + r * .45}M${s.x} ${s.y - r * .45}V${s.y + r * .45}" stroke="var(--chassis)" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <path class="tick" d="M${s.x - r * .45} ${s.y + 1}l${r * .3} ${r * .32} ${r * .6}-${r * .7}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${s.n ? `<text class="svg-num" x="${s.x + r + 3}" y="${s.y - r + 1}">${s.n}</text>` : ''}
+    </g>`;
+  }
+
+  function fan(cx, cy, r) {
+    let blades = '';
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      const x1 = cx + Math.cos(a) * r * 0.34, y1 = cy + Math.sin(a) * r * 0.34;
+      const x2 = cx + Math.cos(a + 0.35) * r * 0.86, y2 = cy + Math.sin(a + 0.35) * r * 0.86;
+      blades += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(cx + Math.cos(a + 0.1) * r * 0.7).toFixed(1)} ${(cy + Math.sin(a + 0.1) * r * 0.7).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="var(--on-chassis-muted)" stroke-width="2" fill="none" opacity=".55"/>`;
+    }
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="3"/>
+      <g class="fan-blades">${blades}<circle cx="${cx}" cy="${cy}" r="${r * 0.3}" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/></g>`;
+  }
+
+  function fins(x, y, w, h) {
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--chassis-2)"/>`;
+    for (let i = x + 4; i < x + w - 2; i += 6) s += `<line x1="${i}" y1="${y + 2}" x2="${i}" y2="${y + h - 2}" stroke="var(--copper)" stroke-width="1.6" opacity=".8"/>`;
+    return s;
+  }
+
+  function dimm(x, y, w, h, lighter) {
+    let chips = '';
+    for (let i = 0; i < 4; i++) chips += `<rect x="${x + 16 + i * ((w - 40) / 4)}" y="${y + 14}" width="${(w - 40) / 4 - 8}" height="${h - 38}" rx="2" fill="var(--chassis)"/>`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${lighter ? 'var(--pcb-2)' : '#0f3a2e'}" stroke="var(--pcb-2)" stroke-width="1.5"/>
+      ${chips}<rect x="${x + 8}" y="${y + h - 14}" width="${w - 16}" height="10" fill="var(--gold)" opacity=".85"/>`;
+  }
+
+  function m2(x, y, w, h, label, filled) {
+    const conn = label === 'right' ? `<rect x="${x - 10}" y="${y + 6}" width="12" height="${h - 12}" fill="var(--chassis)"/>` : `<rect x="${x + w - 2}" y="${y + 6}" width="12" height="${h - 12}" fill="var(--chassis)"/>`;
+    if (!filled) return `${conn}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="var(--on-chassis-muted)" stroke-width="2" stroke-dasharray="7 5"/>`;
+    let chips = '';
+    for (let i = 0; i < 3; i++) chips += `<rect x="${x + 50 + i * 50}" y="${y + 12}" width="40" height="${h - 24}" rx="2" fill="var(--chassis)"/>`;
+    return `${conn}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#123a30" stroke="var(--pcb-2)" stroke-width="1.5"/>${chips}
+      <rect x="${x + 4}" y="${y + 4}" width="34" height="${h - 8}" rx="3" fill="var(--chassis-2)"/>`;
+  }
+
+  const PART_SVG = {
+    battery: () => {
+      let cells = '';
+      for (let i = 1; i < 4; i++) cells += `<line x1="${205 + i * 147.5}" y1="474" x2="${205 + i * 147.5}" y2="690" stroke="var(--chassis-edge)" stroke-width="2" stroke-dasharray="4 6"/>`;
+      return `<rect class="hit" x="200" y="460" width="600" height="242" rx="18"/>
+        <rect x="205" y="465" width="590" height="232" rx="14" fill="#3a4246" stroke="var(--chassis-edge)" stroke-width="2"/>${cells}
+        <text class="svg-label" x="500" y="580" text-anchor="middle">Batería 80 Wh</text>
+        <text class="svg-small" x="500" y="602" text-anchor="middle">4 celdas Li-Po</text>`;
+    },
+    batconn: () => `<rect class="hit" x="452" y="428" width="96" height="40" rx="8"/>
+      <rect x="466" y="440" width="68" height="20" rx="3" fill="var(--chassis)" stroke="var(--gold)" stroke-width="2"/>
+      <path d="M478 460v14M490 460v14M502 460v14M514 460v14M526 460v14" stroke="var(--on-chassis-muted)" stroke-width="2"/>`,
+    fanL: () => `<circle class="hit" cx="175" cy="205" r="104"/>${fan(175, 205, 96)}<text class="svg-label" x="175" y="211" text-anchor="middle">Fan</text>`,
+    fanR: () => `<circle class="hit" cx="825" cy="205" r="104"/>${fan(825, 205, 96)}<text class="svg-label" x="825" y="211" text-anchor="middle">Fan</text>`,
+    heatsink: () => `<path class="hit" d="M76 18H924V100H760L670 270H300L250 100H76Z"/>
+      ${fins(80, 22, 196, 30)}${fins(724, 22, 196, 30)}
+      <g fill="none" stroke="var(--copper)" stroke-linecap="round">
+        <path d="M110 64L290 66C330 68 340 172 380 174L580 180C620 182 670 68 710 66L890 64" stroke-width="12"/>
+        <path d="M130 80L280 82C320 84 330 204 380 206L580 214C630 212 680 84 720 82L870 80" stroke-width="12"/>
+        <path d="M150 94L270 96C310 100 330 148 400 150L600 152C650 152 690 98 730 96L850 94" stroke-width="10"/>
+      </g>
+      <rect x="326" y="140" width="108" height="94" rx="6" fill="var(--copper)" opacity=".95"/>
+      <rect x="514" y="134" width="134" height="114" rx="6" fill="var(--copper)" opacity=".95"/>
+      <path d="M318 132L442 242M442 132L318 242M506 126L656 256M656 126L506 256" stroke="#8a5428" stroke-width="5" opacity=".7"/>
+      <text class="svg-small" x="500" y="292" text-anchor="middle">Disipador · heatpipes de cobre</text>`,
+    cpu: () => `<rect class="hit" x="336" y="150" width="88" height="74" rx="6"/>
+      <rect x="350" y="164" width="60" height="46" rx="3" fill="none" stroke="var(--on-chassis)" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="svg-label" x="380" y="194" text-anchor="middle" style="font-size:16px">CPU</text>`,
+    gpu: () => `<rect class="hit" x="524" y="144" width="114" height="94" rx="6"/>
+      <rect x="556" y="168" width="50" height="46" rx="3" fill="none" stroke="var(--on-chassis)" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="svg-label" x="581" y="197" text-anchor="middle" style="font-size:16px">GPU</text>`,
+    ram: () => `<rect class="hit" x="392" y="300" width="222" height="112" rx="8"/>
+      ${dimm(412, 312, 196, 82, true)}${dimm(398, 304, 196, 82, false)}
+      <rect x="392" y="320" width="8" height="50" rx="2" fill="var(--on-chassis-muted)"/><rect x="594" y="320" width="8" height="50" rx="2" fill="var(--on-chassis-muted)"/>
+      <text class="svg-label" x="496" y="352" text-anchor="middle" style="font-size:17px">RAM × 2</text>`,
+    ssd1: () => `<rect class="hit" x="620" y="312" width="252" height="76" rx="8"/>${m2(640, 320, 224, 60, 'right', true)}
+      <text class="svg-label" x="760" y="357" text-anchor="middle" style="font-size:16px">SSD 1</text>`,
+    ssd2: () => `<rect class="hit" x="128" y="312" width="252" height="76" rx="8"/>${m2(136, 320, 224, 60, 'left', false)}
+      <text class="svg-label" x="250" y="357" text-anchor="middle" style="font-size:16px">SSD 2 · libre</text>`,
+    wifi: () => `<rect class="hit" x="868" y="304" width="78" height="112" rx="8"/>
+      <rect x="876" y="312" width="62" height="84" rx="4" fill="#123a30" stroke="var(--pcb-2)" stroke-width="1.5"/>
+      <rect x="882" y="300" width="50" height="12" fill="var(--chassis)"/>
+      <circle cx="892" cy="340" r="5" fill="var(--gold)"/><circle cx="922" cy="340" r="5" fill="var(--gold)"/>
+      <path d="M892 340C880 300 940 260 960 120M922 340C930 300 950 260 970 120" stroke="var(--on-chassis-muted)" stroke-width="2" fill="none" opacity=".7"/>
+      <text class="svg-small" x="907" y="378" text-anchor="middle">Wi-Fi</text>`,
+    cmos: () => `<circle class="hit" cx="700" cy="425" r="22"/>
+      <circle cx="700" cy="425" r="15" fill="#c8ccce" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <circle cx="700" cy="425" r="9" fill="none" stroke="#8d9396" stroke-width="1.5"/>
+      <path d="M685 425C660 425 650 410 640 402" stroke="var(--danger)" stroke-width="2" fill="none"/>`,
+    spkL: () => `<rect class="hit" x="34" y="536" width="158" height="170" rx="12"/>
+      <rect x="42" y="544" width="142" height="154" rx="10" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <ellipse cx="113" cy="621" rx="46" ry="54" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <text class="svg-small" x="113" y="625" text-anchor="middle">Altavoz</text>`,
+    spkR: () => `<rect class="hit" x="808" y="536" width="158" height="170" rx="12"/>
+      <rect x="816" y="544" width="142" height="154" rx="10" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <ellipse cx="887" cy="621" rx="46" ry="54" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <text class="svg-small" x="887" y="625" text-anchor="middle">Altavoz</text>`
+  };
+
+  function coverSVG() {
+    let vents = '';
+    for (let x = 96; x < 905; x += 14) vents += `<rect x="${x}" y="26" width="7" height="34" rx="3.5" fill="var(--chassis)"/>`;
+    const mesh = (cx, cy) => {
+      let m = '';
+      for (let y = cy - 92; y <= cy + 92; y += 13) {
+        for (let x = cx - 92; x <= cx + 92; x += 13) {
+          const off = (Math.round((y - cy) / 13) % 2) ? 6.5 : 0;
+          const dx = x + off - cx, dy = y - cy;
+          if (dx * dx + dy * dy < 88 * 88) m += `<circle cx="${(x + off).toFixed(1)}" cy="${y}" r="3.4" fill="var(--chassis)"/>`;
+        }
+      }
+      return m;
+    };
+    return `<rect x="10" y="12" width="980" height="736" rx="38" fill="var(--chassis-2)" stroke="var(--chassis-edge)" stroke-width="3"/>
+      ${vents}${mesh(175, 205)}${mesh(825, 205)}
+      <rect x="320" y="104" width="360" height="16" rx="8" fill="var(--chassis)"/>
+      <rect x="80" y="650" width="840" height="18" rx="9" fill="var(--chassis)"/>
+      <rect x="330" y="408" width="340" height="104" rx="6" fill="none" stroke="var(--chassis-edge)" stroke-width="2"/>
+      <text class="svg-small" x="500" y="444" text-anchor="middle">Etiqueta: MT / S/N</text>
+      <text class="svg-small" x="500" y="466" text-anchor="middle">(número de tipo de máquina)</text>
+      <text class="svg-label" x="500" y="300" text-anchor="middle" style="opacity:.6">Tapa inferior</text>
+      <text class="svg-small" x="175" y="324" text-anchor="middle">rejilla de entrada</text>
+      <text class="svg-small" x="825" y="324" text-anchor="middle">rejilla de entrada</text>
+      <text class="svg-small" x="500" y="640" text-anchor="middle">pata de goma frontal</text>`;
+  }
+
+  function scaleBar() {
+    // Ancho real ≈ 356 mm → 980 px  ⇒  ≈ 2,75 px/mm. 50 mm ≈ 138 px.
+    return `<g transform="translate(436 742)" aria-hidden="true">
+      <path d="M0 0H138M0 -5V5M69 -3V3M138 -5V5" stroke="var(--on-chassis-muted)" stroke-width="1.5"/>
+      </g>`;
+  }
+
+  function build() {
+    let interior = `<rect x="10" y="12" width="980" height="736" rx="38" fill="var(--chassis)" stroke="var(--chassis-edge)" stroke-width="3"/>
+      <path d="M40 18H960V446H40Z" fill="var(--pcb)" opacity=".9"/>
+      <path d="M40 446H960" stroke="var(--pcb-2)" stroke-width="2"/>
+      <text class="svg-small" x="56" y="436">placa madre</text>`;
+    const order = ['heatsink', 'fanL', 'fanR', 'cpu', 'gpu', 'ram', 'ssd1', 'ssd2', 'wifi', 'cmos', 'battery', 'batconn', 'spkL', 'spkR'];
+    order.forEach(id => {
+      const c = C[id];
+      interior += `<g class="part" data-id="${id}" tabindex="0" role="button" aria-label="${c.name}">${PART_SVG[id]()}</g>`;
+    });
+
+    let compScrews = '';
+    COMPONENTS.forEach(c => (c.screws || []).forEach(s => {
+      s.owner = c.short; screwOwner[s.id] = c.id; screwInfo[s.id] = s;
+      compScrews += screwSVG(s, 'comp');
+    }));
+    let coverScrews = '';
+    COVER_SCREWS.forEach(s => { screwOwner[s.id] = null; screwInfo[s.id] = s; coverScrews += screwSVG(s, 'cover'); });
+
+    svg.innerHTML = `<g id="layer-interior">${interior}</g>
+      <g id="layer-comp-screws">${compScrews}</g>
+      <g id="layer-cover">${coverSVG()}</g>
+      <g id="layer-cover-screws">${coverScrews}</g>
+      <g id="layer-scale">${scaleBar()}<text class="svg-small" x="582" y="746">50 mm</text></g>`;
+  }
+
+  /* ---------- Render de estado ---------- */
+  const detail = document.getElementById('detail');
+  const guidecard = document.getElementById('guidecard');
+  const chipsEl = document.getElementById('chips');
+  const viewHints = {
+    tapa: 'Toca un tornillo para marcarlo como retirado',
+    interior: 'Toca una pieza para ver cómo se retira',
+    rayosx: 'Tapa transparente: tornillos de tapa e interior a la vez'
+  };
+
+  function currentTargets() {
+    if (!state.guide) return [];
+    const st = GUIDES[state.guide].steps[state.step];
+    return (st && st.targets) || [];
+  }
+
+  function paint() {
+    svg.dataset.view = state.view;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+    document.getElementById('viewhint').textContent = viewHints[state.view];
+    const targets = new Set(currentTargets());
+    svg.querySelectorAll('.part').forEach(g => {
+      g.classList.toggle('sel', state.sel === g.dataset.id);
+      g.classList.toggle('hl', targets.has(g.dataset.id));
+    });
+    svg.querySelectorAll('.screw').forEach(g => {
+      const id = g.dataset.screw;
+      const owner = screwOwner[id];
+      g.classList.toggle('removed', state.removed.has(id));
+      g.classList.toggle('sel', state.sel === id || (owner && state.sel === owner));
+      g.classList.toggle('hl', targets.has(id));
+    });
+    svg.classList.toggle('focus', !!state.sel || targets.size > 0);
+    const n = COVER_SCREWS.filter(s => state.removed.has(s.id)).length;
+    document.getElementById('cnt').textContent = `${n} / ${COVER_SCREWS.length}`;
+    document.getElementById('meter').style.width = `${(n / COVER_SCREWS.length) * 100}%`;
+    chipsEl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === state.sel)));
+  }
+
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  function renderDetail() {
+    const id = state.sel;
+    if (!id) {
+      detail.innerHTML = `
+        <div class="eyebrow">Antes de empezar</div>
+        <h2>Herramientas y seguridad</h2>
+        <h3>Necesitas</h3>
+        <ul>
+          <li>Destornillador Phillips <span class="mono">PH0</span> y <span class="mono">PH1</span></li>
+          <li>Púa de guitarra o espátula de plástico</li>
+          <li>Pulsera antiestática o tocar metal sin pintura</li>
+          <li>Tapete o bandeja para ordenar tornillos</li>
+        </ul>
+        <h3>Reglas</h3>
+        <ol>
+          <li>Apaga por completo y desconecta el cargador.</li>
+          <li>Desconecta la batería antes de tocar cualquier pieza interna.</li>
+          <li>Nunca hagas palanca con metal en la placa.</li>
+          <li>Guarda cada tornillo según su posición: hay longitudes distintas.</li>
+        </ol>
+        <div class="note warn"><strong>Tornillo largo en hueco corto</strong> puede atravesar la tapa o dañar la placa. Usa el contador de arriba para no perder ninguno.</div>
+        <p class="muted" style="font-size:14px">Toca cualquier pieza o tornillo del diagrama para ver sus detalles.</p>`;
+      return;
+    }
+    if (screwInfo[id]) {
+      const s = screwInfo[id];
+      const owner = screwOwner[id];
+      const isCover = owner === null;
+      const t = isCover ? SCREW_TYPES[s.t] : SCREW_TYPES.I;
+      const removed = state.removed.has(id);
+      detail.innerHTML = `
+        <div class="eyebrow">${isCover ? 'Tapa inferior' : 'Tornillo de ' + esc(C[owner].name)}</div>
+        <h2>${isCover ? 'Tornillo de tapa ' + id.slice(2) : 'Tornillo' + (s.n ? ' #' + s.n : '')}</h2>
+        <div class="tagrow"><span class="tag">${esc(t.label)}</span><span class="tag ${removed ? 'ok' : ''}">${removed ? 'Retirado' : 'Colocado'}</span></div>
+        <dl class="specs">
+          <dt>Medida</dt><dd>${esc(isCover ? t.size : s.size)}</dd>
+          <dt>Posición</dt><dd>${esc(isCover ? s.where : 'Ver diagrama')}</dd>
+          ${s.n ? `<dt>Orden</dt><dd>Apretar ${s.n}º · aflojar ${9 - s.n}º</dd>` : ''}
+        </dl>
+        <div class="stepnav" style="margin-top:12px">
+          <button type="button" class="primary" data-act="toggle-screw" data-screw="${id}">${removed ? 'Marcar como colocado' : 'Marcar como retirado'}</button>
+          ${!isCover ? `<button type="button" class="secondary" data-act="select" data-id="${owner}">Ver ${esc(C[owner].short)}</button>` : ''}
+        </div>
+        ${isCover ? '<p class="muted" style="font-size:14px;margin-top:12px">Al cerrar, aprieta primero los del centro y luego las esquinas, sin forzar: entran en rosca metálica.</p>' : ''}`;
+      return;
+    }
+    const c = C[id];
+    const groupCls = c.group === 'Actualizable' ? 'ok' : c.group === 'Soldado' ? 'no' : 'mid';
+    const screws = c.screws || [];
+    detail.innerHTML = `
+      <div class="eyebrow">Componente</div>
+      <h2>${esc(c.name)}</h2>
+      <div class="tagrow"><span class="tag ${groupCls}">${esc(c.group)}</span>${screws.length ? `<span class="tag">${screws.length} tornillo${screws.length > 1 ? 's' : ''}</span>` : ''}</div>
+      <p>${esc(c.desc)}</p>
+      <h3>Especificaciones</h3>
+      <dl class="specs">${c.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <h3>${c.group === 'Soldado' ? 'Mantenimiento' : 'Cómo retirarlo'}</h3>
+      <ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${c.warn ? `<div class="note ${c.group === 'Soldado' || id === 'battery' ? 'danger' : 'warn'}"><strong>Cuidado.</strong> ${esc(c.warn)}</div>` : ''}
+      ${screws.length ? `<h3>Tornillos</h3><ul class="screwlist">${screws.map(s => `<li><button type="button" data-act="toggle-screw" data-screw="${s.id}"><i class="dot" style="color:${state.removed.has(s.id) ? 'var(--ok)' : 'var(--muted)'}"></i><span>${s.n ? '#' + s.n + ' · ' : ''}${esc(s.size)}</span><span class="muted mono">${state.removed.has(s.id) ? 'retirado' : 'colocado'}</span></button></li>`).join('')}</ul>` : ''}
+      ${c.guide ? `<p style="margin-top:14px"><button type="button" class="linkbtn" data-act="guide" data-guide="${c.guide}">Abrir guía: ${esc(GUIDES[c.guide].title)} →</button></p>` : ''}`;
+  }
+
+  function renderGuide() {
+    if (!state.guide) {
+      guidecard.innerHTML = `
+        <div class="eyebrow">Guías paso a paso</div>
+        <h2>¿Qué quieres hacer?</h2>
+        <div class="guides" style="margin-top:10px">
+          ${Object.entries(GUIDES).map(([k, g]) => {
+            const done = (state.done[k] || []).length;
+            return `<button type="button" class="guide-btn" data-act="guide" data-guide="${k}">
+              <b>${esc(g.title)}</b>
+              <span class="diff d${g.diff}">${['', 'Fácil', 'Media', 'Avanzada'][g.diff]}</span>
+              <span class="meta">${g.steps.length} pasos · ${g.time}${done ? ` · ${done}/${g.steps.length} hechos` : ''}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      return;
+    }
+    const g = GUIDES[state.guide];
+    const st = g.steps[state.step];
+    const done = new Set(state.done[state.guide] || []);
+    guidecard.innerHTML = `
+      <div class="stepnum"><span>${esc(g.title)}</span><button type="button" class="linkbtn" data-act="close-guide" style="font-size:13px">Todas las guías</button></div>
+      ${g.pre && state.step === 0 ? `<div class="note warn" style="margin-top:4px"><strong>Requisito:</strong> <button type="button" class="linkbtn" data-act="guide" data-guide="${g.pre}">${esc(GUIDES[g.pre].title)}</button></div>` : ''}
+      <div class="stepbox">
+        <div class="stepnum"><span>Paso ${state.step + 1} de ${g.steps.length}</span><span>${esc(g.time)}</span></div>
+        <div class="dots" aria-label="Progreso">${g.steps.map((_, i) => `<button type="button" aria-label="Ir al paso ${i + 1}" data-act="goto" data-step="${i}" class="${i === state.step ? 'cur' : done.has(i) ? 'done' : ''}"></button>`).join('')}</div>
+        <div class="steptext">${esc(st.text)}</div>
+        ${st.tip ? `<div class="steptip">${esc(st.tip)}</div>` : ''}
+        ${state.step === 0 ? `<div class="mono muted">Herramientas: ${esc(g.tools)}</div>` : ''}
+        <div class="stepnav">
+          <button type="button" class="secondary" data-act="prev" ${state.step === 0 ? 'disabled' : ''}>Anterior</button>
+          <button type="button" class="primary" data-act="next">${state.step === g.steps.length - 1 ? 'Terminar' : 'Hecho, siguiente'}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = COMPONENTS.map(c => `<button type="button" class="chip" data-act="select" data-id="${c.id}" aria-pressed="false"><span class="sw" style="background:${GROUP_COLORS[c.group]}"></span>${esc(c.short)}</button>`).join('');
+  }
+
+  function renderAll() { paint(); renderDetail(); renderGuide(); }
+
+  /* ---------- Acciones ---------- */
+  function select(id) {
+    state.sel = state.sel === id ? null : id;
+    if (id && C[id] && state.view === 'tapa') state.view = 'interior';
+    renderAll();
+  }
+  function toggleScrew(id) {
+    if (state.removed.has(id)) state.removed.delete(id); else state.removed.add(id);
+    save();
+  }
+  function setStep(i) {
+    const g = GUIDES[state.guide];
+    state.step = Math.max(0, Math.min(g.steps.length - 1, i));
+    state.view = g.steps[state.step].view;
+    state.sel = null;
+    renderAll();
+  }
+  function openGuide(k) { state.guide = k; setStep(0); }
+
+  svg.addEventListener('click', e => {
+    const sc = e.target.closest('.screw');
+    if (sc) {
+      const id = sc.dataset.screw;
+      toggleScrew(id);
+      state.sel = id;
+      renderAll();
+      return;
+    }
+    const p = e.target.closest('.part');
+    if (p) select(p.dataset.id);
+  });
+  svg.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest('.screw, .part');
+    if (!t) return;
+    e.preventDefault();
+    t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) {
+      const v = e.target.closest('.seg button');
+      if (v) { state.view = v.dataset.view; paint(); }
+      return;
+    }
+    const act = b.dataset.act;
+    if (act === 'select') select(b.dataset.id);
+    else if (act === 'toggle-screw') { toggleScrew(b.dataset.screw); renderAll(); }
+    else if (act === 'guide') openGuide(b.dataset.guide);
+    else if (act === 'close-guide') { state.guide = null; state.sel = null; renderAll(); }
+    else if (act === 'goto') setStep(+b.dataset.step);
+    else if (act === 'prev') setStep(state.step - 1);
+    else if (act === 'next') {
+      const k = state.guide, g = GUIDES[k];
+      const d = new Set(state.done[k] || []); d.add(state.step); state.done[k] = [...d]; save();
+      if (state.step === g.steps.length - 1) { state.guide = null; state.sel = null; renderAll(); }
+      else setStep(state.step + 1);
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    state.removed.clear(); save(); renderAll();
+  });
+
+  /* Tooltip */
+  const tip = document.getElementById('tip');
+  const stage = document.getElementById('stage');
+  svg.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const sc = e.target.closest('.screw');
+    const p = sc ? null : e.target.closest('.part');
+    if (!sc && !p) { tip.hidden = true; return; }
+    let html;
+    if (sc) {
+      const id = sc.dataset.screw, s = screwInfo[id], owner = screwOwner[id];
+      html = owner === null
+        ? `Tornillo de tapa ${id.slice(2)} · ${SCREW_TYPES[s.t].size}<small>${esc(s.where)}${state.removed.has(id) ? ' · retirado' : ''}</small>`
+        : `${esc(C[owner].short)}${s.n ? ' · #' + s.n : ''}<small>${esc(s.size)}${state.removed.has(id) ? ' · retirado' : ''}</small>`;
+    } else {
+      const c = C[p.dataset.id];
+      html = `${esc(c.name)}<small>${esc(c.group)}</small>`;
+    }
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const r = stage.getBoundingClientRect();
+    let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+    if (x + 240 > r.width) x = e.clientX - r.left - 250;
+    tip.style.left = Math.max(4, x) + 'px';
+    tip.style.top = y + 'px';
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  build();
+  renderChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
