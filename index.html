@@ -267,55 +267,56 @@ const SCREWS = [
   { id: 'c8', part: 'cover', spec: 'M2 × L4',    x: -58,  z: 124,  y: 21.8, where: 'Borde frontal' },
   { id: 'c9', part: 'cover', spec: 'M2 × L4',    x: 58,   z: 124,  y: 21.8, where: 'Borde frontal' },
   { id: 'c10', part: 'cover', spec: 'M2 × L4',   x: 163,  z: 121,  y: 21.8, where: 'Esquina frontal derecha' },
-  // Placa SSD derecha — figura 6
-  { id: 'pr1', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 58,  z: 14, y: 13.6 },
-  { id: 'pr2', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 160, z: 12, y: 13.6 },
-  { id: 'pr3', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 160, z: 50, y: 13.6 },
+  // Placa SSD derecha (en forma de L, marcada «R») — figura 6
+  { id: 'pr1', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 81,  z: 43, y: 13.6, where: 'Esquina marcada M2×4.5' },
+  { id: 'pr2', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 165, z: 43, y: 13.6, where: 'Esquina marcada M2×4.5' },
+  { id: 'pr3', part: 'ssdPlateR', spec: 'M2 × L4.5', x: 151, z: -18, y: 13.6, where: 'Esquina marcada M2×4.5' },
   // Placa SSD izquierda — figura 10
-  { id: 'pl1', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -158, z: -5, y: 13.6 },
-  { id: 'pl2', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -158, z: 29, y: 13.6 },
-  { id: 'pl3', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -62,  z: 12, y: 13.6 },
+  { id: 'pl1', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -71,  z: 50, y: 13.6, where: 'Esquina marcada M2×4.5' },
+  { id: 'pl2', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -161, z: 50, y: 13.6, where: 'Esquina marcada M2×4.5' },
+  { id: 'pl3', part: 'ssdPlateL', spec: 'M2 × L4.5', x: -160, z: -8, y: 13.6, where: 'Esquina marcada M2×4.5' },
   // SSD — figuras 7 y 11
-  { id: 'sr1', part: 'ssdR', spec: 'M2 × L2.0', x: 136, z: 40, y: 9.1 },
-  { id: 'sl1', part: 'ssdL', spec: 'M2 × L2.0', x: -156, z: 11, y: 9.1 },
+  { id: 'sr1', part: 'ssdR', spec: 'M2 × L2.0', x: 160, z: 31, y: 9.1 },
+  { id: 'sl1', part: 'ssdL', spec: 'M2 × L2.0', x: -160, z: 41, y: 9.1 },
   // Wi-Fi — figura 16
-  { id: 'w1', part: 'wifi', spec: 'M2 × L2.0', x: 150, z: 39, y: 8.4 },
-  // Batería — figura 9
-  { id: 'b1', part: 'battery', spec: 'M2 × L4.5', x: -163, z: 64,  y: 13.3 },
-  { id: 'b2', part: 'battery', spec: 'M2 × L4.5', x: -163, z: 116, y: 13.3 },
-  { id: 'b3', part: 'battery', spec: 'M2 × L4.5', x: -92,  z: 62,  y: 13.3 },
-  { id: 'b4', part: 'battery', spec: 'M2 × L4.5', x: 10,   z: 118, y: 13.3 },
-  { id: 'b5', part: 'battery', spec: 'M2 × L4.5', x: 123,  z: 64,  y: 13.3 },
-  { id: 'b6', part: 'battery', spec: 'M2 × L4.5', x: 123,  z: 116, y: 13.3 },
-  // Módulo térmico — figuras 14 y 15
-  { id: 't1', part: 'thermal', spec: 'M2 × L4.5', x: -70,  z: -36,  y: 17.8, step: 1 },
-  { id: 't2', part: 'thermal', spec: 'M2 × L4.5', x: 72,   z: -22,  y: 17.8, step: 1 },
-  { id: 't3', part: 'thermal', spec: 'M2.5 × L7', x: -154, z: -106, y: 17.8, step: 1 },
-  { id: 't4', part: 'thermal', spec: 'M2.5 × L7', x: 158,  z: -18,  y: 17.8, step: 1 },
-  { id: 'k1', part: 'thermal', spec: 'Cautivo', x: -56, z: -101, y: 12.6, captive: true, step: 2 },
-  { id: 'k2', part: 'thermal', spec: 'Cautivo', x: -14, z: -101, y: 12.6, captive: true, step: 2 },
-  { id: 'k3', part: 'thermal', spec: 'Cautivo', x: -35, z: -57,  y: 12.6, captive: true, step: 2 },
-  { id: 'k4', part: 'thermal', spec: 'Cautivo', x: 18,  z: -106, y: 12.6, captive: true, step: 2 },
-  { id: 'k5', part: 'thermal', spec: 'Cautivo', x: 72,  z: -106, y: 12.6, captive: true, step: 2 },
-  { id: 'k6', part: 'thermal', spec: 'Cautivo', x: 45,  z: -50,  y: 12.6, captive: true, step: 2 },
+  { id: 'w1', part: 'wifi', spec: 'M2 × L2.0', x: 122, z: 13, y: 8.4 },
+  // Batería — figura 9 (6 tornillos en las pestañas)
+  { id: 'b1', part: 'battery', spec: 'M2 × L4.5', x: -146, z: 60,  y: 13.3 },
+  { id: 'b2', part: 'battery', spec: 'M2 × L4.5', x: -60,  z: 58,  y: 13.3 },
+  { id: 'b3', part: 'battery', spec: 'M2 × L4.5', x: 12,   z: 58,  y: 13.3 },
+  { id: 'b4', part: 'battery', spec: 'M2 × L4.5', x: 90,   z: 58,  y: 13.3 },
+  { id: 'b5', part: 'battery', spec: 'M2 × L4.5', x: 146,  z: 60,  y: 13.3 },
+  { id: 'b6', part: 'battery', spec: 'M2 × L4.5', x: 0,    z: 122, y: 13.3 },
+  // Módulo térmico — figura 14: «2» = M2 × L4.5, «3» = M2.5 × L7
+  { id: 't1', part: 'thermal', spec: 'M2 × L4.5', x: 80,   z: -28,  y: 17.8, step: 1 },
+  { id: 't2', part: 'thermal', spec: 'M2 × L4.5', x: -84,  z: -24,  y: 17.8, step: 1 },
+  { id: 't3', part: 'thermal', spec: 'M2.5 × L7', x: 160,  z: -109, y: 17.8, step: 1 },
+  { id: 't4', part: 'thermal', spec: 'M2.5 × L7', x: -164, z: -106, y: 17.8, step: 1 },
+  // Módulo térmico — figura 15: 6 cautivos (1–2 procesador, 3–6 gráfica)
+  { id: 'k1', part: 'thermal', spec: 'Cautivo', x: -21, z: 14,   y: 12.6, captive: true, step: 2, where: 'Placa del procesador · 1' },
+  { id: 'k2', part: 'thermal', spec: 'Cautivo', x: -74, z: -40,  y: 12.6, captive: true, step: 2, where: 'Placa del procesador · 2' },
+  { id: 'k3', part: 'thermal', spec: 'Cautivo', x: -19, z: -106, y: 12.6, captive: true, step: 2, where: 'Placa de la gráfica · 3' },
+  { id: 'k4', part: 'thermal', spec: 'Cautivo', x: 60,  z: -106, y: 12.6, captive: true, step: 2, where: 'Placa de la gráfica · 4' },
+  { id: 'k5', part: 'thermal', spec: 'Cautivo', x: 60,  z: -54,  y: 12.6, captive: true, step: 2, where: 'Placa de la gráfica · 5' },
+  { id: 'k6', part: 'thermal', spec: 'Cautivo', x: -19, z: -54,  y: 12.6, captive: true, step: 2, where: 'Placa de la gráfica · 6' },
   // Soporte DC-in — figura 17
-  { id: 'd1', part: 'dcin', spec: 'M2 × L6.0', x: -15, z: -119, y: 9.4 },
-  { id: 'd2', part: 'dcin', spec: 'M2 × L6.0', x: 15,  z: -119, y: 9.4 },
+  { id: 'd1', part: 'dcin', spec: 'M2 × L6.0', x: 37, z: -118, y: 12 },
+  { id: 'd2', part: 'dcin', spec: 'M2 × L6.0', x: 59, z: -118, y: 12 },
   // Placa madre — figura 25
-  { id: 'm1', part: 'board', spec: 'M2 × L4.5', x: -58, z: 46,  y: 6.6 },
-  { id: 'm2', part: 'board', spec: 'M2 × L4.5', x: 62,  z: -2,  y: 6.6 },
-  { id: 'm3', part: 'board', spec: 'M2 × L4.5', x: 164, z: -72, y: 6.6 },
-  { id: 'm4', part: 'board', spec: 'M2 × L2.2', x: -100, z: -100, y: 6.6 },
+  { id: 'm1', part: 'board', spec: 'M2 × L4.5', x: -40, z: 46,  y: 6.6 },
+  { id: 'm2', part: 'board', spec: 'M2 × L4.5', x: 76,  z: 0,   y: 6.6 },
+  { id: 'm3', part: 'board', spec: 'M2 × L4.5', x: -150, z: -20, y: 6.6 },
+  { id: 'm4', part: 'board', spec: 'M2 × L2.2', x: 0,   z: -32, y: 6.6 },
   // Tira trasera — figura 28: «2» M2 × L8.0, «3» M2 × L4.5, «4» M2 × L6.0
-  { id: 'r1', part: 'stripCover', spec: 'M2 × L8.0', x: -166, z: -126, y: 4.2 },
-  { id: 'r2', part: 'stripCover', spec: 'M2 × L8.0', x: 166,  z: -126, y: 4.2 },
-  { id: 'r3', part: 'stripCover', spec: 'M2 × L4.5', x: -56,  z: -127, y: 4.2 },
-  { id: 'r4', part: 'stripCover', spec: 'M2 × L6.0', x: 64,   z: -127, y: 4.2 },
-  // Módulo LCD — figura 30 (desde abajo) y figura 31 (desde arriba)
-  { id: 'l1', part: 'lcd', spec: 'M2.5 × L7', x: -146, z: -113, y: 6.4 },
-  { id: 'l2', part: 'lcd', spec: 'M2 × L3.0', x: -124, z: -121, y: 6.4 },
-  { id: 'l3', part: 'lcd', spec: 'M2.5 × L7', x: 146,  z: -113, y: 6.4 },
-  { id: 'l4', part: 'lcd', spec: 'M2 × L3.0', x: 124,  z: -121, y: 6.4 },
+  { id: 'r1', part: 'stripCover', spec: 'M2 × L8.0', x: -104, z: -129, y: 8.2 },
+  { id: 'r2', part: 'stripCover', spec: 'M2 × L8.0', x: 68,   z: -129, y: 8.2 },
+  { id: 'r3', part: 'stripCover', spec: 'M2 × L4.5', x: -53,  z: -129, y: 8.2 },
+  { id: 'r4', part: 'stripCover', spec: 'M2 × L6.0', x: 34,   z: -129, y: 8.2 },
+  // Módulo LCD — figura 30 (bisagras, desde abajo) y figura 31 (desde arriba)
+  { id: 'l1', part: 'lcd', spec: 'M2.5 × L7', x: -167, z: -126, y: 6.4, where: 'Bisagra izquierda' },
+  { id: 'l2', part: 'lcd', spec: 'M2 × L3.0', x: -167, z: -112, y: 6.4, where: 'Bisagra izquierda' },
+  { id: 'l3', part: 'lcd', spec: 'M2.5 × L7', x: 167,  z: -126, y: 6.4, where: 'Bisagra derecha' },
+  { id: 'l4', part: 'lcd', spec: 'M2 × L3.0', x: 167,  z: -112, y: 6.4, where: 'Bisagra derecha' },
   { id: 'l5', part: 'lcd', spec: 'M2.5 × L7', x: -146, z: -122, y: 0.25, top: true, where: 'Bisagra, bajo la tira trasera' },
   { id: 'l6', part: 'lcd', spec: 'M2.5 × L7', x: 146,  z: -122, y: 0.25, top: true, where: 'Bisagra, bajo la tira trasera' }
 ];
@@ -343,7 +344,7 @@ const PARTS = {
   },
   memShield: {
     zone: 'Por debajo', name: 'Blindaje de memoria', en: 'Memory shielding', page: 39, req: ['batconn'], kind: 'part',
-    desc: 'Lámina negra que cubre las dos ranuras de RAM. Va sin tornillos.',
+    desc: 'Lámina negra cuadrada en el centro, junto al conector de la batería. Cubre las dos ranuras de RAM y va sin tornillos.',
     specs: [['Tornillos', 'Ninguno']],
     steps: [{ type: 'action', anim: 'peel', label: 'Retirar blindaje', text: 'Levanta el blindaje de la memoria desde un borde y retíralo.', tip: 'Guárdalo plano: hay que volver a ponerlo.' }]
   },
@@ -362,7 +363,7 @@ const PARTS = {
   },
   ssdPlateR: {
     zone: 'Por debajo', name: 'Placa del SSD derecho', en: 'SSD plate (right)', page: 33, req: ['batconn'], kind: 'part',
-    desc: 'Disipador de aluminio negro sobre el SSD derecho y la tarjeta Wi-Fi. Lleva una almohadilla térmica por debajo.',
+    desc: 'Chapa negra en forma de L, marcada con «R», junto al ventilador. Cubre el SSD derecho y la tarjeta Wi-Fi, y lleva una almohadilla térmica por debajo.',
     specs: [['Tornillos', '3 × M2 × L4.5']],
     steps: [
       { type: 'screws', text: 'Quita los 3 tornillos M2 × L4.5 de la placa.' },
@@ -392,7 +393,7 @@ const PARTS = {
   },
   ssdPlateL: {
     zone: 'Por debajo', name: 'Placa del SSD izquierdo', en: 'SSD plate (left)', page: 33, req: ['batconn'], kind: 'part',
-    desc: 'Disipador de aluminio sobre la ranura M.2 izquierda. Si tu equipo trae un solo SSD, la ranura puede estar vacía.',
+    desc: 'Chapa negra en forma de L junto al otro ventilador. Cubre la ranura M.2 izquierda y la placa de E/S. Si tu equipo trae un solo SSD, la ranura puede estar vacía.',
     specs: [['Tornillos', '3 × M2 × L4.5']],
     steps: [
       { type: 'screws', text: 'Quita los 3 tornillos M2 × L4.5 de la placa.' },
@@ -427,7 +428,7 @@ const PARTS = {
   },
   speakers: {
     zone: 'Por debajo', name: 'Altavoces', en: 'Speakers', page: 41, req: ['battery'], kind: 'part',
-    desc: 'Dos altavoces en las esquinas frontales, unidos por un mismo cable. El izquierdo queda bajo la batería.',
+    desc: 'Dos altavoces en las esquinas frontales, a los lados de la batería, unidos por un cable rojo y negro que recorre el borde frontal.',
     specs: [['Tornillos', 'Ninguno (gomas de posicionamiento)']],
     steps: [{ type: 'action', anim: 'lift', label: 'Retirar altavoces', text: 'Desconecta el cable de los altavoces de la placa, sácalo de sus guías y levanta los altavoces.' }]
   },
@@ -665,7 +666,7 @@ const MAT = {
   gold: M(0xd8ab4c, 0.28, 1),
   white: M(0xe9e6df, 0.55, 0),
   fpc: M(0xc98a2b, 0.5, 0.2),
-  pcbEdge: M(0x1a2a44, 0.6, 0.1),
+  pcbEdge: M(0x1d4f97, 0.6, 0.1),
   ramEdge: M(0x0d4a32, 0.6, 0.1),
   die: M(0x2b2f36, 0.12, 0.6),
   screwBlack: M(0x2b2e33, 0.38, 0.85),
@@ -678,10 +679,10 @@ const MAT = {
 function pcbTexture(w, h, seed) {
   return canvasTex(w, h, (g, W, H) => {
     const r = rng(seed);
-    g.fillStyle = '#1c3150'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1f5aae'; g.fillRect(0, 0, W, H);
     g.globalAlpha = 0.55;
     for (let i = 0; i < 260; i++) {
-      g.strokeStyle = r() > 0.5 ? '#2a4a74' : '#25426a'; g.lineWidth = 1 + r() * 2;
+      g.strokeStyle = r() > 0.5 ? '#3170c9' : '#2a66bd'; g.lineWidth = 1 + r() * 2;
       let x = r() * W, y = r() * H; g.beginPath(); g.moveTo(x, y);
       for (let k = 0; k < 4; k++) { if (r() > 0.5) x += (r() - 0.5) * 180; else y += (r() - 0.5) * 180; if (r() > 0.7) { x += 30; y += 30; } g.lineTo(x, y); }
       g.stroke();
@@ -699,8 +700,8 @@ function pcbTexture(w, h, seed) {
   });
 }
 const batteryTex = canvasTex(1200, 260, (g, W, H) => {
-  g.fillStyle = '#2b2f33'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#3a3f44'; g.fillRect(16, 14, W - 32, H - 28);
+  g.fillStyle = '#1c1e20'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#232528'; g.fillRect(16, 14, W - 32, H - 28);
   g.fillStyle = '#e6e8ea';
   g.font = '700 26px Arial, sans-serif'; g.fillText('Li-ion Polymer Battery Pack', 46, 62);
   g.font = '500 20px monospace'; g.fillText('15.36V  5210mAh  80Wh', 46, 98); g.fillText('4 cells · Rechargeable', 46, 126);
@@ -788,6 +789,8 @@ scene.add(matMesh);
    CONSTRUCCIÓN DEL EQUIPO
    ========================================================= */
 const W = 356, D = 264;
+// puertos traseros, de +x a −x (vista boca abajo): DC-in, USB-A, HDMI, USB-A, USB-A, USB-C, RJ45
+const REAR_PORTS = [{ x: 48, w: 11, h: 4.5 }, { x: 21, w: 13, h: 5.5, blue: true }, { x: 0, w: 15, h: 6 }, { x: -23, w: 13, h: 5.5, blue: true }, { x: -42, w: 13, h: 5.5, blue: true }, { x: -62, w: 9, h: 3.2 }, { x: -86, w: 16, h: 12 }];
 const laptop = new THREE.Group(); scene.add(laptop);
 const groups = {};
 function partGroup(id, parent) { const g = new THREE.Group(); g.userData.partId = id; groups[id] = g; (parent || laptop).add(g); return g; }
@@ -797,15 +800,14 @@ function partGroup(id, parent) { const g = new THREE.Group(); g.userData.partId 
   const g = partGroup('upperCase');
   const outer = roundRect(W, D, 16);
   outer.holes.push(rrPath(W - 7, D - 7, 13, 0, 0));
-  g.add(slab(outer, 18, MAT.chassis, 2));
+  g.add(slab(outer, 18, M(0x232527, 0.7, 0.2, { envMapIntensity: 0.4 }), 2));
   g.add(slab(roundRect(W, D, 16), 2, MAT.chassis, 0));
-  g.add(slab(roundRect(W - 8, D - 8, 12), 0.6, M(0x2b2f33, 0.75, 0.2), 2));
+  g.add(slab(roundRect(W - 8, D - 8, 12), 0.6, M(0x141517, 0.8, 0.1), 2));
   // puertos traseros (vistos desde atrás): USB-C, LAN, HDMI, USB-A, USB-A, DC-in
-  const rear = [[-62, 9, 3.2], [-38, 16, 12], [-14, 15, 6], [10, 13, 5.5], [32, 13, 5.5], [56, 11, 4.5]];
-  rear.forEach(([x, w, h]) => { g.add(box(w, h, 2, MAT.port, x, 11 - h / 2, -131.4)); g.add(box(w * 0.6, h * 0.25, 1.4, MAT.steel, x, 11 - h * 0.1, -131)); });
+  REAR_PORTS.forEach(p => { g.add(box(p.w + 1, p.h + 1, 2, MAT.port, p.x, 6.1, -131.4)); });
   // laterales: (normal izquierda = +x de servicio) USB-C + audio ; (normal derecha) USB-A + obturador
-  g.add(box(2, 3.2, 9, MAT.port, 177.4, 9.4, -60)); { const j = cyl(1.8, 2, MAT.port, 177.4, 10, -40, 16); j.rotation.z = Math.PI / 2; g.add(j); }
-  g.add(box(2, 5.5, 13, MAT.port, -177.4, 8.2, -50)); g.add(box(2, 2.4, 7, MAT.steel, -177.6, 9.8, -28));
+  g.add(box(2, 3.4, 9.5, MAT.port, 177.4, 6.3, 1));
+  g.add(box(2, 6.2, 13.5, MAT.port, -177.4, 6.3, 4)); g.add(box(2, 2.4, 7, MAT.steel, -177.6, 8, 32));
   // rejillas de salida traseras y laterales
   const vmat = M(0xffffff, 0.7, 0.2, { map: ventTex });
   [-132, 132].forEach(x => g.add(box(70, 12, 1, vmat, x * 0.9, 5, -131.8)));
@@ -892,52 +894,87 @@ function buildKeyboard(t) {
   });
 }
 
-// Placa madre (con CPU, GPU y pila CMOS montadas)
+// Etiquetas blancas con código QR (como las de las placas reales)
+function stickerTex(seed, lines) {
+  return canvasTex(256, 128, (g, Wd, Hd) => {
+    g.fillStyle = '#f2f2ee'; g.fillRect(0, 0, Wd, Hd);
+    const r = rng(seed);
+    g.fillStyle = '#1b1b1b';
+    for (let i = 0; i < 15; i++) for (let j = 0; j < 15; j++) if (r() > 0.5 || (i < 4 && j < 4) || (i > 10 && j < 4) || (i < 4 && j > 10)) g.fillRect(150 + i * 6.4, 18 + j * 6.4, 6, 6);
+    g.font = '600 15px monospace';
+    (lines || ['A1Z2V001', 'FCC ID 3A', 'Made in China']).forEach((t, i) => g.fillText(t, 12, 36 + i * 24));
+  });
+}
+function sticker(parent, tex, w, d, x, y, z, rot) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M(0xffffff, 0.7, 0, { map: tex }));
+  m.rotation.x = -Math.PI / 2; m.rotation.z = rot || 0; m.position.set(x, y, z); m.receiveShadow = true;
+  parent.add(m); return m;
+}
+// Forma poligonal en el plano XZ (lista de [x, z]) → THREE.Shape (y de la forma = -z)
+function polyShape(pts) {
+  const s = new THREE.Shape();
+  pts.forEach(([x, z], i) => (i ? s.lineTo(x, -z) : s.moveTo(x, -z)));
+  s.closePath();
+  return s;
+}
+
+// Placa madre azul (con CPU, GPU, puertos traseros y la placa USB-C lateral)
 (function board() {
   const g = partGroup('board');
-  const tex = pcbTexture(1024, 560, 11);
-  const shape = new THREE.Shape();
-  shape.moveTo(-140, 128); shape.lineTo(170, 128); shape.lineTo(170, -52); shape.lineTo(-140, -52); shape.closePath();
+  const tex = pcbTexture(1280, 720, 11);
+  const shape = polyShape([[-160, -130], [160, -130], [160, 52], [-160, 52]]);
   const geo = new THREE.ExtrudeGeometry(shape, { depth: 1.6, bevelEnabled: false });
   geo.rotateX(-Math.PI / 2);
-  planarUV(geo, -140, -128, 310, 180);
-  const mesh = new THREE.Mesh(geo, [M(0xffffff, 0.55, 0.15, { map: tex }), MAT.pcbEdge]);
+  planarUV(geo, -160, -130, 320, 182);
+  const mesh = new THREE.Mesh(geo, [M(0xffffff, 0.5, 0.12, { map: tex }), MAT.pcbEdge]);
   mesh.position.y = 5; mesh.receiveShadow = true; mesh.castShadow = true;
   g.add(mesh);
-  g.add(box(10, 3, 6, MAT.black, -70, 6.6, -28));
-  g.add(box(9, 3, 6, MAT.black, 70, 6.6, -10));
-  g.add(box(14, 6, 12, MAT.port, 0, 2.6, -124));
-  g.add(box(16, 2.4, 4, MAT.black, -40, 6.6, 44));
-  const plugs = [[-120, -40], [30, 40], [120, 30], [-10, -118]].map(([x, z]) => { const p = box(9, 2.4, 4, MAT.white, x, 6.6, z); g.add(p); return p; });
+  // puertos traseros vistos desde dentro (como en la foto): DC, USB-A, HDMI, USB-A, USB-A, USB-C, RJ45
+  REAR_PORTS.forEach(p => {
+    g.add(box(p.w, p.h, 11, MAT.steel, p.x, 6.6, -126));
+    if (p.blue) g.add(box(p.w * 0.6, 1.2, 1, M(0x2a5bd7, 0.5, 0.1), p.x, 6.6 + p.h * 0.45, -131.6));
+  });
+  // zócalos de ventiladores, batería y otros conectores
+  g.add(box(10, 3, 6, MAT.white, 84, 6.6, -14));
+  g.add(box(9, 3, 6, MAT.white, -86, 6.6, -4));
+  g.add(box(16, 2.4, 5, MAT.black, -34, 6.6, 26));
+  // condensadores morados y bobinas
+  [[-62, -116], [100, -40], [-146, 22]].forEach(([x, z]) => { g.add(cyl(3.2, 5, M(0xb48ad6, 0.4, 0.3), x, 6.6, z, 20)); g.add(cyl(3.2, 0.6, MAT.alu, x, 11.6, z, 20)); });
+  [[-10, 30], [-58, 34], [-100, 40], [60, 46]].forEach(([x, z]) => g.add(box(6, 3.5, 6, M(0x2b2d30, 0.6, 0.3), x, 6.6, z)));
+  // placa USB-C lateral (lado de la placa SSD «R»)
+  g.add(topBox(24, 1.4, 30, MAT.pcbEdge, pcbTexture(256, 320, 4), 164, 5, 1));
+  g.add(box(6, 3.2, 9, MAT.steel, 173, 6.4, 1));
+  const plugs = [[-140, 40], [50, 46], [140, -40], [-120, 8]].map(([x, z]) => { const p = box(9, 2.4, 4, MAT.white, x, 6.6, z); g.add(p); return p; });
   g.userData.plugs = plugs;
 })();
 
 (function chips() {
   const cpu = partGroup('cpu', groups.board);
-  cpu.add(box(35, 1.2, 35, M(0x1f5e3a, 0.5, 0.1), -35, 6.6, -80));
-  cpu.add(box(10, 0.7, 14, MAT.die, -40, 7.8, -82));
-  cpu.add(box(8, 0.7, 12, MAT.die, -28, 7.8, -82));
+  cpu.add(box(35, 1.2, 35, M(0x1f5e3a, 0.5, 0.1), -47, 6.6, -13));
+  cpu.add(box(10, 0.7, 14, MAT.die, -52, 7.8, -15));
+  cpu.add(box(8, 0.7, 12, MAT.die, -40, 7.8, -15));
   const gpu = partGroup('gpu', groups.board);
-  gpu.add(box(40, 1.2, 40, M(0x1f5e3a, 0.5, 0.1), 45, 6.6, -80));
-  gpu.add(box(18, 0.8, 16, MAT.die, 45, 7.8, -80));
-  [[22, -100], [68, -100], [22, -60], [68, -60]].forEach(([x, z]) => gpu.add(box(12, 1.2, 10, MAT.blackMatte, x, 6.6, z)));
+  gpu.add(box(40, 1.2, 40, M(0x1f5e3a, 0.5, 0.1), 20, 6.6, -80));
+  gpu.add(box(18, 0.8, 16, MAT.die, 20, 7.8, -80));
+  [[-6, -98], [46, -98], [-6, -62], [46, -62]].forEach(([x, z]) => gpu.add(box(12, 1.2, 10, MAT.blackMatte, x, 6.6, z)));
   cpu.visible = false; gpu.visible = false;
 })();
 
-// Placa de E/S (lateral)
+// Placa de E/S (USB-A lateral, bajo la placa SSD izquierda)
 (function ioboard() {
   const g = partGroup('ioboard');
-  const pcb = topBox(28, 1.5, 50, MAT.pcbEdge, pcbTexture(256, 420, 5), -158, 5, 1);
-  g.add(pcb);
-  g.add(box(6, 5.5, 13, MAT.alu, -171, 6.5, -50 + 50));
-  const cable = box(18, 0.2, 9, MAT.fpc, -134, 6.7, 6);
+  g.add(topBox(26, 1.5, 36, MAT.pcbEdge, pcbTexture(256, 360, 5), -163, 5, 4));
+  g.add(box(13, 5.8, 13, MAT.steel, -170, 6.5, 4));
+  g.add(box(8, 1.2, 1, M(0x2a5bd7, 0.5, 0.1), -176.4, 9.4, 4));
+  g.add(cyl(3, 5, M(0xb48ad6, 0.4, 0.3), -156, 6.5, 16, 20));
+  const cable = box(16, 0.2, 9, MAT.fpc, -142, 6.7, 2);
   g.add(cable); g.userData.cable = cable;
 })();
 
 // Soporte DC-in
 (function dcin() {
   const g = partGroup('dcin');
-  g.add(box(42, 0.8, 12, MAT.steel, 0, 8.6, -119));
+  g.add(box(30, 0.8, 12, MAT.steel, 48, 11.2, -118));
 })();
 
 // Cable del touchpad (bajo la batería)
@@ -947,41 +984,45 @@ function buildKeyboard(t) {
   g.add(box(13, 1.2, 4, MAT.white, 40, 2.6, 92));
 })();
 
-// Módulo térmico
+// Módulo térmico: todo pintado de negro, con heatpipes en S y aletas traseras y laterales
 const fanBlades = [];
 (function thermal() {
   const g = partGroup('thermal');
+  const HEAT = M(0x0b0c0d, 0.8, 0.1, { envMapIntensity: 0.3 });
   function fan(cx, cz, R) {
     const f = new THREE.Group(); f.position.set(cx, 6.6, cz);
     const disk = new THREE.Shape(); disk.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
     f.add(slab(disk, 1, MAT.black, 0));
     const ring = new THREE.Shape(); ring.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
     const hole = new THREE.Path(); hole.absarc(0, 0, R + 1.5, 0, Math.PI * 2, true); ring.holes.push(hole);
-    f.add(slab(ring, 10.5, MAT.black, 0));
-    const top = new THREE.Shape(); top.absarc(0, 0, R + 3, 0, Math.PI * 2, false);
-    const open = new THREE.Path(); open.absarc(0, 0, R * 0.72, 0, Math.PI * 2, true); top.holes.push(open);
-    f.add(slab(top, 0.8, M(0x101214, 0.35, 0.3), 10.5));
+    f.add(slab(ring, 10.5, HEAT, 0));
+    // tapa superior negra con la boca de entrada
+    const top = new THREE.Shape(); top.absarc(0, 0, R + 5, 0, Math.PI * 2, false);
+    const open = new THREE.Path(); open.absarc(0, 0, R * 0.66, 0, Math.PI * 2, true); top.holes.push(open);
+    f.add(slab(top, 0.8, M(0x0c0d0e, 0.7, 0.12), 10.5));
+    // remaches redondos y cuadros de cobre de la tapa
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.3; f.add(cyl(1.6, 0.6, M(0x0e0f10, 0.4, 0.4), Math.cos(a) * R * 0.85, 11.3, Math.sin(a) * R * 0.85, 12)); }
+    f.add(box(5, 0.1, 5, MAT.copper, R * 0.5, 11.3, R * 0.62));
     const blades = new THREE.Group(); blades.position.y = 1;
-    blades.add(cyl(R * 0.34, 8.5, M(0x1a1c1f, 0.4, 0.1), 0, 0, 0));
-    blades.add(cyl(R * 0.22, 8.8, M(0x8a8f95, 0.3, 0.8), 0, 0, 0));
-    const bladeMat = M(0x16181a, 0.45, 0.05);
-    for (let i = 0; i < 41; i++) {
-      const geo = new THREE.BoxGeometry(R * 0.62, 7.8, 0.45); geo.translate(R * 0.31, 0, 0);
+    blades.add(cyl(R * 0.36, 8.5, M(0x1c1d20, 0.45, 0.2), 0, 0, 0));
+    const bladeMat = M(0x2c2e31, 0.5, 0.1);
+    for (let i = 0; i < 49; i++) {
+      const geo = new THREE.BoxGeometry(R * 0.6, 7.8, 0.35); geo.translate(R * 0.3, 0, 0);
       const b = new THREE.Mesh(geo, bladeMat);
-      const a = (i / 41) * Math.PI * 2;
-      b.position.set(Math.cos(a) * R * 0.34, 4.2, Math.sin(a) * R * 0.34);
-      b.rotation.y = -a - 0.55;
+      const a = (i / 49) * Math.PI * 2;
+      b.position.set(Math.cos(a) * R * 0.36, 4.2, Math.sin(a) * R * 0.36);
+      b.rotation.y = -a - 0.75;
       blades.add(b);
     }
     f.add(blades); fanBlades.push(blades);
     return f;
   }
-  g.add(fan(-110, -72, 38));
-  g.add(fan(116, -55, 40));
+  g.add(fan(117, -66, 38));
+  g.add(fan(-122, -60, 38));
   function fins(a0, a1, c, depth, axis) {
     const plate = new THREE.BoxGeometry(axis === 'x' ? 0.25 : depth, 10.6, axis === 'x' ? depth : 0.25);
-    const n = Math.floor(Math.abs(a1 - a0) / 1.3);
-    const inst = new THREE.InstancedMesh(plate, M(0xc5cad0, 0.3, 1), n);
+    const n = Math.floor(Math.abs(a1 - a0) / 1.2);
+    const inst = new THREE.InstancedMesh(plate, M(0x111213, 0.7, 0.2, { envMapIntensity: 0.4 }), n);
     const m4 = new THREE.Matrix4();
     for (let i = 0; i < n; i++) {
       const t = a0 + (a1 - a0) * (i / (n - 1));
@@ -991,49 +1032,56 @@ const fanBlades = [];
     inst.castShadow = true; inst.receiveShadow = true;
     return inst;
   }
-  g.add(fins(-158, -64, -120, 14, 'x'));
-  g.add(fins(72, 160, -116, 14, 'x'));
-  g.add(fins(-40, -8, 164, 12, 'z'));
-  g.add(box(44, 3, 42, MAT.copper, -35, 8.6, -81));
-  g.add(box(52, 3, 50, MAT.copper, 45, 8.6, -80));
+  // aletas traseras (junto a las bisagras) y laterales
+  g.add(fins(76, 157, -121, 14, 'x'));
+  g.add(fins(-82, -160, -121, 14, 'x'));
+  g.add(fins(-104, -30, 169, 12, 'z'));
+  g.add(fins(-100, -30, -171, 10, 'z'));
+  // tapas de las aletas con cinta negra
+  [[116, -121, 82, 15], [-121, -121, 80, 15]].forEach(([x, z, w, d]) => g.add(box(w, 0.6, d, M(0x0f1011, 0.85, 0.1), x, 17.2, z)));
+  // placas de contacto: procesador (1–2) y gráfica (3–6)
+  const cpuPlate = slab(roundRect(66, 66, 10), 2.6, HEAT, 8.8); cpuPlate.position.set(-47.5, 8.8, -13); g.add(cpuPlate);
+  const gpuPlate = slab(roundRect(92, 66, 8), 2.6, HEAT, 8.8); gpuPlate.position.set(20.5, 8.8, -80); g.add(gpuPlate);
+  sticker(g, stickerTex(31, ['A1Z2V001FT8', 'FCC2 3A 18A', 'Made in China']), 22, 11, -40, 11.45, 8);
+  // textos grabados de la placa de la gráfica
+  const gtxt = canvasTex(512, 256, (c, Wc, Hc) => { c.fillStyle = '#000'; c.fillRect(0, 0, Wc, Hc); c.fillStyle = '#fff'; c.font = '700 60px Arial, sans-serif'; c.fillText('Y560P AMD', 40, 110); c.font = '700 44px Arial'; c.fillText('3', 40, 220); c.fillText('6', 440, 60); });
+  const gt = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), M(0x000000, 0.6, 0, { transparent: true, opacity: 0.22, alphaMap: gtxt }));
+  gt.rotation.x = -Math.PI / 2; gt.position.set(20, 11.45, -80); g.add(gt);
+  // heatpipes en S (negros)
   const pipe = (pts, r) => {
-    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 12.2 / 0.62, p[1])), false, 'centripetal');
-    const geo = new THREE.TubeGeometry(curve, 120, r || 3, 14, false);
-    geo.scale(1, 0.62, 1);
-    const m = new THREE.Mesh(geo, MAT.copper); m.castShadow = true; m.receiveShadow = true;
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 12.6 / 0.6, p[1])), false, 'centripetal');
+    const geo = new THREE.TubeGeometry(curve, 160, r || 3.4, 14, false);
+    geo.scale(1, 0.6, 1);
+    const m = new THREE.Mesh(geo, HEAT); m.castShadow = true; m.receiveShadow = true;
     return m;
   };
-  g.add(pipe([[-150, -118], [-100, -118], [-62, -106], [-40, -90], [0, -86], [40, -88], [80, -108], [150, -112]]));
-  g.add(pipe([[-140, -112], [-90, -110], [-55, -86], [-30, -72], [10, -72], [50, -70], [92, -96], [140, -108]]));
-  g.add(pipe([[-60, -96], [-35, -95], [10, -92], [45, -96], [80, -116], [120, -118]], 2.6));
-  g.add(pipe([[20, -64], [60, -64], [100, -60], [140, -40], [162, -30]], 2.6));
-  const spring = M(0x2a2d31, 0.35, 0.9);
-  [[[-56, -101], [-14, -101]], [[-14, -101], [-35, -57]], [[-56, -101], [-35, -57]], [[18, -106], [72, -106]], [[72, -106], [45, -50]], [[18, -106], [45, -50]]].forEach(([a, b]) => {
-    const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
-    const m = box(L, 0.8, 5, spring, (a[0] + b[0]) / 2, 11.8, (a[1] + b[1]) / 2);
-    m.rotation.y = -Math.atan2(dz, dx); g.add(m);
-  });
-  SCREWS.filter(s => s.captive).forEach(s => g.add(box(8, 0.8, 8, spring, s.x, 11.8, s.z)));
-  const plugs = [box(9, 2.6, 5, MAT.white, -70, 9.6, -28), box(8, 2.6, 5, MAT.white, 70, 9.6, -10)];
+  g.add(pipe([[169, -40], [169, -110], [145, -121], [92, -121], [72, -108], [55, -84], [34, -58], [4, -46], [-28, -38], [-66, -46], [-86, -76], [-106, -112], [-140, -121], [-171, -108], [-171, -40]]));
+  g.add(pipe([[161, -40], [161, -104], [138, -113], [96, -113], [78, -100], [62, -76], [40, -50], [8, -38], [-28, -30], [-60, -36], [-80, -66], [-100, -104], [-136, -113], [-163, -102], [-163, -40]]));
+  g.add(pipe([[-17, -36], [-17, 8], [-30, 18], [-62, 18], [-80, 4], [-78, -30]], 3));
+  g.add(pipe([[64, -112], [44, -92], [20, -70], [-6, -56]], 3));
+  // cintas negras sobre los heatpipes
+  [[46, -60], [-24, -36], [-92, -84], [140, -113]].forEach(([x, z]) => g.add(box(9, 0.3, 9, M(0x0d0e0f, 0.9, 0), x, 13.9, z)));
+  SCREWS.filter(s => s.captive).forEach(s => g.add(cyl(3.4, 0.8, HEAT, s.x, 11.6, s.z, 16)));
+  const plugs = [box(9, 2.6, 5, MAT.white, 84, 9.6, -14), box(8, 2.6, 5, MAT.white, -86, 9.6, -4)];
   plugs.forEach(p => g.add(p));
   g.userData.plugs = plugs;
-  SCREWS.filter(s => s.part === 'thermal' && !s.captive).forEach(s => g.add(box(9, 11.2, 9, MAT.black, s.x, 6.6, s.z)));
-  g.add(box(30, 1, 8, M(0x8e969c, 0.9, 0), 45, 7.8, -52));
+  SCREWS.filter(s => s.part === 'thermal' && !s.captive).forEach(s => g.add(box(8, 11.2, 8, HEAT, s.x, 6.6, s.z)));
 })();
 
-// Blindaje de memoria
+// Blindaje de memoria (cuadrado negro del centro)
 (function memShield() {
   const g = partGroup('memShield');
-  const pivot = new THREE.Group(); pivot.position.set(-35, 12.2, -8); g.add(pivot); g.userData.pivot = pivot;
-  pivot.add(topBox(80, 0.45, 76, MAT.blackMatte, shieldTex, 40, 0, 0));
+  const pivot = new THREE.Group(); pivot.position.set(-15, 12.2, -3); g.add(pivot); g.userData.pivot = pivot;
+  pivot.add(topBox(86, 0.45, 84, MAT.blackMatte, shieldTex, 43, 0, 0));
+  sticker(pivot, stickerTex(17, ['AM1ZV000300', 'CN 0A1A5', '101 0BC3']), 24, 12, 70, 0.47, -30);
 })();
 
 function ramModule(id, z, facing) {
   const g = partGroup(id);
-  const slotZ = z + facing * 17;
-  g.add(box(72, 3, 6, MAT.black, 5, 6.6, slotZ));
-  [-32, 42].forEach(x => g.add(box(3, 4.5, 5, MAT.alu, x, 6.6, slotZ - facing * 9)));
-  const pivot = new THREE.Group(); pivot.position.set(5, 8.6, slotZ); g.add(pivot);
+  const X = 28, slotZ = z + facing * 17;
+  g.add(box(72, 3, 6, MAT.black, X, 6.6, slotZ));
+  [X - 37, X + 37].forEach(x => g.add(box(3, 4.5, 5, MAT.alu, x, 6.6, slotZ - facing * 9)));
+  const pivot = new THREE.Group(); pivot.position.set(X, 8.6, slotZ); g.add(pivot);
   const pcb = topBox(69.6, 1, 30, MAT.ramEdge, ramTex, 0, 0, -facing * 15);
   if (facing > 0) pcb.rotation.y = Math.PI;
   pivot.add(pcb);
@@ -1053,74 +1101,97 @@ function ssd(id, x0, z, dir) {
   [12, 34, 56].forEach(o => pivot.add(box(14, 1.1, 14, MAT.blackMatte, dir * (o + 8), 0.9, 0)));
   g.userData.pivot = pivot; g.userData.dir = dir; g.userData.home0x = x0;
 }
-ssd('ssdR', 56, 40, 1);
-ssd('ssdL', -76, 11, -1);
-function plate(id, cx, cz, w, d) {
-  const g = partGroup(id);
-  g.add(slab(roundRect(w, d, 3), 1.6, MAT.anodized, 12));
-  for (let i = 0; i < Math.floor(w / 4) - 2; i++) g.add(box(1.4, 1.1, d - 12, MAT.anodized, -w / 2 + 6 + i * 4, 13.6, 0));
-  g.add(box(w - 6, 0.6, d - 6, M(0x7d8b96, 0.9, 0), 0, 11.4, 0));
-  g.children.forEach(c => { c.position.x += cx; c.position.z += cz; });
-}
-plate('ssdPlateR', 110, 31, 112, 48);
-plate('ssdPlateL', -110, 12, 104, 40);
+ssd('ssdR', 82, 31, 1);
+ssd('ssdL', -82, 41, -1);
 
+// Placas de los SSD: chapa negra en L con nervios en «H», etiqueta y cinta plateada
+function plate(id, pts, ribs, label, tape) {
+  const g = partGroup(id);
+  const PL = M(0x0f1011, 0.75, 0.15, { envMapIntensity: 0.35 });
+  g.add(slab(polyShape(pts), 1.4, PL, 12));
+  ribs.forEach(([x, z, w, d]) => g.add(box(w, 0.5, d, M(0x17181a, 0.55, 0.25), x, 13.4, z)));
+  sticker(g, stickerTex(label[0], ['ATZL3A0H1', '0A 1AD 005', 'M2x4.5']), 22, 11, label[1], 13.45, label[2]);
+  g.add(box(tape[2], 0.15, tape[3], M(0xc9cdd1, 0.35, 0.9), tape[0], 13.4, tape[1]));
+  const mark = canvasTex(256, 64, (c, Wc, Hc) => { c.fillStyle = '#000'; c.fillRect(0, 0, Wc, Hc); c.fillStyle = '#fff'; c.font = '700 40px Arial'; c.fillText('M2X4.5 ▲', 10, 46); });
+  SCREWS.filter(s => s.part === id).forEach(s => {
+    const t = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5), M(0x000000, 0.6, 0, { transparent: true, opacity: 0.35, alphaMap: mark }));
+    t.rotation.x = -Math.PI / 2; t.position.set(s.x + (s.x > 0 ? -10 : 10), 13.42, s.z + (s.z > 0 ? -5 : 5)); g.add(t);
+  });
+}
+plate('ssdPlateR', [[76, 47], [170, 47], [170, 16], [156, 16], [156, -22], [89, -22], [89, 16], [76, 16]],
+  [[105, 31, 2, 24], [140, 31, 2, 24], [122, 31, 34, 2], [110, -3, 2, 30], [136, -3, 2, 30], [123, -3, 26, 2]], [5, 152, 38], [84, 31, 6, 26]);
+plate('ssdPlateL', [[-66, 54], [-166, 54], [-166, -12], [-111, -12], [-111, 27], [-66, 27]],
+  [[-90, 41, 2, 22], [-130, 41, 2, 22], [-110, 41, 40, 2], [-130, 8, 2, 30], [-150, 8, 2, 30], [-140, 8, 20, 2]], [9, -148, 46], [-72, 40, 6, 24]);
+
+// Wi-Fi (bajo la parte estrecha de la placa «R»)
 (function wifi() {
   const g = partGroup('wifi');
-  g.add(box(26, 3, 4, MAT.black, 150, 6.6, 8));
-  const card = topBox(22, 0.8, 30, M(0x1d3a2b, 0.5, 0.1), wifiTex, 150, 7.6, 25);
+  const cx = 122, cz = -2;
+  g.add(box(26, 3, 4, MAT.black, cx, 6.6, cz - 17));
+  const card = topBox(22, 0.8, 30, M(0x1d3a2b, 0.5, 0.1), wifiTex, cx, 7.6, cz);
   g.add(card);
-  const ant = [cyl(1.6, 1.6, MAT.gold, 144, 8.4, 14, 16), cyl(1.6, 1.6, MAT.gold, 156, 8.4, 14, 16)];
+  const ant = [cyl(1.6, 1.6, MAT.gold, cx - 6, 8.4, cz - 11, 16), cyl(1.6, 1.6, MAT.gold, cx + 6, 8.4, cz - 11, 16)];
   ant.forEach(a => g.add(a));
   const wire = (x, mat) => {
-    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(x, 10.2, 14), new THREE.Vector3(x, 10.5, 0), new THREE.Vector3(x + 6, 10, -10), new THREE.Vector3(166, 9, -100), new THREE.Vector3(150, 8, -126)]);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(x, 10.2, cz - 11), new THREE.Vector3(x + 4, 10.5, cz - 24), new THREE.Vector3(158, 10, -40), new THREE.Vector3(166, 9, -100), new THREE.Vector3(160, 8, -128)]);
     const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 50, 0.7, 8, false), mat); m.castShadow = true; return m;
   };
-  const w1 = wire(144, M(0x222222, 0.5, 0)), w2 = wire(156, M(0xb9bcbf, 0.5, 0));
+  const w1 = wire(cx - 6, M(0x222222, 0.5, 0)), w2 = wire(cx + 6, M(0xb9bcbf, 0.5, 0));
   g.add(w1); g.add(w2);
   g.userData.ant = ant; g.userData.antWires = [w1, w2]; g.userData.card = card; g.userData.cardHome = card.position.clone();
 })();
 
 (function cmos() {
   const g = partGroup('cmos', groups.board);
-  g.add(cyl(10, 1.2, M(0x1c1d20, 0.6, 0), -110, 6.6, 12, 40));
-  g.add(cyl(7.5, 0.2, MAT.nickel, -110, 7.8, 12, 40));
-  g.add(box(6, 1.6, 4, MAT.white, -88, 6.6, 28));
+  g.add(cyl(10, 1.2, M(0x1c1d20, 0.6, 0), -125, 6.6, 40, 40));
+  g.add(cyl(7.5, 0.2, MAT.nickel, -125, 7.8, 40, 40));
+  g.add(box(6, 1.6, 4, MAT.white, -104, 6.6, 46));
 })();
 
+// Batería de 80 Wh a todo lo ancho del borde frontal
 (function battery() {
   const g = partGroup('battery');
-  const body = slab(roundRect(296, 64, 6), 11, M(0x2b2f33, 0.55, 0.2), 2);
-  body.position.x = -20; body.position.z = 90;
+  const body = slab(roundRect(298, 70, 5), 11, M(0x191a1c, 0.55, 0.15), 2);
+  body.position.set(0, 2, 91);
   g.add(body);
-  const label = new THREE.Mesh(new THREE.PlaneGeometry(286, 58), M(0xffffff, 0.6, 0, { map: batteryTex }));
-  label.rotation.x = -Math.PI / 2; label.position.set(-20, 13.05, 90); label.receiveShadow = true;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(292, 64), M(0xffffff, 0.55, 0.05, { map: batteryTex }));
+  label.rotation.x = -Math.PI / 2; label.position.set(0, 13.05, 91); label.receiveShadow = true;
   g.add(label);
   SCREWS.filter(s => s.part === 'battery').forEach(s => g.add(box(9, 0.3, 9, MAT.alu, s.x, 13, s.z)));
-  [MAT.wireRed, MAT.wireRed, MAT.wireYellow, MAT.wireBlack, MAT.wireBlack].forEach((m, i) => g.add(box(1.1, 1.1, 9, m, -43.2 + i * 1.6, 6.8, 54)));
+  // cable de la batería hacia el conector
+  const cols = [MAT.wireRed, MAT.wireRed, MAT.wireYellow, M(0x2e8b57, 0.5, 0), MAT.wireBlack, MAT.wireBlack];
+  cols.forEach((m, i) => {
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(-17 + i * 1.3, 9, 56), new THREE.Vector3(-20 + i * 1.3, 9.5, 44), new THREE.Vector3(-36 + i * 1.3, 9, 32)]);
+    const t = new THREE.Mesh(new THREE.TubeGeometry(c, 20, 0.55, 6, false), m); t.castShadow = true; g.add(t);
+  });
 })();
 
 (function batconn() {
   const g = partGroup('batconn');
-  g.add(box(14, 3.2, 6, MAT.white, -40, 6.6, 47));
-  g.add(box(14.4, 0.6, 6.4, MAT.alu, -40, 9.8, 47));
+  g.add(box(14, 3.2, 6, M(0x15161a, 0.5, 0.1), -34, 6.6, 29));
+  g.add(box(14.4, 0.6, 6.4, MAT.alu, -34, 9.8, 29));
 })();
 
+// Altavoces en las esquinas frontales + cable rojo y negro trenzado por el borde
 (function speakers() {
   const g = partGroup('speakers');
-  g.add(box(30, 9, 46, MAT.black, -155, 2.6, 96));
-  g.add(box(30, 9, 46, MAT.black, 154, 2.6, 96));
-  [[-155, 96], [154, 96]].forEach(([x, z]) => g.add(cyl(9, 0.4, M(0x2c2f33, 0.8, 0), x, 11.6, z, 30)));
-  g.add(box(2, 1, 60, MAT.wireRed, 146, 3, 40));
+  [[162.5, 93], [-163, 96]].forEach(([x, z]) => {
+    g.add(box(19, 9, 59, M(0x111214, 0.6, 0.1), x, 2.6, z));
+    g.add(box(15, 0.8, 10, M(0x5b5e62, 0.95, 0), x, 11.6, z + 22));
+    g.add(box(15, 0.8, 10, M(0x5b5e62, 0.95, 0), x, 11.6, z - 22));
+    g.add(box(10, 1, 18, MAT.steel, x, 11.6, z));
+  });
+  const w = new THREE.CatmullRomCurve3([new THREE.Vector3(-160, 4, 128), new THREE.Vector3(0, 4, 129), new THREE.Vector3(160, 4, 128), new THREE.Vector3(170, 4, 70), new THREE.Vector3(166, 6, 54)]);
+  [MAT.wireRed, MAT.wireBlack].forEach((m, i) => { const t = new THREE.Mesh(new THREE.TubeGeometry(w, 80, 0.6, 6, false), m); t.position.z = i * 1.2; g.add(t); });
 })();
 
 // Tira trasera (strip cover): cintas y tornillos por dentro, cuerpo e iconos por arriba
 (function stripCover() {
   const g = partGroup('stripCover');
   const tapeMat = M(0xd9a441, 0.4, 0, { transparent: true, opacity: 0.7 });
-  const tapes = [box(16, 0.08, 10, tapeMat, -30, 2.62, -126), box(16, 0.08, 10, tapeMat, 30, 2.62, -126)];
+  const tapes = [box(12, 0.08, 10, tapeMat, -23, 12.15, -126), box(14, 0.08, 10, tapeMat, 0, 12.65, -126)];
   tapes.forEach(x => g.add(x)); g.userData.tapes = tapes;
-  SCREWS.filter(s => s.part === 'stripCover').forEach(s => g.add(box(7, 1.6, 7, MAT.chassis, s.x, 2.6, s.z)));
+  SCREWS.filter(s => s.part === 'stripCover').forEach(s => g.add(box(7, 1.6, 7, MAT.chassis, s.x, 6.6, s.z)));
   const t = topGroup(g);
   const body = slab(roundRect(W - 2, 21, 7), 7.6, M(0x3b4046, 0.5, 0.45), 0.3, 0.3);
   body.position.set(0, 0.3, -121.5); t.add(body);
@@ -1143,9 +1214,9 @@ const OPEN = 2.02;
 (function lcd() {
   const g = partGroup('lcd');
   // soportes de bisagra dentro de la base (vistos boca abajo) + cable EDP
-  [-1, 1].forEach(sx => g.add(box(52, 3.8, 24, MAT.steel, sx * 134, 2.6, -116)));
-  const edpPlug = box(12, 2.4, 6, MAT.white, 96, 6.6, -96); g.add(edpPlug);
-  g.add(box(10, 0.2, 30, MAT.fpc, 96, 6.65, -116));
+  [-1, 1].forEach(sx => { g.add(box(20, 3.8, 26, MAT.steel, sx * 167, 2.6, -119)); g.add(cyl(5, 1, M(0x9aa1a8, 0.3, 1), sx * 160, 6.4, -120, 20)); });
+  const edpPlug = box(12, 2.4, 6, MAT.white, -50, 6.6, -98); g.add(edpPlug);
+  g.add(box(10, 0.2, 22, MAT.fpc, -50, 6.65, -112));
   g.userData.edpPlug = edpPlug;
   // lado superior
   const t = topGroup(g);
@@ -1388,7 +1459,7 @@ const canRemove = id => isFru(id) && state.part[id] === 'installed' && missing(i
 const dependents = id => ORDER.filter(o => isFru(o) && PARTS[o].req.includes(id) && isOut(o));
 const canReinstall = id => isOut(id) && dependents(id).length === 0;
 const viewOf = id => PARTS[id].view || 'bottom';
-const COVERED_BY = { ram1: ['memShield'], ram2: ['memShield'], ssdR: ['ssdPlateR'], wifi: ['ssdPlateR'], ssdL: ['ssdPlateL'], cmos: ['ssdL', 'ssdPlateL'], speakers: ['battery'], tpcable: ['battery'], ioboard: ['ssdPlateL'], dcin: ['thermal'] };
+const COVERED_BY = { ram1: ['memShield'], ram2: ['memShield'], ssdR: ['ssdPlateR'], wifi: ['ssdPlateR'], ssdL: ['ssdPlateL'], cmos: ['ssdL', 'ssdPlateL'], tpcable: ['battery'], ioboard: ['ssdPlateL'] };
 function reachable(id) {
   if (viewOf(id) !== state.side) return false;
   if (state.side === 'top') return true;
@@ -1528,7 +1599,7 @@ function camPreset(kind, side) {
     return { pos: V(-230 * f, 360 * f, 620 * f), target: t };
   }
   const t = V(0, 16, 6);
-  if (kind === 'top') return { pos: V(0, 600 * f, 30), target: t };
+  if (kind === 'top') return { pos: V(0, 600 * f, -30), target: t };
   if (kind === 'front') return { pos: V(0, 190 * f, 480 * f), target: t };
   return { pos: V(-70 * f, 410 * f, 380 * f), target: t };
 }
@@ -1765,7 +1836,7 @@ function renderTray() {
 const labelsEl = document.getElementById('labels');
 const labelEls = {};
 ORDER.forEach(id => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = PARTS[id].name; d.hidden = true; labelsEl.appendChild(d); labelEls[id] = d; });
-const LABEL_AT = { thermal: [-110, -72], speakers: [154, 96], cmos: [-110, 12], wifi: [150, 25], ram1: [5, -30], ram2: [5, 10], ssdL: [-116, 11], ssdR: [96, 40], batconn: [-40, 47], board: [20, 20], ioboard: [-158, 1], tpcable: [40, 72], dcin: [0, -119], upperCase: [-40, 56], stripCover: [0, -121] };
+const LABEL_AT = { thermal: [-122, -60], speakers: [162, 93], cmos: [-125, 40], wifi: [122, -2], ram1: [28, -30], ram2: [28, 10], ssdL: [-122, 41], ssdR: [122, 31], batconn: [-34, 29], board: [0, 46], ioboard: [-163, 4], tpcable: [40, 72], dcin: [48, -118], upperCase: [-40, 56], stripCover: [0, -121], memShield: [28, -3] };
 const v3 = new THREE.Vector3();
 function updateLabels() {
   const W2 = viewer.clientWidth, H2 = viewer.clientHeight;
